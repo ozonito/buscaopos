@@ -3,7 +3,7 @@
   "fecha_legible": "2026-11-29",
   "ia_activa": true,
   "resumen": {
-    "total_procesos": 12,
+    "total_procesos": 13,
     "total_fuentes": 19,
     "fuentes_ok": 16,
     "novedades_recientes": 0
@@ -230,6 +230,35 @@
         "2026-11-09: Publicado en el BOP el listado definitivo de admitidos y excluidos, designación del Tribunal Calificador y fecha de examen."
       ],
       "situacion_actual": "Conforme al último documento del 09/11/2026, ya se ha publicado la lista definitiva de admitidos/excluidos, el Tribunal Calificador y la fecha del ejercicio."
+    },
+    {
+      "id": "ulpgc_c1_c1_ulpgc_40_plazas",
+      "archivo": "fichas/ulpgc_c1_c1_ulpgc_40_plazas.md",
+      "titulo": "C1 ULPGC 40 Plazas · ULPGC",
+      "administracion": "ULPGC",
+      "nivel_prioridad": 3,
+      "organismo": "ULPGC",
+      "cuerpo": "C1 ULPGC 40 Plazas",
+      "grupo": "C1",
+      "sistema": "Proceso selectivo",
+      "estado": "A la espera de nuevas publicaciones en la web oficial",
+      "url_portal": "https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026",
+      "ultimo_documento_url": "",
+      "ultimo_documento_titulo": "",
+      "ultimo_documento_fecha": "",
+      "fecha_examen": "",
+      "hora_llamamiento": "",
+      "keywords": [
+        "ULPGC",
+        "C1 ULPGC 40 Plazas",
+        "C1"
+      ],
+      "ultima_revision": "2026-11-30",
+      "descripcion": "Proceso selectivo para C1 ULPGC 40 Plazas (C1) convocado por ULPGC.",
+      "historial": [
+        "2026-11-30: Alta solicitada desde el dashboard."
+      ],
+      "situacion_actual": "Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados."
     },
     {
       "id": "ulpgc_a1_escala_tecnica",

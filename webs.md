@@ -28,6 +28,8 @@ Este archivo contiene el listado de páginas web y boletines oficiales que el bo
 | **AEAT (Agencia Tributaria)** | Estatal | https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria.html | Periódico | — |
 | **Boletín Estatal (PAG)** | Boletín Nacional / Recopilatorio | https://administracion.gob.es/pag_Home/empleoPublico/boletin.html | Semanal (Miércoles) | — |
 
+| **ULPGC** | C1 ULPGC 40 Plazas (C1) | https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026 | Diario | `ulpgc_c1_c1_ulpgc_40_plazas` |
+
 ---
 
 ## 📝 Instrucciones para Añadir Nuevos Organismos
