@@ -3,7 +3,7 @@
   "fecha_legible": "2026-12-01",
   "ia_activa": true,
   "resumen": {
-    "total_procesos": 13,
+    "total_procesos": 14,
     "total_fuentes": 20,
     "fuentes_ok": 17,
     "novedades_recientes": 0
@@ -43,6 +43,37 @@
         "2026-06-01: Publicada la convocatoria oficial en el BOC."
       ],
       "situacion_actual": "Se ha celebrado la primera parte del ejercicio único, publicado la plantilla de respuestas correctas el 11/11/2026 y finalizado el plazo de alegaciones el 12/11/2026. El proceso queda a la espera de las calificaciones provisionales."
+    },
+    {
+      "id": "gobierno_de_canarias_c1_c1_gobcan",
+      "archivo": "fichas/gobierno_de_canarias_c1_c1_gobcan.md",
+      "titulo": "C1 Gobcan · Gobierno de Canarias",
+      "administracion": "Gobierno de Canarias",
+      "nivel_prioridad": 1,
+      "organismo": "Gobierno de Canarias",
+      "cuerpo": "C1 Gobcan",
+      "grupo": "C1",
+      "sistema": "Proceso selectivo",
+      "estado": "A la espera de nuevas publicaciones en la web oficial",
+      "url_portal": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/CUERPO-ADMINISTRATIVO-Turno-Libre-00001/",
+      "ultimo_documento_url": "",
+      "ultimo_documento_titulo": "",
+      "ultimo_documento_fecha": "",
+      "fecha_examen": "",
+      "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
+      "keywords": [
+        "Gobierno de Canarias",
+        "C1 Gobcan",
+        "C1"
+      ],
+      "ultima_revision": "2026-12-01",
+      "descripcion": "Proceso selectivo para C1 Gobcan (C1) convocado por Gobierno de Canarias.",
+      "historial": [
+        "2026-12-01: Alta solicitada desde el dashboard."
+      ],
+      "situacion_actual": "Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados."
     },
     {
       "id": "gobcan_aft_a1_2026",
@@ -262,6 +293,8 @@
       "ultimo_documento_fecha": "",
       "fecha_examen": "",
       "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
       "keywords": [
         "ULPGC",
         "C1 ULPGC 40 Plazas",

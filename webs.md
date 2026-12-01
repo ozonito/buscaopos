@@ -30,6 +30,8 @@ Este archivo contiene el listado de páginas web y boletines oficiales que el bo
 
 | **ULPGC** | C1 ULPGC 40 Plazas (C1) | https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026 | Diario | `ulpgc_c1_c1_ulpgc_40_plazas` |
 
+| **Gobierno de Canarias** | C1 Gobcan (C1) | https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/CUERPO-ADMINISTRATIVO-Turno-Libre-00001/ | Diario | `gobierno_de_canarias_c1_c1_gobcan` |
+
 ---
 
 ## 📝 Instrucciones para Añadir Nuevos Organismos
