@@ -238,12 +238,52 @@ body {
 }
 
 .card-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
-  padding-top: 0.5rem;
+  padding-top: 0.65rem;
   border-top: 1px solid var(--border);
+}
+
+.card-actions .btn {
+  width: 100%;
+  justify-content: center;
+  padding: 0.48rem 0.55rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.incurso-btn {
+  cursor: pointer;
+  user-select: none;
+  gap: 0.45rem;
+}
+
+.incurso-btn .switch {
+  width: 36px;
+  height: 20px;
+}
+
+.incurso-btn .slider:before {
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+}
+
+.incurso-btn input:checked + .slider:before {
+  transform: translateX(16px);
+}
+
+.btn-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.process-card.is-baja {
+  opacity: 0.62;
+  border-style: dashed;
 }
 
 .panel {

@@ -152,6 +152,8 @@ def parse_ficha(path: Path) -> dict[str, Any]:
         "ultimo_documento_fecha": str(meta.get("ultimo_documento_fecha", "")),
         "fecha_examen": str(meta.get("fecha_examen", "")),
         "hora_llamamiento": str(meta.get("hora_llamamiento", "")),
+        "solo_lista_reserva": bool(meta.get("solo_lista_reserva", False)),
+        "lista_reserva_publicada": bool(meta.get("lista_reserva_publicada", False)),
         "keywords": meta.get("keywords", []),
         "ultima_revision": str(meta.get("ultima_revision", "")),
         "descripcion": sections.get("Descripción del proceso", ""),
@@ -191,6 +193,9 @@ def update_ficha_file(
         meta["fecha_examen"] = fecha_examen
     if hora_llamamiento:
         meta["hora_llamamiento"] = hora_llamamiento
+    if meta.get("solo_lista_reserva", False):
+        meta["lista_reserva_publicada"] = True
+        meta["activo"] = True
 
     sections = ficha["_sections"]
     if new_hito:
@@ -590,6 +595,10 @@ def main() -> None:
         parse_ficha(p)
         for p in sorted(FICHAS_DIR.glob("*.md"))
         if parse_ficha(p)["_raw_meta"].get("activo", True) is not False
+        or (
+            parse_ficha(p)["_raw_meta"].get("solo_lista_reserva", False)
+            and parse_ficha(p)["_raw_meta"].get("lista_reserva_publicada", False)
+        )
     ]
     fichas_final.sort(key=lambda x: (x["nivel_prioridad"], x["organismo"], x["titulo"]))
 
@@ -614,6 +623,8 @@ def main() -> None:
                 "ultimo_documento_fecha": f["ultimo_documento_fecha"],
                 "fecha_examen": f["fecha_examen"],
                 "hora_llamamiento": f["hora_llamamiento"],
+                "solo_lista_reserva": f["solo_lista_reserva"],
+                "lista_reserva_publicada": f["lista_reserva_publicada"],
                 "keywords": f["keywords"],
                 "ultima_revision": f["ultima_revision"],
                 "descripcion": f["descripcion"],

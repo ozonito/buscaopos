@@ -32,6 +32,10 @@ def rebuild_dashboard() -> None:
         t.parse_ficha(p)
         for p in sorted(t.FICHAS_DIR.glob("*.md"))
         if t.parse_ficha(p)["_raw_meta"].get("activo", True) is not False
+        or (
+            t.parse_ficha(p)["_raw_meta"].get("solo_lista_reserva", False)
+            and t.parse_ficha(p)["_raw_meta"].get("lista_reserva_publicada", False)
+        )
     ]
     fichas.sort(key=lambda x: (x["nivel_prioridad"], x["organismo"], x["titulo"]))
     procesos_out = [
@@ -54,6 +58,8 @@ def rebuild_dashboard() -> None:
                 "ultimo_documento_fecha",
                 "fecha_examen",
                 "hora_llamamiento",
+                "solo_lista_reserva",
+                "lista_reserva_publicada",
                 "keywords",
                 "ultima_revision",
                 "descripcion",
@@ -83,6 +89,9 @@ def handle_baja(body: str, today_str: str) -> str:
         ficha = t.parse_ficha(p)
         meta = ficha["_raw_meta"]
         meta["activo"] = False
+        meta["solo_lista_reserva"] = True
+        meta.setdefault("lista_reserva_publicada", False)
+        meta["estado"] = "BAJA / SUSPENDIDO · SOLO LISTA DE RESERVA"
         meta["ultima_revision"] = today_str
         yaml_str = yaml.safe_dump(meta, allow_unicode=True, sort_keys=False).strip()
         sections = ficha["_sections"]
@@ -97,7 +106,10 @@ def handle_baja(body: str, today_str: str) -> str:
 
     if updated:
         rebuild_dashboard()
-        return f"Procesos desactivados (`activo: false`): {', '.join(updated)}. Las webs siguen activas en `webs.md`."
+        return (
+            f"Procesos ocultados (`activo: false`, `solo_lista_reserva: true`): {', '.join(updated)}. "
+            "Seguirán vigilados mensualmente por si se publica su lista de reserva."
+        )
     return "No se encontró ninguna ficha coincidente para desactivar."
 
 

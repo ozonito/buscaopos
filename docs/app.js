@@ -8,6 +8,16 @@ const ADMIN_LEVELS = {
 };
 
 let dashboardData = null;
+let showBajas = false;
+
+function hasListaReservaPublicada(p) {
+  if (p.lista_reserva_publicada) return true;
+  const txt = `${p.estado || ""} ${p.situacion_actual || ""} ${p.ultimo_documento_titulo || ""}`.toLowerCase();
+  if (txt.includes("a la espera") && !txt.includes("publicada la lista de reserva") && !txt.includes("publicación de la lista de reserva realizada")) {
+    return false;
+  }
+  return /publicad[ao]\s+(la\s+)?lista de reserva|lista de reserva\s+publicad[ao]/i.test(txt);
+}
 
 function initTheme() {
   document.documentElement.setAttribute("data-theme", "dark");
@@ -45,19 +55,28 @@ function renderProcesos() {
   const search = document.getElementById("search-input").value.trim().toLowerCase();
   const adminFilter = document.getElementById("filter-admin").value;
   const grupoFilter = document.getElementById("filter-grupo").value;
+  const map = getIncursoMap();
+  const allProcesos = dashboardData.procesos || [];
 
-  const filtered = (dashboardData.procesos || []).filter((p) => {
+  const filtered = allProcesos.filter((p) => {
+    const isIncurso = map[p.id] !== false;
+    const hasReserva = hasListaReservaPublicada(p);
+    if (!isIncurso && !hasReserva && !showBajas) return false;
     if (adminFilter !== "all" && String(p.nivel_prioridad) !== adminFilter) return false;
     if (grupoFilter !== "all" && !String(p.grupo).toUpperCase().includes(grupoFilter)) return false;
     if (search) {
-      const hay = `${p.titulo} ${p.organismo} ${p.cuerpo} ${p.grupo} ${p.situacion_actual}`.toLowerCase();
+      const hay = `${p.titulo} ${p.organismo} ${p.cuerpo} ${p.grupo} ${p.estado} ${p.situacion_actual}`.toLowerCase();
       if (!hay.includes(search)) return false;
     }
     return true;
   });
 
+  const activeCount = allProcesos.filter((p) => map[p.id] !== false || hasListaReservaPublicada(p)).length;
+  document.getElementById("stat-procesos").textContent = activeCount;
+  updateSyncBajasBtn(allProcesos);
+
   if (filtered.length === 0) {
-    container.innerHTML = `<div class="panel"><p class="muted">No hay procesos que coincidan con los filtros actuales.</p></div>`;
+    container.innerHTML = `<div class="panel"><p class="muted">No hay procesos activos que coincidan con los filtros actuales.</p></div>`;
     return;
   }
 
@@ -80,7 +99,7 @@ function renderProcesos() {
           <span class="badge badge-muted">${items.length} proceso(s)</span>
         </div>
         <div class="cards-grid">
-          ${items.map((p) => renderCard(p)).join("")}
+          ${items.map((p) => renderCard(p, map[p.id] !== false)).join("")}
         </div>
       </section>
     `;
@@ -91,22 +110,33 @@ function renderProcesos() {
   container.querySelectorAll("[data-open-modal]").forEach((btn) => {
     btn.addEventListener("click", () => openModal(btn.getAttribute("data-open-modal")));
   });
+
+  container.querySelectorAll("[data-incurso-toggle]").forEach((input) => {
+    input.addEventListener("change", () => {
+      const id = input.getAttribute("data-incurso-toggle");
+      setIncursoState(id, input.checked);
+      renderProcesos();
+    });
+  });
 }
 
-function renderCard(p) {
+function renderCard(p, isIncurso = true) {
   const docLink = p.ultimo_documento_url
     ? `<a class="btn btn-outline" href="${escapeHtml(p.ultimo_documento_url)}" target="_blank" rel="noopener" title="${escapeHtml(p.ultimo_documento_titulo || "Último documento publicado")}">📎 Último doc</a>`
-    : "";
+    : `<span class="btn btn-outline btn-disabled" title="Sin documento publicado aún">📎 Sin doc</span>`;
   const examBadge = p.fecha_examen
     ? `<span class="badge badge-ok">📅 Examen: ${escapeHtml(p.fecha_examen)}${p.hora_llamamiento ? " · " + escapeHtml(p.hora_llamamiento) : ""}</span>`
     : "";
+  const reservaBadge = !isIncurso && hasListaReservaPublicada(p)
+    ? `<span class="badge badge-ok">📋 Lista de reserva publicada</span>`
+    : "";
 
   return `
-    <article class="process-card">
+    <article class="process-card ${isIncurso ? "" : "is-baja"}">
       <div>
         <div class="card-meta">
           <span class="badge">${escapeHtml(p.grupo)} · ${escapeHtml(p.sistema || "Proceso")}</span>
-          <span class="badge badge-muted">${escapeHtml(p.estado)}</span>
+          ${reservaBadge}
           ${examBadge}
         </div>
         <h3 class="card-title">${escapeHtml(p.titulo)}</h3>
@@ -115,14 +145,22 @@ function renderCard(p) {
       </div>
 
       <div class="situacion-box">
-        <h4>Situación actual del proceso selectivo</h4>
-        <p>${escapeHtml(p.situacion_actual || "Sin información registrada todavía.")}</p>
+        <h4>Situación actual</h4>
+        <p class="situacion-headline">${escapeHtml(p.estado || "Pendiente de actualización")}</p>
+        <p class="situacion-detail">${escapeHtml(p.situacion_actual || "Sin datos adicionales registrados todavía.")}</p>
       </div>
 
       <div class="card-actions">
-        <button class="btn btn-outline" data-open-modal="${escapeHtml(p.id)}">📄 Ficha e historial</button>
+        <button class="btn btn-outline" type="button" data-open-modal="${escapeHtml(p.id)}">📄 Ficha</button>
         ${docLink}
-        <a class="btn btn-outline" href="${escapeHtml(p.url_portal)}" target="_blank" rel="noopener">🔗 Web del proceso</a>
+        <a class="btn btn-outline" href="${escapeHtml(p.url_portal)}" target="_blank" rel="noopener">🔗 Web</a>
+        <label class="btn btn-outline incurso-btn" title="Activar o desactivar si estás incurso en este proceso">
+          <span class="switch">
+            <input type="checkbox" data-incurso-toggle="${escapeHtml(p.id)}" ${isIncurso ? "checked" : ""} />
+            <span class="slider"></span>
+          </span>
+          <span>${isIncurso ? "Incurso" : "Baja"}</span>
+        </label>
       </div>
     </article>
   `;
@@ -240,9 +278,23 @@ function setIncursoState(id, isActive) {
 
 function updateSyncBajasBtn(procesos) {
   const btn = document.getElementById("sync-incurso-btn");
-  if (!btn) return;
+  const showBtn = document.getElementById("toggle-show-bajas");
   const map = getIncursoMap();
   const desactivados = (procesos || []).filter((p) => map[p.id] === false);
+
+  if (showBtn) {
+    if (!desactivados.length) {
+      showBajas = false;
+      showBtn.style.display = "none";
+    } else {
+      showBtn.style.display = "inline-flex";
+      showBtn.textContent = showBajas
+        ? `🙈 Ocultar bajas (${desactivados.length})`
+        : `👁️ Ver bajas (${desactivados.length})`;
+    }
+  }
+
+  if (!btn) return;
   if (!desactivados.length) {
     btn.style.display = "none";
     return;
@@ -252,57 +304,11 @@ function updateSyncBajasBtn(procesos) {
     .map((p) => `- \`${p.id}\` — ${p.titulo} (${p.organismo})`)
     .join("\n");
   const body = encodeURIComponent(
-    `### Procesos en los que ya no estoy incurso (\`activo: false\`)\n${listTxt}\n\n*(Mantener las webs correspondientes activas en \`webs.md\` para futuras convocatorias).*`
+    `### Procesos en los que ya no estoy incurso (\`activo: false\`, mantener vigilancia mensual de lista de reserva)\n${listTxt}\n\n*(Mantener las webs correspondientes activas en \`webs.md\` para futuras convocatorias).*`
   );
   btn.href = `${REPO_URL}/issues/new?labels=training-feedback&title=${title}&body=${body}`;
   btn.textContent = `📤 Sincronizar bajas (${desactivados.length})`;
   btn.style.display = "inline-flex";
-}
-
-function renderResumenProcesos(procesos) {
-  const tbody = document.getElementById("resumen-procesos-tbody");
-  if (!tbody) return;
-  if (!procesos || !procesos.length) {
-    tbody.innerHTML = `<tr><td colspan="4" class="muted">No hay procesos activos registrados.</td></tr>`;
-    return;
-  }
-  const map = getIncursoMap();
-  tbody.innerHTML = procesos
-    .map((p) => {
-      const checked = map[p.id] !== false;
-      return `
-      <tr class="${checked ? "" : "row-inactive"}" data-row-id="${escapeHtml(p.id)}">
-        <td><strong>${escapeHtml(p.administracion)}</strong><br><span class="muted">${escapeHtml(p.organismo)}</span></td>
-        <td>${escapeHtml(p.titulo)} <span class="badge badge-muted">${escapeHtml(p.grupo)}</span></td>
-        <td>${escapeHtml(p.estado)}</td>
-        <td>
-          <div class="switch-wrap">
-            <label class="switch" title="Activar o desactivar seguimiento si estás incurso">
-              <input type="checkbox" data-incurso-toggle="${escapeHtml(p.id)}" ${checked ? "checked" : ""} />
-              <span class="slider"></span>
-            </label>
-            <span class="muted" data-incurso-label="${escapeHtml(p.id)}">${checked ? "Incurso" : "Baja"}</span>
-          </div>
-        </td>
-      </tr>
-    `;
-    })
-    .join("");
-
-  tbody.querySelectorAll("[data-incurso-toggle]").forEach((input) => {
-    input.addEventListener("change", () => {
-      const id = input.getAttribute("data-incurso-toggle");
-      const active = input.checked;
-      setIncursoState(id, active);
-      const row = tbody.querySelector(`[data-row-id="${id}"]`);
-      const lbl = tbody.querySelector(`[data-incurso-label="${id}"]`);
-      if (row) row.classList.toggle("row-inactive", !active);
-      if (lbl) lbl.textContent = active ? "Incurso" : "Baja";
-      updateSyncBajasBtn(procesos);
-    });
-  });
-
-  updateSyncBajasBtn(procesos);
 }
 
 function initNewProcessModal() {
@@ -352,6 +358,11 @@ async function init() {
     document.getElementById("process-modal").close();
   });
 
+  document.getElementById("toggle-show-bajas")?.addEventListener("click", () => {
+    showBajas = !showBajas;
+    renderProcesos();
+  });
+
   ["search-input", "filter-admin", "filter-grupo"].forEach((id) => {
     document.getElementById(id).addEventListener("input", renderProcesos);
     document.getElementById(id).addEventListener("change", renderProcesos);
@@ -364,7 +375,6 @@ async function init() {
     renderProcesos();
     renderNovedades(dashboardData.novedades);
     renderFuentes(dashboardData.fuentes);
-    renderResumenProcesos(dashboardData.procesos);
   } catch (err) {
     document.getElementById("procesos-container").innerHTML =
       `<div class="panel"><p class="muted">Error cargando data/dashboard.json: ${escapeHtml(err.message)}</p></div>`;

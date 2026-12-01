@@ -26,6 +26,8 @@
       "ultimo_documento_fecha": "2026-11-11",
       "fecha_examen": "",
       "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
       "keywords": [
         "Agencia Tributaria Canaria",
         "Agentes de Tributos",
@@ -59,6 +61,8 @@
       "ultimo_documento_fecha": "2026-11-09",
       "fecha_examen": "",
       "hora_llamamiento": "",
+      "solo_lista_reserva": true,
+      "lista_reserva_publicada": false,
       "keywords": [
         "Administración Tributaria y Financiera",
         "AFT",
@@ -97,6 +101,8 @@
       "ultimo_documento_fecha": "2026-11-16",
       "fecha_examen": "",
       "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
       "keywords": [
         "Autoridad Única del Transporte",
         "AUTGC",
@@ -127,6 +133,8 @@
       "ultimo_documento_fecha": "2026-11-16",
       "fecha_examen": "",
       "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
       "keywords": [
         "Cabildo de Gran Canaria",
         "TAG",
@@ -158,6 +166,8 @@
       "ultimo_documento_fecha": "2026-11-16",
       "fecha_examen": "",
       "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
       "keywords": [
         "Cabildo de Gran Canaria",
         "TAG",
@@ -188,6 +198,8 @@
       "ultimo_documento_fecha": "2026-09-21",
       "fecha_examen": "",
       "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
       "keywords": [
         "Cabildo de Gran Canaria",
         "Técnico de Gestión",
@@ -218,6 +230,8 @@
       "ultimo_documento_fecha": "2026-11-09",
       "fecha_examen": "",
       "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
       "keywords": [
         "Cabildo de Gran Canaria",
         "C1",
@@ -277,6 +291,8 @@
       "ultimo_documento_fecha": "2026-11-04",
       "fecha_examen": "",
       "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
       "keywords": [
         "ULPGC",
         "Escala Técnica",
@@ -309,6 +325,8 @@
       "ultimo_documento_fecha": "2026-10-31",
       "fecha_examen": "",
       "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
       "keywords": [
         "Audiencia de Cuentas",
         "Técnicos de Auditoría",
@@ -340,6 +358,8 @@
       "ultimo_documento_fecha": "2026-11-18",
       "fecha_examen": "",
       "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
       "keywords": [
         "Las Palmas de Gran Canaria",
         "Auxiliar Administrativo",
@@ -369,6 +389,8 @@
       "ultimo_documento_fecha": "2026-10-13",
       "fecha_examen": "",
       "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
       "keywords": [
         "San Bartolomé de Tirajana",
         "Lista de Reserva",
@@ -400,6 +422,8 @@
       "ultimo_documento_fecha": "2026-07-06",
       "fecha_examen": "",
       "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
       "keywords": [
         "Santa Lucía de Tirajana",
         "Técnico de Administración General",

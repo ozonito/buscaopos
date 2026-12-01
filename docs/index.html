@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buscaopos · Panel de Seguimiento de Oposiciones</title>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <header class="topbar">
@@ -77,6 +77,8 @@
         <option value="A2">Grupo A2</option>
         <option value="C1">Grupo C1</option>
       </select>
+      <button id="toggle-show-bajas" class="btn btn-outline" type="button" style="display:none;">👁️ Ver bajas (0)</button>
+      <a id="sync-incurso-btn" class="btn btn-primary" target="_blank" rel="noopener" style="display:none;">📤 Sincronizar bajas (0)</a>
     </section>
 
     <!-- Procesos ordenados por importancia de Administración -->
@@ -110,30 +112,6 @@
             </tr>
           </thead>
           <tbody id="fuentes-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Relación breve y concisa de procesos para revisión y bajas -->
-    <section class="panel" aria-label="Relación rápida de procesos">
-      <div class="panel-header" style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-        <div>
-          <h2>📋 Relación rápida de procesos (revisión y bajas)</h2>
-          <span class="muted">Activa o desactiva si estás incurso en el proceso (la web seguirá vigilada para futuras convocatorias)</span>
-        </div>
-        <a id="sync-incurso-btn" class="btn btn-outline" target="_blank" rel="noopener" style="display:none;">📤 Sincronizar bajas con el bot</a>
-      </div>
-      <div class="table-wrap">
-        <table class="sources-table">
-          <thead>
-            <tr>
-              <th>Administración / Organismo</th>
-              <th>Proceso (Grupo)</th>
-              <th>Estado actual</th>
-              <th>Incurso</th>
-            </tr>
-          </thead>
-          <tbody id="resumen-procesos-tbody"></tbody>
         </table>
       </div>
     </section>
@@ -215,6 +193,6 @@
     <p>Buscaopos · Seguimiento automatizado con GitHub Actions &amp; GitHub Pages · <a href="https://github.com/ozonito/buscaopos" target="_blank" rel="noopener">Repositorio</a></p>
   </footer>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
