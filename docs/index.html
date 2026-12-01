@@ -170,7 +170,19 @@
           </div>
           <div class="form-field">
             <label for="np-organismo">Organismo / Entidad concreta</label>
-            <input id="np-organismo" class="input" type="text" placeholder="Ej.: Ayuntamiento de Telde, Cabildo de Gran Canaria..." required />
+            <select id="np-organismo" class="select" required>
+              <option value="Gobierno de Canarias · Dirección General de la Función Pública" data-admin="1|Gobierno de Canarias">Gobierno de Canarias · Dirección General de la Función Pública</option>
+              <option value="Agencia Tributaria Canaria (ATC)" data-admin="1|Gobierno de Canarias">Agencia Tributaria Canaria (ATC)</option>
+              <option value="Cabildo de Gran Canaria" data-admin="2|Cabildo de Gran Canaria">Cabildo de Gran Canaria</option>
+              <option value="Autoridad Única del Transporte de Gran Canaria (AUTGC)" data-admin="2|Cabildo de Gran Canaria">Autoridad Única del Transporte de Gran Canaria (AUTGC)</option>
+              <option value="Universidad de Las Palmas de Gran Canaria (ULPGC)" data-admin="3|ULPGC">Universidad de Las Palmas de Gran Canaria (ULPGC)</option>
+              <option value="Ayuntamiento de Las Palmas de Gran Canaria" data-admin="4|Ayuntamientos y Otros">Ayuntamiento de Las Palmas de Gran Canaria</option>
+              <option value="Ayuntamiento de Santa Lucía de Tirajana" data-admin="4|Ayuntamientos y Otros">Ayuntamiento de Santa Lucía de Tirajana</option>
+              <option value="Ayuntamiento de San Bartolomé de Tirajana" data-admin="4|Ayuntamientos y Otros">Ayuntamiento de San Bartolomé de Tirajana</option>
+              <option value="Audiencia de Cuentas de Canarias" data-admin="4|Ayuntamientos y Otros">Audiencia de Cuentas de Canarias</option>
+              <option value="__otro__">Otro organismo (escribir nombre)...</option>
+            </select>
+            <input id="np-organismo-otro" class="input" type="text" placeholder="Nombre exacto del organismo..." style="display:none;margin-top:0.45rem;" />
           </div>
           <div class="form-field">
             <label for="np-titulo">Nombre del proceso / plaza</label>
@@ -193,6 +205,6 @@
     <p>Buscaopos · Seguimiento automatizado con GitHub Actions &amp; GitHub Pages · <a href="https://github.com/ozonito/buscaopos" target="_blank" rel="noopener">Repositorio</a></p>
   </footer>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

@@ -317,7 +317,23 @@ function initNewProcessModal() {
   const closeBtn = document.getElementById("new-process-close");
   const cancelBtn = document.getElementById("new-process-cancel");
   const form = document.getElementById("new-process-form");
+  const orgSelect = document.getElementById("np-organismo");
+  const orgOther = document.getElementById("np-organismo-otro");
+  const adminSelect = document.getElementById("np-admin");
   if (!modal || !openBtn || !form) return;
+
+  orgSelect?.addEventListener("change", () => {
+    const selectedOpt = orgSelect.options[orgSelect.selectedIndex];
+    if (orgSelect.value === "__otro__") {
+      orgOther.style.display = "block";
+      orgOther.required = true;
+    } else {
+      orgOther.style.display = "none";
+      orgOther.required = false;
+      const mappedAdmin = selectedOpt?.getAttribute("data-admin");
+      if (mappedAdmin && adminSelect) adminSelect.value = mappedAdmin;
+    }
+  });
 
   openBtn.addEventListener("click", () => modal.showModal());
   closeBtn?.addEventListener("click", () => modal.close());
@@ -326,8 +342,10 @@ function initNewProcessModal() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const cuerpo = document.getElementById("np-cuerpo").value;
-    const [nivel, admin] = document.getElementById("np-admin").value.split("|");
-    const organismo = document.getElementById("np-organismo").value.trim();
+    const [nivel, admin] = adminSelect.value.split("|");
+    const organismo = orgSelect.value === "__otro__"
+      ? orgOther.value.trim()
+      : orgSelect.value.trim();
     const titulo = document.getElementById("np-titulo").value.trim();
     const web = document.getElementById("np-web").value.trim();
 
@@ -347,6 +365,10 @@ function initNewProcessModal() {
       "noopener"
     );
     form.reset();
+    if (orgOther) {
+      orgOther.style.display = "none";
+      orgOther.required = false;
+    }
     modal.close();
   });
 }
