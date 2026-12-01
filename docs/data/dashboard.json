@@ -3,7 +3,7 @@
   "fecha_legible": "2026-12-01",
   "ia_activa": true,
   "resumen": {
-    "total_procesos": 11,
+    "total_procesos": 12,
     "total_fuentes": 20,
     "fuentes_ok": 17,
     "novedades_recientes": 0
@@ -171,6 +171,37 @@
         "2026-11-09: Publicado en el BOP el listado definitivo de admitidos y excluidos, designación del Tribunal Calificador y fecha de examen."
       ],
       "situacion_actual": "Conforme al último documento del 09/11/2026, ya se ha publicado la lista definitiva de admitidos/excluidos, el Tribunal Calificador y la fecha del ejercicio."
+    },
+    {
+      "id": "consejo_insular_de_aguas_c1_personal_laboral_plazas_vacantes",
+      "archivo": "fichas/consejo_insular_de_aguas_c1_personal_laboral_plazas_vacantes.md",
+      "titulo": "Personal Laboral (Plazas Vacantes) · Consejo Insular de Aguas",
+      "administracion": "Cabildo de Gran Canaria",
+      "nivel_prioridad": 2,
+      "organismo": "Consejo Insular de Aguas",
+      "cuerpo": "Personal Laboral (Plazas Vacantes)",
+      "grupo": "C1",
+      "sistema": "Proceso selectivo",
+      "estado": "A la espera de nuevas publicaciones en la web oficial",
+      "url_portal": "https://consejoinsularaguasgrancanaria.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/",
+      "ultimo_documento_url": "",
+      "ultimo_documento_titulo": "",
+      "ultimo_documento_fecha": "",
+      "fecha_examen": "",
+      "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
+      "keywords": [
+        "Consejo Insular de Aguas",
+        "Personal Laboral (Plazas Vacantes)",
+        "C1"
+      ],
+      "ultima_revision": "2026-12-01",
+      "descripcion": "Proceso selectivo para Personal Laboral (Plazas Vacantes) (C1) convocado por Consejo Insular de Aguas.",
+      "historial": [
+        "2026-12-01: Alta solicitada desde el dashboard."
+      ],
+      "situacion_actual": "Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados."
     },
     {
       "id": "ulpgc_c1_c1_ulpgc_40_plazas",

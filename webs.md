@@ -32,6 +32,8 @@ Este archivo contiene el listado de páginas web y boletines oficiales que el bo
 
 | **Gobierno de Canarias** | C1 Gobcan (C1) | https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/CUERPO-ADMINISTRATIVO-Turno-Libre-00001/ | Diario | `gobierno_de_canarias_c1_c1_gobcan` |
 
+| **Consejo Insular de Aguas** | Personal Laboral (Plazas Vacantes) (C1) | https://consejoinsularaguasgrancanaria.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/ | Diario | `consejo_insular_de_aguas_c1_personal_laboral_plazas_vacantes` |
+
 ---
 
 ## 📝 Instrucciones para Añadir Nuevos Organismos
