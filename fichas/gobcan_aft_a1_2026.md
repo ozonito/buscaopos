@@ -1,24 +1,27 @@
 ---
 id: gobcan_aft_a1_2026
-titulo: "Administración Tributaria y Financiera (AFT) · Turno Libre 2026"
-administracion: "Gobierno de Canarias"
+titulo: Administración Tributaria y Financiera (AFT) · Turno Libre 2026
+administracion: Gobierno de Canarias
 nivel_prioridad: 1
-organismo: "Gobierno de Canarias · Dirección General de la Función Pública"
-cuerpo: "Cuerpo Superior de Administradores · Escala de Administración Tributaria y Financiera"
-grupo: "A1"
-sistema: "Turno Libre"
-estado: "Suspendido; a la espera únicamente de la publicación de la lista de reserva"
+organismo: Gobierno de Canarias · Dirección General de la Función Pública
+cuerpo: Cuerpo Superior de Administradores · Escala de Administración Tributaria y
+  Financiera
+grupo: A1
+sistema: Turno Libre
+estado: BAJA / SUSPENDIDO · SOLO LISTA DE RESERVA
 solo_lista_reserva: true
-url_portal: "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/ADMINISTRACION-TRIBUTARIA-Y-FINANCIERA-Turno-Libre/"
-ultimo_documento_url: "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/docs_web/procesos_selectivos/procesos_2026/aft_li/convoca_lect_3_ejercicio_TFE_A112L26_09112026.pdf"
-ultimo_documento_titulo: "Convocatoria para la Lectura del Tercer Ejercicio (09/11/2026)"
-ultimo_documento_fecha: "2026-11-09"
+url_portal: https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/ADMINISTRACION-TRIBUTARIA-Y-FINANCIERA-Turno-Libre/
+ultimo_documento_url: https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/docs_web/procesos_selectivos/procesos_2026/aft_li/convoca_lect_3_ejercicio_TFE_A112L26_09112026.pdf
+ultimo_documento_titulo: Convocatoria para la Lectura del Tercer Ejercicio (09/11/2026)
+ultimo_documento_fecha: '2026-11-09'
 keywords:
-  - "Administración Tributaria y Financiera"
-  - "AFT"
-  - "aft_a112l26"
-  - "lista de reserva"
-ultima_revision: "2026-11-17"
+- Administración Tributaria y Financiera
+- AFT
+- aft_a112l26
+- lista de reserva
+ultima_revision: '2026-12-01'
+activo: false
+lista_reserva_publicada: false
 ---
 
 ## Descripción del proceso

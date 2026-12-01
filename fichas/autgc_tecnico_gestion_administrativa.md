@@ -1,24 +1,27 @@
 ---
 id: autgc_tecnico_gestion_administrativa
-titulo: "Técnico/a de Gestión Administrativa y Digital · AUTGC"
-administracion: "Cabildo de Gran Canaria"
+titulo: Técnico/a de Gestión Administrativa y Digital · AUTGC
+administracion: Cabildo de Gran Canaria
 nivel_prioridad: 2
-organismo: "Autoridad Única del Transporte de Gran Canaria (AUTGC)"
-cuerpo: "Técnico/a de Gestión Administrativa y Digital"
-grupo: "A1 / A2"
-sistema: "Proceso selectivo"
-estado: "Publicadas bases y convocatoria en el BOP (16/11/2026); plazo de instancias abierto"
-activo: true
-url_portal: "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0"
-ultimo_documento_url: "https://www.boplaspalmas.net/boletines/2026/16-11-26/16-11-26.pdf"
-ultimo_documento_titulo: "Bases y convocatoria 1 plaza Técnico/a de Gestión Administrativa y Digital (BOP 16/11/2026)"
-ultimo_documento_fecha: "2026-11-16"
+organismo: Autoridad Única del Transporte de Gran Canaria (AUTGC)
+cuerpo: Técnico/a de Gestión Administrativa y Digital
+grupo: A1 / A2
+sistema: Proceso selectivo
+estado: BAJA / SUSPENDIDO · SOLO LISTA DE RESERVA
+activo: false
+url_portal: https://ferrocarrilesgrancanaria.sedelectronica.es/info.0
+ultimo_documento_url: https://www.boplaspalmas.net/boletines/2026/16-11-26/16-11-26.pdf
+ultimo_documento_titulo: Bases y convocatoria 1 plaza Técnico/a de Gestión Administrativa
+  y Digital (BOP 16/11/2026)
+ultimo_documento_fecha: '2026-11-16'
 keywords:
-  - "Autoridad Única del Transporte"
-  - "AUTGC"
-  - "Gestión Administrativa y Digital"
-  - "ferrocarrilesgrancanaria"
-ultima_revision: "2026-11-18"
+- Autoridad Única del Transporte
+- AUTGC
+- Gestión Administrativa y Digital
+- ferrocarrilesgrancanaria
+ultima_revision: '2026-12-01'
+solo_lista_reserva: true
+lista_reserva_publicada: false
 ---
 
 ## Descripción del proceso

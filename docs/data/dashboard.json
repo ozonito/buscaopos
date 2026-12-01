@@ -3,7 +3,7 @@
   "fecha_legible": "2026-12-01",
   "ia_activa": true,
   "resumen": {
-    "total_procesos": 14,
+    "total_procesos": 11,
     "total_fuentes": 20,
     "fuentes_ok": 17,
     "novedades_recientes": 0
@@ -76,78 +76,6 @@
       "situacion_actual": "Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados."
     },
     {
-      "id": "gobcan_aft_a1_2026",
-      "archivo": "fichas/gobcan_aft_a1_2026.md",
-      "titulo": "Administración Tributaria y Financiera (AFT) · Turno Libre 2026",
-      "administracion": "Gobierno de Canarias",
-      "nivel_prioridad": 1,
-      "organismo": "Gobierno de Canarias · Dirección General de la Función Pública",
-      "cuerpo": "Cuerpo Superior de Administradores · Escala de Administración Tributaria y Financiera",
-      "grupo": "A1",
-      "sistema": "Turno Libre",
-      "estado": "Suspendido; a la espera únicamente de la publicación de la lista de reserva",
-      "url_portal": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/ADMINISTRACION-TRIBUTARIA-Y-FINANCIERA-Turno-Libre/",
-      "ultimo_documento_url": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/docs_web/procesos_selectivos/procesos_2026/aft_li/convoca_lect_3_ejercicio_TFE_A112L26_09112026.pdf",
-      "ultimo_documento_titulo": "Convocatoria para la Lectura del Tercer Ejercicio (09/11/2026)",
-      "ultimo_documento_fecha": "2026-11-09",
-      "fecha_examen": "",
-      "hora_llamamiento": "",
-      "solo_lista_reserva": true,
-      "lista_reserva_publicada": false,
-      "keywords": [
-        "Administración Tributaria y Financiera",
-        "AFT",
-        "aft_a112l26",
-        "lista de reserva"
-      ],
-      "ultima_revision": "2026-11-17",
-      "descripcion": "Proceso selectivo de acceso libre para el ingreso en la Escala de Administración Tributaria y Financiera (Subgrupo A1) de la Administración Pública de la Comunidad Autónoma de Canarias (Código A112L26).",
-      "historial": [
-        "2026-11-17: Marcado como suspendido; aviso restringido exclusivamente a la publicación de la lista de reserva.",
-        "2026-11-09: Convocatoria para la lectura del tercer ejercicio a las 09:30 h en el ICAP (16/11 en Las Palmas y 18/11 en S/C de Tenerife).",
-        "2026-11-05: Distribución de aulas del tercer ejercicio (celebrado el 07/11/2026 a las 10:00 h en el I.E.S. Profesor Juan Pulido Castro).",
-        "2026-11-04: Publicado el documento relativo al sorteo de temas y epígrafes del tercer ejercicio.",
-        "2026-11-03: Publicadas las calificaciones definitivas del segundo ejercicio junto con la convocatoria e instrucciones del tercero.",
-        "2026-10-22: Publicadas las calificaciones provisionales del segundo ejercicio.",
-        "2026-09-02: Publicadas las calificaciones definitivas del primer ejercicio.",
-        "2026-07-17: Publicada la lista definitiva de personas admitidas y excluidas (BOC nº 138).",
-        "2026-03-24: Publicada la convocatoria oficial en el BOC nº 57."
-      ],
-      "situacion_actual": "Proceso en estado de suspensión. El seguimiento queda limitado exclusivamente a detectar y avisar cuando se publique la lista de reserva."
-    },
-    {
-      "id": "autgc_tecnico_gestion_administrativa",
-      "archivo": "fichas/autgc_tecnico_gestion_administrativa.md",
-      "titulo": "Técnico/a de Gestión Administrativa y Digital · AUTGC",
-      "administracion": "Cabildo de Gran Canaria",
-      "nivel_prioridad": 2,
-      "organismo": "Autoridad Única del Transporte de Gran Canaria (AUTGC)",
-      "cuerpo": "Técnico/a de Gestión Administrativa y Digital",
-      "grupo": "A1 / A2",
-      "sistema": "Proceso selectivo",
-      "estado": "Publicadas bases y convocatoria en el BOP (16/11/2026); plazo de instancias abierto",
-      "url_portal": "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0",
-      "ultimo_documento_url": "https://www.boplaspalmas.net/boletines/2026/16-11-26/16-11-26.pdf",
-      "ultimo_documento_titulo": "Bases y convocatoria 1 plaza Técnico/a de Gestión Administrativa y Digital (BOP 16/11/2026)",
-      "ultimo_documento_fecha": "2026-11-16",
-      "fecha_examen": "",
-      "hora_llamamiento": "",
-      "solo_lista_reserva": false,
-      "lista_reserva_publicada": false,
-      "keywords": [
-        "Autoridad Única del Transporte",
-        "AUTGC",
-        "Gestión Administrativa y Digital",
-        "ferrocarrilesgrancanaria"
-      ],
-      "ultima_revision": "2026-11-18",
-      "descripcion": "Proceso selectivo para 1 plaza de Técnico/a de Gestión Administrativa y Digital en la Autoridad Única del Transporte de Gran Canaria (organismo vinculado al Cabildo de Gran Canaria).",
-      "historial": [
-        "2026-11-16: Publicadas en el BOP de Las Palmas las bases y convocatoria del proceso selectivo para 1 plaza de Técnico/a de Gestión Administrativa y Digital."
-      ],
-      "situacion_actual": "Publicadas las bases y convocatoria en el BOP de Las Palmas el 16/11/2026. El proceso queda a la espera del término del plazo de presentación de instancias y de la lista provisional de admitidos y excluidos."
-    },
-    {
       "id": "cabildo_a1_tag_5_plazas",
       "archivo": "fichas/cabildo_a1_tag_5_plazas.md",
       "titulo": "A1 TAG · Cabildo de Gran Canaria (5 plazas · BOC 12-12-25)",
@@ -179,38 +107,6 @@
         "2025-12-12: Publicación de la convocatoria en el BOC."
       ],
       "situacion_actual": "El último documento publicado corresponde a la nota informativa sobre actualización del tema de la Ley de Cabildos. El proceso queda a la espera de las próximas resoluciones (listas de admitidos/excluidos o convocatoria de ejercicio)."
-    },
-    {
-      "id": "cabildo_a1_tag_9_plazas",
-      "archivo": "fichas/cabildo_a1_tag_9_plazas.md",
-      "titulo": "A1 TAG · Cabildo de Gran Canaria (9 plazas)",
-      "administracion": "Cabildo de Gran Canaria",
-      "nivel_prioridad": 2,
-      "organismo": "Cabildo de Gran Canaria",
-      "cuerpo": "Técnico/a de Administración General (TAG · Subgrupo A1)",
-      "grupo": "A1",
-      "sistema": "Turno Libre",
-      "estado": "Aplazada la celebración del tercer ejercicio (práctico); a la espera de nueva fecha",
-      "url_portal": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=3816627",
-      "ultimo_documento_url": "https://cabildo.grancanaria.com/documents/38405/3816608/NOTA+INFORMATIVA_aplaz+3er+exa.report.pdf/1d154e56-6712-4c7a-49aa-7b06cbb1f2b9?t=1794397819250",
-      "ultimo_documento_titulo": "Nota informativa sobre cambio de fecha de celebración del ejercicio práctico",
-      "ultimo_documento_fecha": "2026-11-16",
-      "fecha_examen": "",
-      "hora_llamamiento": "",
-      "solo_lista_reserva": false,
-      "lista_reserva_publicada": false,
-      "keywords": [
-        "Cabildo de Gran Canaria",
-        "TAG",
-        "9 plazas",
-        "ejercicio práctico"
-      ],
-      "ultima_revision": "2026-11-18",
-      "descripcion": "Proceso selectivo para cubrir 9 plazas de Técnico/a de Administración General (Subgrupo A1) en el Cabildo de Gran Canaria.",
-      "historial": [
-        "2026-11: Publicada nota informativa sobre el cambio/aplazamiento de fecha de celebración del tercer ejercicio (ejercicio práctico)."
-      ],
-      "situacion_actual": "Conforme al último documento publicado (Nota informativa sobre el cambio de fecha del ejercicio práctico), el tercer ejercicio ha quedado aplazado y el proceso está a la espera de la nueva fecha y llamamiento."
     },
     {
       "id": "cabildo_a2_tecnico_gestion_2_plazas",
