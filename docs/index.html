@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buscaopos · Panel de Seguimiento de Oposiciones</title>
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <header class="topbar">
@@ -201,10 +201,77 @@
     </div>
   </dialog>
 
+  <!-- Modal de doble confirmación para dar de baja un proceso selectivo -->
+  <dialog id="baja-confirm-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span id="baja-step-badge" class="badge badge-err">Seguridad · Paso 1 de 2</span>
+          <h2 id="baja-modal-title">⚠️ ¿Desactivar proceso selectivo?</h2>
+          <p id="baja-modal-subtitle" class="muted">Confirma que deseas dar de baja este proceso de tu seguimiento activo.</p>
+        </div>
+        <button id="baja-modal-close" class="btn btn-icon" aria-label="Cerrar" type="button">✕</button>
+      </div>
+
+      <!-- Paso 1: Primera pregunta de seguridad -->
+      <div id="baja-step-1" class="modal-body">
+        <div class="baja-process-box">
+          <strong id="baja-process-name"></strong>
+          <p id="baja-process-org" class="muted" style="margin:0.2rem 0 0;"></p>
+        </div>
+        <p style="margin:0;">
+          Al desactivar este proceso dejará de mostrarse como activo en tu panel principal.
+          Por seguridad, te pediremos una segunda confirmación y el motivo de la baja en el siguiente paso.
+        </p>
+        <div class="modal-footer">
+          <button id="baja-step1-cancel" class="btn btn-outline" type="button">Cancelar</button>
+          <button id="baja-step1-next" class="btn btn-primary" type="button">Sí, continuar →</button>
+        </div>
+      </div>
+
+      <!-- Paso 2: Pregunta de refuerzo + causa de baja -->
+      <form id="baja-step-2" class="modal-body" style="display:none;">
+        <div class="baja-warning-banner">
+          <strong>Segunda confirmación de seguridad:</strong> confirma la baja definitiva de
+          <span id="baja-step2-process-name"></span> e indica la causa.
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="baja-causa-select">Causa de baja</label>
+            <select id="baja-causa-select" class="select" required></select>
+          </div>
+
+          <div id="baja-custom-wrap" class="form-field" style="display:none;">
+            <label for="baja-causa-custom">Especifica la nueva causa (se memorizará para futuras bajas)</label>
+            <input
+              id="baja-causa-custom"
+              class="input"
+              type="text"
+              placeholder="Ej.: Falta de pago de la tasa, Exclusión definitiva..."
+              maxlength="120"
+            />
+          </div>
+
+          <div id="baja-sugerencias-wrap" class="baja-suggestions-wrap">
+            <span class="baja-suggestions-label">💡 Causas sugeridas (haz clic para seleccionar y memorizar):</span>
+            <div id="baja-sugerencias" class="baja-suggestions-chips"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="baja-step2-back" class="btn btn-outline" type="button">← Atrás</button>
+          <button id="baja-step2-cancel" class="btn btn-outline" type="button">Cancelar</button>
+          <button id="baja-step2-confirm" class="btn btn-danger" type="submit">🛑 Confirmar baja</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
   <footer class="footer container">
     <p>Buscaopos · Seguimiento automatizado con GitHub Actions &amp; GitHub Pages · <a href="https://github.com/ozonito/buscaopos" target="_blank" rel="noopener">Repositorio</a></p>
   </footer>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

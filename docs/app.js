@@ -9,6 +9,98 @@ const ADMIN_LEVELS = {
 
 let dashboardData = null;
 let showBajas = false;
+let pendingBajaId = null;
+
+const DEFAULT_BAJA_CAUSA = "Suspenso · A la espera de lista de reserva";
+const SUGGESTED_BAJA_CAUSAS = [
+  "Falta de pago de la tasa",
+  "Exclusión definitiva / no admitido",
+  "No presentado/a al examen",
+  "Renuncia voluntaria",
+  "Plazo de instancia vencido",
+  "Proceso finalizado sin plaza",
+];
+const BAJA_CAUSAS_STORAGE_KEY = "buscaopos_baja_causas";
+const BAJA_MOTIVOS_STORAGE_KEY = "buscaopos_baja_motivos";
+
+function parseIsoDate(dateStr) {
+  if (!dateStr || typeof dateStr !== "string") return null;
+  const m = dateStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  if (Number.isNaN(dt.getTime())) return null;
+  return dt;
+}
+
+function formatDateEs(dateStr) {
+  const m = String(dateStr || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : dateStr || "—";
+}
+
+function getLastUpdateDateStr(p) {
+  const candidates = [];
+  if (parseIsoDate(p.ultimo_documento_fecha)) {
+    candidates.push(p.ultimo_documento_fecha.trim());
+  }
+  (p.historial || []).forEach((item) => {
+    const m = String(item || "").match(/\b(\d{4}-\d{2}-\d{2})\b/);
+    if (m && parseIsoDate(m[1])) {
+      candidates.push(m[1]);
+    }
+  });
+  if (candidates.length > 0) {
+    candidates.sort();
+    return candidates[candidates.length - 1];
+  }
+  if (parseIsoDate(p.ultima_revision)) {
+    return p.ultima_revision.trim();
+  }
+  return "";
+}
+
+function getDaysSinceUpdate(dateStr) {
+  const dt = parseIsoDate(dateStr);
+  if (!dt) return null;
+  const now = new Date();
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffMs = todayMidnight.getTime() - dt.getTime();
+  return Math.max(0, Math.floor(diffMs / 86400000));
+}
+
+function getUpdateAgeInfo(p) {
+  const dateStr = getLastUpdateDateStr(p);
+  const days = getDaysSinceUpdate(dateStr);
+  if (days === null) {
+    return {
+      dateStr: "",
+      days: null,
+      isRecent: false,
+      badgeHtml: `<span class="badge badge-stale-days" title="Sin fecha de actualización registrada">⏱️ Sin fecha</span>`,
+    };
+  }
+  const isRecent = days < 15;
+  let label;
+  if (days === 0) {
+    label = "⚡ Hoy (0 días)";
+  } else if (days === 1) {
+    label = "⚡ Hace 1 día";
+  } else if (isRecent) {
+    label = `⚡ Hace ${days} días`;
+  } else if (days >= 60) {
+    const months = Math.floor(days / 30);
+    label = `⏱️ Hace ${days} días (~${months} meses)`;
+  } else {
+    label = `⏱️ Hace ${days} días`;
+  }
+  const cls = isRecent ? "badge badge-recent-yellow" : "badge badge-stale-days";
+  const tooltip = `Última actualización registrada: ${formatDateEs(dateStr)}`;
+  return {
+    dateStr,
+    days,
+    isRecent,
+    badgeHtml: `<span class="${cls}" title="${escapeHtml(tooltip)}">${escapeHtml(label)}</span>`,
+  };
+}
 
 function hasListaReservaPublicada(p) {
   if (p.lista_reserva_publicada) return true;
@@ -114,7 +206,14 @@ function renderProcesos() {
   container.querySelectorAll("[data-incurso-toggle]").forEach((input) => {
     input.addEventListener("change", () => {
       const id = input.getAttribute("data-incurso-toggle");
-      setIncursoState(id, input.checked);
+      if (!input.checked) {
+        // Revertir visualmente hasta completar la doble confirmación de seguridad
+        input.checked = true;
+        openBajaConfirmModal(id);
+        return;
+      }
+      setIncursoState(id, true);
+      clearBajaMotivo(id);
       renderProcesos();
     });
   });
@@ -130,12 +229,27 @@ function renderCard(p, isIncurso = true) {
   const reservaBadge = !isIncurso && hasListaReservaPublicada(p)
     ? `<span class="badge badge-ok">📋 Lista de reserva publicada</span>`
     : "";
+  const ageInfo = getUpdateAgeInfo(p);
+  const motivosMap = getBajaMotivosMap();
+  const motivoBaja = !isIncurso ? (motivosMap[p.id] || p.motivo_baja || DEFAULT_BAJA_CAUSA) : "";
+  const bajaMotivoBadge = motivoBaja
+    ? `<span class="badge badge-baja-motivo" title="Causa de baja registrada">🛑 ${escapeHtml(motivoBaja)}</span>`
+    : "";
+  const cardClasses = [
+    "process-card",
+    isIncurso ? "" : "is-baja",
+    isIncurso && ageInfo.isRecent ? "is-recent-update" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return `
-    <article class="process-card ${isIncurso ? "" : "is-baja"}">
+    <article class="${cardClasses}">
       <div>
         <div class="card-meta">
           <span class="badge">${escapeHtml(p.grupo)} · ${escapeHtml(p.sistema || "Proceso")}</span>
+          ${ageInfo.badgeHtml}
+          ${bajaMotivoBadge}
           ${reservaBadge}
           ${examBadge}
         </div>
@@ -196,12 +310,24 @@ function openModal(id) {
     ? `<div><h4>Fecha estimada / convocada de examen</h4><p><strong>${escapeHtml(p.fecha_examen)}</strong>${p.hora_llamamiento ? ` · Llamamiento: <strong>${escapeHtml(p.hora_llamamiento)}</strong>` : ""}</p></div>`
     : "";
 
+  const ageInfo = getUpdateAgeInfo(p);
+  const updateAgeHtml = `
+    <div>
+      <h4>Última actualización registrada</h4>
+      <p style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin:0.25rem 0 0;">
+        <strong>${escapeHtml(ageInfo.dateStr ? formatDateEs(ageInfo.dateStr) : "Sin fecha registrada")}</strong>
+        ${ageInfo.badgeHtml}
+      </p>
+    </div>
+  `;
+
   // El último apartado debe ser siempre la situación actual del proceso selectivo
   document.getElementById("modal-body").innerHTML = `
     <div>
       <h4>Descripción</h4>
       <p>${escapeHtml(p.descripcion || "—")}</p>
     </div>
+    ${updateAgeHtml}
     ${examHtml}
     <div>
       <h4>Historial de hitos y publicaciones (ordenado por fecha)</h4>
@@ -276,10 +402,224 @@ function setIncursoState(id, isActive) {
   localStorage.setItem("buscaopos_incurso", JSON.stringify(map));
 }
 
+function getMemorizedBajaCausas() {
+  let saved = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem(BAJA_CAUSAS_STORAGE_KEY) || "[]");
+    if (Array.isArray(raw)) saved = raw;
+  } catch {
+    saved = [];
+  }
+  const result = [DEFAULT_BAJA_CAUSA];
+  const seen = new Set([DEFAULT_BAJA_CAUSA.toLowerCase()]);
+  saved.forEach((c) => {
+    const clean = String(c || "").trim();
+    if (clean && !seen.has(clean.toLowerCase())) {
+      seen.add(clean.toLowerCase());
+      result.push(clean);
+    }
+  });
+  return result;
+}
+
+function memorizeBajaCausa(causa) {
+  const clean = String(causa || "").trim();
+  if (!clean) return;
+  const current = getMemorizedBajaCausas();
+  if (current.some((c) => c.toLowerCase() === clean.toLowerCase())) return;
+  const customOnly = current.slice(1);
+  customOnly.push(clean);
+  localStorage.setItem(BAJA_CAUSAS_STORAGE_KEY, JSON.stringify(customOnly));
+}
+
+function getBajaMotivosMap() {
+  try {
+    return JSON.parse(localStorage.getItem(BAJA_MOTIVOS_STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function setBajaMotivo(id, motivo) {
+  const map = getBajaMotivosMap();
+  map[id] = motivo;
+  localStorage.setItem(BAJA_MOTIVOS_STORAGE_KEY, JSON.stringify(map));
+}
+
+function clearBajaMotivo(id) {
+  const map = getBajaMotivosMap();
+  if (id in map) {
+    delete map[id];
+    localStorage.setItem(BAJA_MOTIVOS_STORAGE_KEY, JSON.stringify(map));
+  }
+}
+
+function renderBajaStep2Options() {
+  const select = document.getElementById("baja-causa-select");
+  const customWrap = document.getElementById("baja-custom-wrap");
+  const customInput = document.getElementById("baja-causa-custom");
+  const sugWrap = document.getElementById("baja-sugerencias-wrap");
+  const sugContainer = document.getElementById("baja-sugerencias");
+  if (!select) return;
+
+  const memorized = getMemorizedBajaCausas();
+  select.innerHTML = [
+    ...memorized.map(
+      (c, idx) =>
+        `<option value="${escapeHtml(c)}"${idx === 0 ? " selected" : ""}>${escapeHtml(c)}${idx === 0 ? " (por defecto)" : ""}</option>`
+    ),
+    `<option value="__otra__">✏️ Otra causa (escribir y memorizar)...</option>`,
+  ].join("");
+
+  select.value = DEFAULT_BAJA_CAUSA;
+  if (customWrap) customWrap.style.display = "none";
+  if (customInput) {
+    customInput.value = "";
+    customInput.required = false;
+  }
+
+  const memorizedLower = new Set(memorized.map((c) => c.toLowerCase()));
+  const pendingSuggestions = SUGGESTED_BAJA_CAUSAS.filter(
+    (s) => !memorizedLower.has(s.toLowerCase())
+  );
+
+  if (sugWrap && sugContainer) {
+    if (!pendingSuggestions.length) {
+      sugWrap.style.display = "none";
+    } else {
+      sugWrap.style.display = "flex";
+      sugContainer.innerHTML = pendingSuggestions
+        .map(
+          (s) =>
+            `<button type="button" class="baja-chip" data-baja-suggestion="${escapeHtml(s)}">+ ${escapeHtml(s)}</button>`
+        )
+        .join("");
+      sugContainer.querySelectorAll("[data-baja-suggestion]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const val = chip.getAttribute("data-baja-suggestion") || "";
+          select.value = "__otra__";
+          if (customWrap) customWrap.style.display = "flex";
+          if (customInput) {
+            customInput.value = val;
+            customInput.required = true;
+            customInput.focus();
+          }
+        });
+      });
+    }
+  }
+}
+
+function showBajaModalStep(step) {
+  const step1 = document.getElementById("baja-step-1");
+  const step2 = document.getElementById("baja-step-2");
+  const badge = document.getElementById("baja-step-badge");
+  const title = document.getElementById("baja-modal-title");
+  const subtitle = document.getElementById("baja-modal-subtitle");
+  if (!step1 || !step2) return;
+
+  if (step === 1) {
+    step1.style.display = "flex";
+    step2.style.display = "none";
+    if (badge) badge.textContent = "Seguridad · Paso 1 de 2";
+    if (title) title.textContent = "⚠️ ¿Desactivar proceso selectivo?";
+    if (subtitle) subtitle.textContent = "Confirma que deseas dar de baja este proceso de tu seguimiento activo.";
+  } else {
+    step1.style.display = "none";
+    step2.style.display = "flex";
+    if (badge) badge.textContent = "Seguridad · Paso 2 de 2";
+    if (title) title.textContent = "🛑 Confirmación de refuerzo y causa";
+    if (subtitle) subtitle.textContent = "Indica el motivo de la baja. Las nuevas causas se memorizan para próximas veces.";
+    renderBajaStep2Options();
+  }
+}
+
+function openBajaConfirmModal(id) {
+  const modal = document.getElementById("baja-confirm-modal");
+  const p = (dashboardData?.procesos || []).find((x) => x.id === id);
+  if (!modal || !p) return;
+
+  pendingBajaId = id;
+  const nameEl = document.getElementById("baja-process-name");
+  const orgEl = document.getElementById("baja-process-org");
+  const step2NameEl = document.getElementById("baja-step2-process-name");
+  if (nameEl) nameEl.textContent = p.titulo;
+  if (orgEl) orgEl.textContent = `${p.organismo} · ${p.cuerpo}`;
+  if (step2NameEl) step2NameEl.textContent = `«${p.titulo}»`;
+
+  showBajaModalStep(1);
+  modal.showModal();
+}
+
+function initBajaConfirmModal() {
+  const modal = document.getElementById("baja-confirm-modal");
+  const closeBtn = document.getElementById("baja-modal-close");
+  const step1Cancel = document.getElementById("baja-step1-cancel");
+  const step1Next = document.getElementById("baja-step1-next");
+  const step2Form = document.getElementById("baja-step-2");
+  const step2Back = document.getElementById("baja-step2-back");
+  const step2Cancel = document.getElementById("baja-step2-cancel");
+  const select = document.getElementById("baja-causa-select");
+  const customWrap = document.getElementById("baja-custom-wrap");
+  const customInput = document.getElementById("baja-causa-custom");
+  if (!modal || !step2Form) return;
+
+  const cancelFlow = () => {
+    pendingBajaId = null;
+    modal.close();
+  };
+
+  closeBtn?.addEventListener("click", cancelFlow);
+  step1Cancel?.addEventListener("click", cancelFlow);
+  step2Cancel?.addEventListener("click", cancelFlow);
+  step1Next?.addEventListener("click", () => showBajaModalStep(2));
+  step2Back?.addEventListener("click", () => showBajaModalStep(1));
+
+  select?.addEventListener("change", () => {
+    if (select.value === "__otra__") {
+      if (customWrap) customWrap.style.display = "flex";
+      if (customInput) {
+        customInput.required = true;
+        customInput.focus();
+      }
+    } else {
+      if (customWrap) customWrap.style.display = "none";
+      if (customInput) {
+        customInput.required = false;
+      }
+    }
+  });
+
+  step2Form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!pendingBajaId) {
+      modal.close();
+      return;
+    }
+    const causa =
+      select.value === "__otra__"
+        ? (customInput?.value || "").trim()
+        : select.value.trim();
+
+    if (!causa) {
+      customInput?.focus();
+      return;
+    }
+
+    memorizeBajaCausa(causa);
+    setIncursoState(pendingBajaId, false);
+    setBajaMotivo(pendingBajaId, causa);
+    pendingBajaId = null;
+    modal.close();
+    renderProcesos();
+  });
+}
+
 function updateSyncBajasBtn(procesos) {
   const btn = document.getElementById("sync-incurso-btn");
   const showBtn = document.getElementById("toggle-show-bajas");
   const map = getIncursoMap();
+  const motivosMap = getBajaMotivosMap();
   const desactivados = (procesos || []).filter((p) => map[p.id] === false);
 
   if (showBtn) {
@@ -301,10 +641,13 @@ function updateSyncBajasBtn(procesos) {
   }
   const title = encodeURIComponent(`[Baja de procesos] Desactivar ${desactivados.length} proceso(s)`);
   const listTxt = desactivados
-    .map((p) => `- \`${p.id}\` — ${p.titulo} (${p.organismo})`)
+    .map((p) => {
+      const causa = motivosMap[p.id] || DEFAULT_BAJA_CAUSA;
+      return `- \`${p.id}\` — ${p.titulo} (${p.organismo}) · **Causa**: ${causa}`;
+    })
     .join("\n");
   const body = encodeURIComponent(
-    `### Procesos en los que ya no estoy incurso (\`activo: false\`, mantener vigilancia mensual de lista de reserva)\n${listTxt}\n\n*(Mantener las webs correspondientes activas en \`webs.md\` para futuras convocatorias).*`
+    `### Procesos en los que ya no estoy incurso (\`activo: false\`)\n${listTxt}\n\n*(Mantener vigilancia mensual de lista de reserva en los casos de suspenso a espera de lista, y mantener las webs correspondientes activas en \`webs.md\` para futuras convocatorias).*`
   );
   btn.href = `${REPO_URL}/issues/new?labels=training-feedback&title=${title}&body=${body}`;
   btn.textContent = `📤 Sincronizar bajas (${desactivados.length})`;
@@ -376,6 +719,7 @@ function initNewProcessModal() {
 async function init() {
   initTheme();
   initNewProcessModal();
+  initBajaConfirmModal();
   document.getElementById("modal-close").addEventListener("click", () => {
     document.getElementById("process-modal").close();
   });

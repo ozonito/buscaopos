@@ -442,3 +442,92 @@ body {
   flex: none;
 }
 
+/* Contador de días desde última actualización (< 15 días en amarillo chillón) */
+.badge-recent-yellow {
+  background: #fff000;
+  color: #090d16;
+  border: 1px solid #facc15;
+  font-weight: 800;
+  box-shadow: 0 0 12px rgba(255, 240, 0, 0.55);
+}
+
+.badge-stale-days {
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.process-card.is-recent-update {
+  border-color: rgba(255, 240, 0, 0.65);
+  box-shadow: 0 0 0 1px rgba(255, 240, 0, 0.25), var(--shadow);
+}
+
+.badge-baja-motivo {
+  background: var(--err-bg);
+  color: var(--err);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+/* Botón de peligro y modal de doble confirmación de baja */
+.btn-danger {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #fff;
+}
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.baja-process-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+}
+
+.baja-warning-banner {
+  background: var(--err-bg);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.baja-suggestions-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.baja-suggestions-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.baja-suggestions-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.baja-chip {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.baja-chip:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+

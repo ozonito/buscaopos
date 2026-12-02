@@ -60,6 +60,7 @@ def rebuild_dashboard() -> None:
                 "hora_llamamiento",
                 "solo_lista_reserva",
                 "lista_reserva_publicada",
+                "motivo_baja",
                 "keywords",
                 "ultima_revision",
                 "descripcion",
@@ -80,7 +81,17 @@ def rebuild_dashboard() -> None:
 
 
 def handle_baja(body: str, today_str: str) -> str:
-    ids = re.findall(r"`([a-zA-Z0-9_\-]+)`", body)
+    default_causa = "Suspenso · A la espera de lista de reserva"
+    causa_by_id: dict[str, str] = {}
+    for line in body.splitlines():
+        m_id = re.search(r"`([a-zA-Z0-9_\-]+)`", line)
+        if not m_id:
+            continue
+        fid = m_id.group(1)
+        m_causa = re.search(r"\*\*Causa\*\*:\s*(.+)$", line)
+        causa_by_id[fid] = m_causa.group(1).strip() if m_causa else default_causa
+
+    ids = list(causa_by_id.keys()) or re.findall(r"`([a-zA-Z0-9_\-]+)`", body)
     updated = []
     for fid in ids:
         p = t.FICHAS_DIR / f"{fid}.md"
@@ -88,10 +99,17 @@ def handle_baja(body: str, today_str: str) -> str:
             continue
         ficha = t.parse_ficha(p)
         meta = ficha["_raw_meta"]
+        causa = causa_by_id.get(fid, default_causa)
+        espera_reserva = any(k in causa.lower() for k in ("lista", "reserva", "suspenso"))
         meta["activo"] = False
-        meta["solo_lista_reserva"] = True
+        meta["motivo_baja"] = causa
+        meta["solo_lista_reserva"] = espera_reserva
         meta.setdefault("lista_reserva_publicada", False)
-        meta["estado"] = "BAJA / SUSPENDIDO · SOLO LISTA DE RESERVA"
+        meta["estado"] = (
+            "BAJA / SUSPENDIDO · SOLO LISTA DE RESERVA"
+            if espera_reserva
+            else f"BAJA · {causa.upper()}"
+        )
         meta["ultima_revision"] = today_str
         yaml_str = yaml.safe_dump(meta, allow_unicode=True, sort_keys=False).strip()
         sections = ficha["_sections"]
@@ -102,13 +120,13 @@ def handle_baja(body: str, today_str: str) -> str:
             if k in sections and sections[k].strip():
                 parts.append(f"## {k}\n{sections[k].strip()}")
         p.write_text("\n\n".join(parts) + "\n", encoding="utf-8")
-        updated.append(fid)
+        updated.append(f"{fid} ({causa})")
 
     if updated:
         rebuild_dashboard()
         return (
-            f"Procesos ocultados (`activo: false`, `solo_lista_reserva: true`): {', '.join(updated)}. "
-            "Seguirán vigilados mensualmente por si se publica su lista de reserva."
+            f"Procesos desactivados (`activo: false`): {', '.join(updated)}. "
+            "Los marcados por suspenso/lista de reserva seguirán vigilados mensualmente por si se publica la lista."
         )
     return "No se encontró ninguna ficha coincidente para desactivar."
 
