@@ -847,6 +847,33 @@ def main() -> None:
 
             if changed:
                 changed_urls.add(url)
+                exam_pdf_re = re.compile(
+                    r"examen|ejercicio|idioma|ingl[eé]s|lista_def|listado_def|llamamiento|lugar|fecha|tribunal|convoca",
+                    re.IGNORECASE,
+                )
+                pdf_candidates = [
+                    lk
+                    for lk in (added_doc_links + links)
+                    if (".pdf" in lk["url"].lower() or "/documents/" in lk["url"].lower())
+                    and (exam_pdf_re.search(lk["url"]) or exam_pdf_re.search(lk["text"]))
+                ]
+                seen_pdf_urls: set[str] = set()
+                exam_pdf_extracts = []
+                for lk in pdf_candidates:
+                    purl = lk["url"]
+                    if purl in seen_pdf_urls:
+                        continue
+                    seen_pdf_urls.add(purl)
+                    p_st, p_ct, p_bytes = fetch_url(purl, retries=2)
+                    if 200 <= p_st < 400 and p_bytes and ("pdf" in p_ct or purl.lower().endswith(".pdf") or p_bytes[:4] == b"%PDF"):
+                        p_txt = extract_text_from_pdf(p_bytes, max_pages=4)
+                        if p_txt:
+                            exam_pdf_extracts.append(
+                                {"url": purl, "titulo": lk["text"][:140], "texto": p_txt[:2200]}
+                            )
+                    if len(exam_pdf_extracts) >= 2:
+                        break
+
                 changed_sources.append(
                     {
                         "nombre": src["nombre"],
@@ -855,6 +882,7 @@ def main() -> None:
                         "nuevos_enlaces_detectados": added_doc_links[:15],
                         "extracto": text_sample,
                         "enlaces_destacados": links[:35],
+                        "extractos_pdfs_examen": exam_pdf_extracts,
                     }
                 )
 
@@ -1054,7 +1082,79 @@ def main() -> None:
     save_json(DASHBOARD_FILE, dashboard_payload)
     # Also copy dashboard.json to docs/data/dashboard.json so GitHub Pages serves it cleanly
     save_json(ROOT_DIR / "docs" / "data" / "dashboard.json", dashboard_payload)
+    generate_exams_ics(procesos_out, ROOT_DIR / "docs" / "data" / "examenes.ics")
     print(f"[OK] Dashboard actualizado: {len(procesos_out)} procesos, {len(source_statuses)} fuentes.")
+
+
+def generate_exams_ics(procesos: list[dict[str, Any]], out_path: Path) -> None:
+    """Genera un calendario .ics suscribible con todos los exámenes convocados y avisos 15 y 7 días antes."""
+    from datetime import timedelta
+
+    def ics_esc(s: str) -> str:
+        return (
+            str(s or "")
+            .replace("\\", "\\\\")
+            .replace("\n", "\\n")
+            .replace(",", "\\,")
+            .replace(";", "\\;")
+        )
+
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Buscaopos//Calendario de Examenes//ES",
+        "CALSCALE:GREGORIAN",
+        "X-WR-CALNAME:Buscaopos · Exámenes Oposiciones",
+        "X-WR-TIMEZONE:Atlantic/Canary",
+    ]
+    now_stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    count = 0
+    for p in procesos:
+        f_ex = str(p.get("fecha_examen") or "").strip()
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", f_ex):
+            continue
+        try:
+            d_ex = datetime.strptime(f_ex, "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        hora = str(p.get("hora_llamamiento") or "").strip()
+        summary = f"📝 EXAMEN: {p.get('titulo', '')}" + (f" ({hora})" if hora else "")
+        desc = (
+            f"Organismo: {p.get('organismo', '')}\n"
+            f"Último trámite: {p.get('ultimo_tramite', '')}\n"
+            f"Web: {p.get('url_portal', '')}\n"
+            f"Documento: {p.get('ultimo_documento_url', '')}"
+        )
+        uid = f"{p.get('id', 'exam')}-{f_ex}@buscaopos"
+        dt_start = d_ex.strftime("%Y%m%d")
+        dt_end = (d_ex + timedelta(days=1)).strftime("%Y%m%d")
+        lines.extend(
+            [
+                "BEGIN:VEVENT",
+                f"UID:{uid}",
+                f"DTSTAMP:{now_stamp}",
+                f"DTSTART;VALUE=DATE:{dt_start}",
+                f"DTEND;VALUE=DATE:{dt_end}",
+                f"SUMMARY:{ics_esc(summary)}",
+                f"DESCRIPTION:{ics_esc(desc)}",
+                "BEGIN:VALARM",
+                "ACTION:DISPLAY",
+                "TRIGGER:-P15D",
+                f"DESCRIPTION:Faltan 15 días para el examen: {ics_esc(p.get('titulo', ''))}",
+                "END:VALARM",
+                "BEGIN:VALARM",
+                "ACTION:DISPLAY",
+                "TRIGGER:-P7D",
+                f"DESCRIPTION:Faltan 7 días para el examen: {ics_esc(p.get('titulo', ''))}",
+                "END:VALARM",
+                "END:VEVENT",
+            ]
+        )
+        count += 1
+    lines.append("END:VCALENDAR")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text("\r\n".join(lines) + "\r\n", encoding="utf-8")
+    print(f"[OK] Calendario ICS generado ({count} exámenes): {out_path}")
 
 
 if __name__ == "__main__":

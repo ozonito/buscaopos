@@ -68,6 +68,96 @@ def days_since(date_str: str, ref_date_str: str) -> int | None:
         return None
 
 
+STATE_FILE = ROOT_DIR / "data" / "scrape_state.json"
+EXAM_REMINDER_MILESTONES = (15, 7)
+
+
+def build_gcal_url(p: dict[str, Any]) -> str:
+    from urllib.parse import urlencode
+    from datetime import timedelta
+
+    f_ex = str(p.get("fecha_examen") or "").strip()
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", f_ex):
+        return ""
+    d_ex = date.fromisoformat(f_ex)
+    hora = str(p.get("hora_llamamiento") or "").strip()
+    title = f"📝 EXAMEN: {p.get('titulo', '')}" + (f" ({hora})" if hora else "")
+    details = (
+        f"Organismo: {p.get('organismo', '')}\n"
+        f"Último trámite: {p.get('ultimo_tramite', '')}\n"
+        f"Web: {p.get('url_portal', '')}\n"
+        f"Documento: {p.get('ultimo_documento_url', '')}"
+    )
+    dates = f"{d_ex.strftime('%Y%m%d')}/{(d_ex + timedelta(days=1)).strftime('%Y%m%d')}"
+    return "https://calendar.google.com/calendar/render?" + urlencode(
+        {"action": "TEMPLATE", "text": title, "dates": dates, "details": details}
+    )
+
+
+def detect_exam_alerts(
+    procesos: list[dict[str, Any]], today_str: str
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Devuelve (recordatorios_hoy_15_y_7_dias, proximos_examenes_futuros)."""
+    try:
+        today_dt = date.fromisoformat(today_str)
+    except ValueError:
+        today_dt = date.today()
+
+    sent_keys: set[str] = set()
+    if STATE_FILE.exists():
+        try:
+            st_data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+            sent_keys = set(st_data.get("exam_reminders_sent") or [])
+        except Exception:
+            sent_keys = set()
+
+    reminders_due: list[dict[str, Any]] = []
+    upcoming: list[dict[str, Any]] = []
+
+    for p in procesos:
+        f_ex = str(p.get("fecha_examen") or "").strip()
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", f_ex):
+            continue
+        try:
+            d_ex = date.fromisoformat(f_ex)
+        except ValueError:
+            continue
+        days_left = (d_ex - today_dt).days
+        if days_left < 0:
+            continue
+        entry = {
+            "proceso": p,
+            "fecha_examen": f_ex,
+            "hora_llamamiento": str(p.get("hora_llamamiento") or "").strip(),
+            "days_left": days_left,
+            "gcal_url": build_gcal_url(p),
+        }
+        upcoming.append(entry)
+        for milestone in EXAM_REMINDER_MILESTONES:
+            key = f"{p.get('id')}:{f_ex}:{milestone}d"
+            # Trigger on exact day (or 1 day window if a run was missed) and only once per milestone
+            if (milestone - 1) <= days_left <= milestone and key not in sent_keys:
+                reminders_due.append({**entry, "milestone": milestone, "key": key})
+
+    upcoming.sort(key=lambda x: x["days_left"])
+    return reminders_due, upcoming
+
+
+def mark_exam_reminders_sent(keys: list[str]) -> None:
+    if not keys or not STATE_FILE.exists():
+        return
+    try:
+        st_data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        existing = list(st_data.get("exam_reminders_sent") or [])
+        for k in keys:
+            if k not in existing:
+                existing.append(k)
+        st_data["exam_reminders_sent"] = existing[-200:]
+        STATE_FILE.write_text(json.dumps(st_data, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception as exc:
+        print(f"[WARN] No se pudo guardar exam_reminders_sent: {exc}")
+
+
 def analyze_state(data: dict[str, Any]) -> dict[str, Any]:
     today_str = data.get("fecha_legible") or datetime.utcnow().strftime("%Y-%m-%d")
     procesos: list[dict[str, Any]] = data.get("procesos", [])
@@ -104,6 +194,8 @@ def analyze_state(data: dict[str, Any]) -> dict[str, Any]:
             if f.get("estado_rastreo") != "ok"
         ]
 
+    exam_reminders_due, upcoming_exams = detect_exam_alerts(procesos, today_str)
+
     return {
         "today_str": today_str,
         "procesos": procesos,
@@ -114,6 +206,8 @@ def analyze_state(data: dict[str, Any]) -> dict[str, Any]:
         "ia_estado": ia_estado,
         "ia_error": ia_estado == "error",
         "fuentes_error": fuentes_error,
+        "exam_reminders_due": exam_reminders_due,
+        "upcoming_exams": upcoming_exams,
     }
 
 
@@ -127,9 +221,14 @@ def build_email(data: dict[str, Any], dashboard_url: str) -> tuple[str, str, dic
     otros_procesos = st["otros_procesos"]
     ia_error = st["ia_error"]
     fuentes_error = st["fuentes_error"]
+    exam_reminders_due = st["exam_reminders_due"]
+    upcoming_exams = st["upcoming_exams"]
 
-    total_alertas = len(procesos_modificados) + len(novedades_hoy)
-    if ia_error:
+    total_alertas = len(procesos_modificados) + len(novedades_hoy) + len(exam_reminders_due)
+    if exam_reminders_due:
+        first_rem = exam_reminders_due[0]
+        subject = f"📅 RECORDATORIO EXAMEN ({first_rem['milestone']} días) · {first_rem['proceso'].get('titulo','')} ({today_str})"
+    elif ia_error:
         subject = f"🚨 Buscaopos · ERROR DE IA + Parte diario ({today_str})"
     elif procesos_modificados:
         subject = f"🔔 Buscaopos · {len(procesos_modificados)} proceso(s) con cambios hoy ({today_str})"
@@ -318,7 +417,43 @@ def build_email(data: dict[str, Any], dashboard_url: str) -> tuple[str, str, dic
         else ""
     )
 
+    # Exam reminders (15 and 7 days before) + upcoming exams section
+    exam_section = ""
+    if exam_reminders_due or upcoming_exams:
+        rem_html = ""
+        if exam_reminders_due:
+            rem_cards = "".join(
+                f"<div style='border:2px solid #eab308;background:#fefce8;border-radius:8px;padding:12px 14px;margin-bottom:10px;'>"
+                f"<strong style='color:#854d0e;font-size:15px;'>⏰ ¡FALTAN {r['days_left']} DÍA(S) (aviso {r['milestone']}d)! — {esc(r['proceso'].get('titulo',''))}</strong><br>"
+                f"<span style='font-size:13px;color:#713f12;'>Fecha de examen: <strong>{esc(r['fecha_examen'])}</strong>"
+                f"{' · Llamamiento: <strong>' + esc(r['hora_llamamiento']) + '</strong>' if r['hora_llamamiento'] else ''}</span><br>"
+                f"<div style='margin-top:8px;'>"
+                f"<a href='{esc(r['proceso'].get('url_portal', dashboard_url))}' style='display:inline-block;padding:5px 10px;background:#2563eb;color:#fff;text-decoration:none;border-radius:5px;font-size:12px;font-weight:600;margin-right:6px;'>🔗 Web del proceso</a>"
+                f"<a href='{esc(r['gcal_url'])}' style='display:inline-block;padding:5px 10px;background:#16a34a;color:#fff;text-decoration:none;border-radius:5px;font-size:12px;font-weight:600;'>📅 Agendar en Google Calendar</a>"
+                f"</div></div>"
+                for r in exam_reminders_due
+            )
+            rem_html = rem_cards
+        up_html = ""
+        if upcoming_exams:
+            up_items = "".join(
+                f"<li style='margin-bottom:6px;'>"
+                f"<strong>{esc(u['fecha_examen'])}</strong>"
+                f"{' (' + esc(u['hora_llamamiento']) + ')' if u['hora_llamamiento'] else ''} "
+                f"— <strong>{esc(u['proceso'].get('titulo',''))}</strong> "
+                f"(faltan <strong>{u['days_left']} días</strong>) · "
+                f"<a href='{esc(u['gcal_url'])}' style='color:#16a34a;font-weight:600;'>📅 Google Calendar</a>"
+                f"</li>"
+                for u in upcoming_exams
+            )
+            up_html = (
+                "<p style='margin:6px 0 4px;font-size:13px;color:#334155;'><strong>📅 Próximos exámenes convocados:</strong></p>"
+                f"<ul style='margin:0 0 12px;padding-left:18px;font-size:13px;'>{up_items}</ul>"
+            )
+        exam_section = rem_html + up_html
+
     resumen = data.get("resumen", {})
+    ics_url = dashboard_url.rstrip("/") + "/data/examenes.ics"
     html = f"""
     <html>
       <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1e293b;max-width:780px;margin:0 auto;padding:16px;">
@@ -330,10 +465,12 @@ def build_email(data: dict[str, Any], dashboard_url: str) -> tuple[str, str, dic
             {total_alertas} novedad(es)/cambio(s) hoy
           </p>
           <p style="margin:10px 0 0;">
-            <a href="{esc(dashboard_url)}" style="display:inline-block;padding:7px 14px;background:#60a5fa;color:#0b1120;text-decoration:none;border-radius:6px;font-weight:700;font-size:13px;">Abrir Panel Buscaopos</a>
+            <a href="{esc(dashboard_url)}" style="display:inline-block;padding:7px 14px;background:#60a5fa;color:#0b1120;text-decoration:none;border-radius:6px;font-weight:700;font-size:13px;margin-right:8px;">Abrir Panel Buscaopos</a>
+            <a href="{esc(ics_url)}" style="display:inline-block;padding:7px 14px;background:#334155;color:#f8fafc;text-decoration:none;border-radius:6px;font-weight:600;font-size:13px;">📅 Calendario ICS</a>
           </p>
         </div>
         {health_section}
+        {exam_section}
         {mod_section}
         {nov_section}
         {overview_section}
@@ -346,22 +483,36 @@ def build_email(data: dict[str, Any], dashboard_url: str) -> tuple[str, str, dic
     return subject, html, st
 
 
-def send_telegram_alert(st: dict[str, Any], dashboard_url: str) -> None:
+def send_telegram_alert(st: dict[str, Any], dashboard_url: str) -> bool:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
-        return
+        return False
 
     mod = st["procesos_modificados"]
     nov = st["novedades_hoy"]
     ia_error = st["ia_error"]
     fuentes_error = st["fuentes_error"]
+    exam_reminders_due = st["exam_reminders_due"]
 
-    if not mod and not nov and not ia_error and not fuentes_error:
-        print("[INFO] Telegram: sin novedades ni errores que alertar en esta pasada.")
-        return
+    if not mod and not nov and not ia_error and not fuentes_error and not exam_reminders_due:
+        print("[INFO] Telegram: sin novedades, recordatorios ni errores que alertar en esta pasada.")
+        return False
 
     lines = [f"⚖️ <b>Buscaopos · Aviso ({esc(st['today_str'])})</b>"]
+
+    if exam_reminders_due:
+        lines.append("\n📅 <b>RECORDATORIO DE EXAMEN:</b>")
+        for r in exam_reminders_due:
+            p = r["proceso"]
+            hora_txt = f" · {esc(r['hora_llamamiento'])}" if r["hora_llamamiento"] else ""
+            lines.append(
+                f"⏰ <b>Faltan {r['days_left']} día(s) (aviso {r['milestone']}d)</b>\n"
+                f"• <b>{esc(p.get('titulo',''))}</b>\n"
+                f"  🗓️ {esc(r['fecha_examen'])}{hora_txt}\n"
+                f"  🔗 <a href=\"{esc(p.get('url_portal', dashboard_url))}\">Web</a> · "
+                f"📅 <a href=\"{esc(r['gcal_url'])}\">Google Calendar</a>"
+            )
 
     if ia_error:
         lines.append("\n🚨 <b>ERROR DE IA (Gemini):</b> falló el análisis automático. Se reintentará en la próxima pasada.")
@@ -412,10 +563,12 @@ def send_telegram_alert(st: dict[str, Any], dashboard_url: str) -> None:
         with urllib.request.urlopen(req, timeout=20) as resp:
             if resp.status == 200:
                 print("[OK] Alerta enviada por Telegram.")
-            else:
-                print(f"[WARN] Telegram API devolvió {resp.status}")
+                return True
+            print(f"[WARN] Telegram API devolvió {resp.status}")
+            return False
     except Exception as exc:
         print(f"[WARN] Error enviando alerta por Telegram: {exc}")
+        return False
 
 
 def main() -> None:
@@ -440,17 +593,22 @@ def main() -> None:
         print(f"[OK] HTML guardado en {args.output_html}")
         return
 
-    # 1. Instant Telegram alerts (always runs on both 11:00 and 17:30 passes if news or errors)
-    send_telegram_alert(st, dashboard_url)
+    # 1. Instant Telegram alerts (always runs on both 11:00 and 17:30 passes if news, exam reminders, or errors)
+    tg_sent = send_telegram_alert(st, dashboard_url)
 
     # 2. Email dispatch:
-    # On morning 11:00 pass, send email immediately ONLY if there are updates/novedades or IA error.
+    # On morning 11:00 pass, send email immediately ONLY if there are updates/novedades, exam reminders, or IA error.
     # On evening 17:30 pass (or manual run), ALWAYS send the full daily digest email.
     schedule = os.environ.get("GITHUB_EVENT_SCHEDULE", "").strip()
     is_morning_pass = schedule == "0 11 * * *"
-    has_urgent = bool(st["procesos_modificados"] or st["novedades_hoy"] or st["ia_error"])
+    has_urgent = bool(
+        st["procesos_modificados"]
+        or st["novedades_hoy"]
+        or st["ia_error"]
+        or st["exam_reminders_due"]
+    )
     if is_morning_pass and not has_urgent:
-        print("[INFO] Pasada de las 11:00 sin novedades ni errores de IA; el parte diario completo se enviará a las 17:30.")
+        print("[INFO] Pasada de las 11:00 sin novedades, recordatorios ni errores de IA; el parte diario completo se enviará a las 17:30.")
         return
 
     smtp_host = os.environ.get("SMTP_HOST", "").strip()
@@ -459,24 +617,28 @@ def main() -> None:
     smtp_pass = os.environ.get("SMTP_PASS", "").strip()
     email_to = os.environ.get("EMAIL_TO", "").strip()
 
+    email_sent = False
     if not all([smtp_host, smtp_user, smtp_pass, email_to]):
         print(
             f"[INFO] Parte diario listo ({subject}), pero faltan secrets SMTP "
             "(SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, EMAIL_TO) para enviarlo automáticamente."
         )
-        return
+    else:
+        msg = MIMEMultipart("alternative")
+        msg["Subject"] = subject
+        msg["From"] = smtp_user
+        msg["To"] = email_to
+        msg.attach(MIMEText(html, "html", "utf-8"))
 
-    msg = MIMEMultipart("alternative")
-    msg["Subject"] = subject
-    msg["From"] = smtp_user
-    msg["To"] = email_to
-    msg.attach(MIMEText(html, "html", "utf-8"))
+        with smtplib.SMTP(smtp_host, smtp_port) as server:
+            server.starttls()
+            server.login(smtp_user, smtp_pass)
+            server.sendmail(smtp_user, [email_to], msg.as_string())
+        print(f"[OK] Parte diario enviado a {email_to}: {subject}")
+        email_sent = True
 
-    with smtplib.SMTP(smtp_host, smtp_port) as server:
-        server.starttls()
-        server.login(smtp_user, smtp_pass)
-        server.sendmail(smtp_user, [email_to], msg.as_string())
-    print(f"[OK] Parte diario enviado a {email_to}: {subject}")
+    if (tg_sent or email_sent) and st["exam_reminders_due"]:
+        mark_exam_reminders_sent([r["key"] for r in st["exam_reminders_due"]])
 
 
 if __name__ == "__main__":
