@@ -866,10 +866,15 @@ def main() -> None:
                     seen_pdf_urls.add(purl)
                     p_st, p_ct, p_bytes = fetch_url(purl, retries=2)
                     if 200 <= p_st < 400 and p_bytes and ("pdf" in p_ct or purl.lower().endswith(".pdf") or p_bytes[:4] == b"%PDF"):
-                        p_txt = extract_text_from_pdf(p_bytes, max_pages=4)
+                        p_txt = extract_text_from_pdf(p_bytes, max_pages=12)
                         if p_txt:
+                            snippet = (
+                                p_txt
+                                if len(p_txt) <= 3600
+                                else p_txt[:1500] + " [...] " + p_txt[-2000:]
+                            )
                             exam_pdf_extracts.append(
-                                {"url": purl, "titulo": lk["text"][:140], "texto": p_txt[:2200]}
+                                {"url": purl, "titulo": lk["text"][:140], "texto": snippet}
                             )
                     if len(exam_pdf_extracts) >= 2:
                         break
