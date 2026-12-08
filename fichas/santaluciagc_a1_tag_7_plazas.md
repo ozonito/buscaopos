@@ -8,15 +8,15 @@ cuerpo: Técnico/a de Administración General (Subgrupo A1)
 grupo: A1
 sistema: Turno Libre
 estado: Publicada lista provisional de admitidos y excluidos; en plazo de subsanación
-ultimo_tramite: Publicación de la lista provisional de admitidos y excluidos en BOP
-  nº 140 (23/11/2026)
-siguiente_paso: Esperar la publicación de la lista definitiva de admitidos y excluidos,
-  nombramiento de Tribunal y fecha de examen
+ultimo_tramite: Publicación del listado provisional de aspirantes admitidos y excluidos
+  en BOP nº 140
+siguiente_paso: Aprobación y publicación de la lista definitiva de admitidos y excluidos,
+  junto con la convocatoria y fecha del primer ejercicio
 activo: true
 url_portal: https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/
 ultimo_documento_url: https://www.santaluciagc.com/wp-content/uploads/2026/07/LISTADO-PROVISIONAL-DE-ADMITIDOS-Y-EXCLUIDOS-7-TAG.pdf
-ultimo_documento_titulo: Listado provisional de aspirantes admitidos y excluidos (TAG
-  7 Plazas)
+ultimo_documento_titulo: ANUNCIO BOP Nº 140 de fecha 23 de noviembre de 2026, por
+  el que se publica listado provisional de aspirantes admitidos/as y excluidos/as
 ultimo_documento_fecha: '2026-11-23'
 keywords:
 - Santa Lucía de Tirajana
@@ -34,8 +34,9 @@ Convocatoria de 7 plazas de Técnico/a de Administración General (Subgrupo A1) 
 - **Boletín de referencia**: BOP de Las Palmas
 
 ## Historial de hitos y publicaciones
+- **2026-12-08**: Publicado listado provisional de admitidos/excluidos con plazo de subsanación hasta el 07/12/2026
 - **2026-12-08**: Publicado listado provisional de aspirantes admitidos y excluidos con plazo de subsanación hasta el 07/12/2026
 - **2026-07-06**: Publicadas bases específicas en el BOP de Las Palmas y anexos editables de solicitud de participación.
 
 ## Situación actual del proceso selectivo
-Publicado el listado provisional de aspirantes admitidos y excluidos en el BOP nº 140 de 23 de noviembre de 2026, abriéndose el plazo de subsanación de instancias hasta el 7 de diciembre de 2026. El proceso se encuentra a la espera de la aprobación de la lista definitiva de admitidos y excluidos y la convocatoria del primer ejercicio.
+Se ha publicado el listado provisional de aspirantes admitidos y excluidos en el BOP de 23 de noviembre de 2026 (BOP nº 140), estableciéndose el plazo de subsanación de instancias hasta el 7 de diciembre de 2026. El proceso avanza hacia la aprobación de la lista definitiva y la posterior convocatoria del primer ejercicio.

@@ -8,14 +8,15 @@ cuerpo: Escala Técnica (Subgrupo A1 · Económicas, Empresariales o ADE)
 grupo: A1
 sistema: Concurso-Oposición (Turno Libre)
 estado: Publicada lista definitiva, Tribunal y fecha de examen
-ultimo_tramite: Publicación de la lista definitiva de admitidos/excluidos y fecha
+ultimo_tramite: Publicación de la lista definitiva de admitidos y excluidos y fecha
   de examen en el BOC
-siguiente_paso: Celebración del primer ejercicio en la fecha y hora convocadas
+siguiente_paso: Celebración del primer ejercicio de la fase de oposición en la fecha
+  y lugar indicados
 activo: true
 url_portal: https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade
 ultimo_documento_url: https://www.ulpgc.es/sites/default/files/ArchivosULPGC/spersonal-pas/5_1_boc_res_lista_def_adm-excl_a1_economicas.pdf
-ultimo_documento_titulo: Resolución BOC Lista Definitiva Admitidos y Excluidos y Fecha
-  de Examen - Escala Técnica A1
+ultimo_documento_titulo: Resolución publicada en el BOC sobre la lista definitiva
+  de aspirantes admitidos y excluidos, y fecha de examen
 ultimo_documento_fecha: '2026-12-04'
 keywords:
 - ULPGC
@@ -33,10 +34,11 @@ Convocatoria de acceso libre (concurso-oposición, 2 plazas) de la Escala Técni
 - **Boletines de referencia**: BOC (nº 120 de 17/06/2026) / BOE
 
 ## Historial de hitos y publicaciones
+- **2026-12-08**: Publicada resolución en el BOC nº 244 con la lista definitiva de admitidos, Tribunal y fecha de examen
 - **2026-12-08**: Publicada lista definitiva de admitidos y excluidos, tribunal y convocatoria de examen
 - **2026-11-04**: Publicado el nombramiento de los miembros del Tribunal Calificador.
 - **2026**: Publicada la lista provisional de aspirantes admitidos y excluidos.
 - **2026-06-17**: Publicadas las bases de la convocatoria en el BOC nº 120.
 
 ## Situación actual del proceso selectivo
-Se ha publicado la resolución en el BOC sobre la lista definitiva de aspirantes admitidos y excluidos, junto con el nombramiento del Tribunal Calificador y la fijación de la fecha, hora y lugar de celebración del primer ejercicio. El proceso se encuentra listo para la realización de la primera prueba de la oposición.
+Conforme a la resolución publicada en el BOC de 4 de diciembre de 2026 (BOC nº 244), se ha aprobado la lista definitiva de aspirantes admitidos y excluidos, se ha designado al Tribunal Calificador y se han fijado los detalles para la celebración del primer ejercicio de la oposición. El proceso se encuentra listo para la realización de la primera prueba.
