@@ -2,7 +2,9 @@ name: Buscaopos · Rastreo Diario
 
 on:
   schedule:
-    - cron: "0 16 * * *"
+    # 11:00 y 17:30 UTC (hora canaria en invierno; 12:00 y 18:30 en verano)
+    - cron: "0 11 * * *"
+    - cron: "30 17 * * *"
   workflow_dispatch:
     inputs:
       force_reanalyze:
@@ -34,19 +36,26 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r scripts/requirements.txt
 
+      - name: Instalar navegador Chromium (Playwright para sedes con JS)
+        run: python -m playwright install chromium
+
       - name: Ejecutar rastreo diario e investigación BOP/BOC
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FORCE_REANALYZE: ${{ github.event.inputs.force_reanalyze || 'false' }}
         run: python scripts/track.py
 
-      - name: Enviar aviso inmediato si hay modificaciones
+      - name: Enviar avisos (Correo diario + Telegram + Alertas de salud)
         env:
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
           DASHBOARD_URL: "https://ozonito.github.io/buscaopos/"
         run: python scripts/notify_changes.py
 

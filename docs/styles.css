@@ -624,5 +624,43 @@ body {
   line-height: 1.38;
 }
 
+/* Banner rojo de alerta de salud (IA o portales bloqueados/caídos) */
+.health-banner {
+  background: rgba(127, 29, 29, 0.35);
+  border: 1.5px solid #ef4444;
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.25rem;
+  color: #fecaca;
+}
+
+.health-banner h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  color: #fca5a5;
+}
+
+.health-banner p {
+  margin: 0.25rem 0;
+  font-size: 0.84rem;
+}
+
+.health-banner ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.82rem;
+}
+
+.health-banner li {
+  margin-bottom: 0.25rem;
+}
+
+.health-banner a {
+  color: #fef08a;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+
 
 

@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
 """
-Buscaopos Daily Email Digest & Change Notifier
-----------------------------------------------
-Envía un correo electrónico diario en HTML con:
-1. Los procesos selectivos modificados hoy (con último trámite, siguiente paso,
-   enlace directo a la web del proceso y al último documento publicado).
-2. Las novedades detectadas hoy en BOP/BOC y portales.
-3. Un resumen compacto del estado del resto de procesos activos con enlace directo
-   a la web de cada proceso y contador de días desde su última actualización.
+Buscaopos Daily Email Digest, Health Monitor & Telegram Alerter
+---------------------------------------------------------------
+Envía:
+1. Correo electrónico diario en HTML con:
+   - Alerta roja de salud si falló Gemini o algún portal devolvió error (p. ej. 403).
+   - Procesos selectivos modificados hoy (con último trámite, siguiente paso,
+     enlace directo a la web del proceso y al último documento publicado).
+   - Novedades detectadas hoy en BOP/BOC y portales.
+   - Resumen compacto del resto de procesos activos con enlace directo y días.
+2. Aviso instantáneo por Telegram (si TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID están
+   configurados) cuando hay procesos modificados, novedades o fallos de salud.
 
-Requiere los secrets en GitHub Actions:
-  SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, EMAIL_TO
+Comportamiento con 2 ejecuciones diarias (11:00 y 17:30 UTC):
+- En la pasada de las 11:00 ("0 11 * * *"): envía correo + Telegram al instante
+  si hay modificaciones/novedades o error de IA; si no hay cambios, espera al parte
+  diario completo de las 17:30.
+- En la pasada de las 17:30 ("30 17 * * *") o ejecución manual: envía SIEMPRE el
+  parte diario completo por correo (+ Telegram si hay novedades o fallos).
 """
 
 import argparse
@@ -19,7 +26,8 @@ import json
 import os
 import re
 import smtplib
-from datetime import datetime, date
+import urllib.request
+from datetime import date, datetime
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
@@ -60,15 +68,14 @@ def days_since(date_str: str, ref_date_str: str) -> int | None:
         return None
 
 
-def build_email(data: dict[str, Any], dashboard_url: str) -> tuple[str, str]:
+def analyze_state(data: dict[str, Any]) -> dict[str, Any]:
     today_str = data.get("fecha_legible") or datetime.utcnow().strftime("%Y-%m-%d")
     procesos: list[dict[str, Any]] = data.get("procesos", [])
     novedades_all: list[dict[str, Any]] = data.get("novedades", [])
     fuentes: list[dict[str, Any]] = data.get("fuentes", [])
+    salud: dict[str, Any] = data.get("salud") or {}
 
     novedades_hoy = [n for n in novedades_all if n.get("fecha") == today_str]
-    fuentes_con_cambios = [f for f in fuentes if f.get("cambio_detectado")]
-
     proc_by_id = {p["id"]: p for p in procesos if p.get("id")}
     modified_ids: set[str] = set()
 
@@ -83,15 +90,87 @@ def build_email(data: dict[str, Any], dashboard_url: str) -> tuple[str, str]:
     procesos_modificados = [p for p in procesos if p["id"] in modified_ids]
     otros_procesos = [p for p in procesos if p["id"] not in modified_ids]
 
+    ia_estado = salud.get("ia_estado") or ("ok" if data.get("ia_activa") else "disabled")
+    fuentes_error = salud.get("fuentes_error")
+    if fuentes_error is None:
+        fuentes_error = [
+            {
+                "nombre": f.get("nombre", ""),
+                "url": f.get("url", ""),
+                "ficha": f.get("ficha", "—"),
+                "http_status": f.get("http_status", 0),
+            }
+            for f in fuentes
+            if f.get("estado_rastreo") != "ok"
+        ]
+
+    return {
+        "today_str": today_str,
+        "procesos": procesos,
+        "proc_by_id": proc_by_id,
+        "novedades_hoy": novedades_hoy,
+        "procesos_modificados": procesos_modificados,
+        "otros_procesos": otros_procesos,
+        "ia_estado": ia_estado,
+        "ia_error": ia_estado == "error",
+        "fuentes_error": fuentes_error,
+    }
+
+
+def build_email(data: dict[str, Any], dashboard_url: str) -> tuple[str, str, dict[str, Any]]:
+    st = analyze_state(data)
+    today_str = st["today_str"]
+    procesos = st["procesos"]
+    proc_by_id = st["proc_by_id"]
+    novedades_hoy = st["novedades_hoy"]
+    procesos_modificados = st["procesos_modificados"]
+    otros_procesos = st["otros_procesos"]
+    ia_error = st["ia_error"]
+    fuentes_error = st["fuentes_error"]
+
     total_alertas = len(procesos_modificados) + len(novedades_hoy)
-    if procesos_modificados or novedades_hoy:
-        subject = (
-            f"🔔 Buscaopos · {len(procesos_modificados)} proceso(s) con cambios hoy ({today_str})"
-            if procesos_modificados
-            else f"🔔 Buscaopos · {len(novedades_hoy)} novedad(es) detectada(s) hoy ({today_str})"
-        )
+    if ia_error:
+        subject = f"🚨 Buscaopos · ERROR DE IA + Parte diario ({today_str})"
+    elif procesos_modificados:
+        subject = f"🔔 Buscaopos · {len(procesos_modificados)} proceso(s) con cambios hoy ({today_str})"
+    elif novedades_hoy:
+        subject = f"🔔 Buscaopos · {len(novedades_hoy)} novedad(es) detectada(s) hoy ({today_str})"
+    elif fuentes_error:
+        subject = f"⚠️ Buscaopos · Parte diario ({len(fuentes_error)} portal(es) con error) ({today_str})"
     else:
         subject = f"✅ Buscaopos · Parte diario sin novedades ({today_str})"
+
+    # Health alert banner (shown whenever IA failed or any portal returned an error)
+    health_section = ""
+    if ia_error or fuentes_error:
+        health_parts = []
+        if ia_error:
+            health_parts.append(
+                "<p style='margin:0 0 8px;color:#991b1b;font-weight:700;'>"
+                "❌ El análisis con IA (Gemini) ha fallado en esta ejecución. Los hashes se han preservado para reintentar automáticamente, pero revisa tus procesos prioritarios."
+                "</p>"
+            )
+        if fuentes_error:
+            err_items = "".join(
+                f"<li style='margin-bottom:4px;'>"
+                f"<strong>{esc(fe.get('nombre',''))}</strong> "
+                f"(HTTP {esc(fe.get('http_status', 0))}) — "
+                f"<a href='{esc(fe.get('url','#'))}' style='color:#991b1b;font-weight:700;'>Revisar web manualmente →</a>"
+                f"</li>"
+                for fe in fuentes_error
+            )
+            health_parts.append(
+                f"<p style='margin:0 0 6px;color:#7f1d1d;font-size:13px;'>"
+                f"<strong>⚠️ {len(fuentes_error)} portal(es) no accesibles automáticamente</strong> "
+                f"(se siguen vigilando en paralelo vía BOP/BOC; conviene echarles un vistazo en 1 clic):</p>"
+                f"<ul style='margin:0;padding-left:18px;font-size:13px;color:#7f1d1d;'>{err_items}</ul>"
+            )
+        health_section = (
+            "<div style='border:2px solid #dc2626;background:#fef2f2;border-radius:8px;padding:12px 16px;margin-bottom:16px;'>"
+            "<h3 style='margin:0 0 8px;color:#991b1b;font-size:15px;'>🚨 Alerta de salud del rastreo</h3>"
+            + "".join(health_parts)
+            + "</div>"
+        )
 
     # Section 1: Modified processes cards
     if procesos_modificados:
@@ -184,12 +263,18 @@ def build_email(data: dict[str, Any], dashboard_url: str) -> tuple[str, str]:
             f"<ul style='padding-left:18px;'>{''.join(nov_items)}</ul>"
         )
 
-    # Section 3: Compact overview of remaining active processes with direct web link
+    # Section 3: Compact overview of remaining active processes
+    error_urls = {fe.get("url", "").rstrip("/") for fe in fuentes_error}
     rows_html = []
     for p in otros_procesos:
         tramite = p.get("ultimo_tramite") or p.get("estado") or "—"
         siguiente = p.get("siguiente_paso") or "—"
         portal_url = p.get("url_portal") or dashboard_url
+        portal_err_tag = (
+            "<br><span style='display:inline-block;margin-top:3px;padding:1px 6px;border-radius:4px;background:#fee2e2;color:#991b1b;font-size:11px;font-weight:700;'>⚠️ Portal con error · Revisar</span>"
+            if portal_url.rstrip("/") in error_urls
+            else ""
+        )
         last_dt = extract_last_date(p)
         d_cnt = days_since(last_dt, today_str)
         if d_cnt is None:
@@ -206,6 +291,7 @@ def build_email(data: dict[str, Any], dashboard_url: str) -> tuple[str, str]:
             f"<td style='padding:8px;border:1px solid #e2e8f0;vertical-align:top;'>"
             f"<a href='{esc(portal_url)}' style='color:#1d4ed8;font-weight:600;text-decoration:none;'>{esc(p.get('titulo',''))}</a><br>"
             f"<span style='font-size:12px;color:#64748b;'>{esc(p.get('organismo',''))} · {esc(p.get('grupo',''))}</span>"
+            f"{portal_err_tag}"
             f"</td>"
             f"<td style='padding:8px;border:1px solid #e2e8f0;vertical-align:top;font-size:13px;'>"
             f"<strong>{esc(tramite)}</strong><br>"
@@ -247,6 +333,7 @@ def build_email(data: dict[str, Any], dashboard_url: str) -> tuple[str, str]:
             <a href="{esc(dashboard_url)}" style="display:inline-block;padding:7px 14px;background:#60a5fa;color:#0b1120;text-decoration:none;border-radius:6px;font-weight:700;font-size:13px;">Abrir Panel Buscaopos</a>
           </p>
         </div>
+        {health_section}
         {mod_section}
         {nov_section}
         {overview_section}
@@ -256,12 +343,84 @@ def build_email(data: dict[str, Any], dashboard_url: str) -> tuple[str, str]:
       </body>
     </html>
     """
-    return subject, html
+    return subject, html, st
+
+
+def send_telegram_alert(st: dict[str, Any], dashboard_url: str) -> None:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        return
+
+    mod = st["procesos_modificados"]
+    nov = st["novedades_hoy"]
+    ia_error = st["ia_error"]
+    fuentes_error = st["fuentes_error"]
+
+    if not mod and not nov and not ia_error and not fuentes_error:
+        print("[INFO] Telegram: sin novedades ni errores que alertar en esta pasada.")
+        return
+
+    lines = [f"⚖️ <b>Buscaopos · Aviso ({esc(st['today_str'])})</b>"]
+
+    if ia_error:
+        lines.append("\n🚨 <b>ERROR DE IA (Gemini):</b> falló el análisis automático. Se reintentará en la próxima pasada.")
+
+    if mod:
+        lines.append(f"\n🔔 <b>{len(mod)} proceso(s) modificado(s):</b>")
+        for p in mod[:8]:
+            tramite = p.get("ultimo_tramite") or p.get("estado") or "Actualización"
+            siguiente = p.get("siguiente_paso") or ""
+            portal_url = p.get("url_portal") or dashboard_url
+            doc_url = p.get("ultimo_documento_url") or ""
+            block = (
+                f"• <b>{esc(p.get('titulo',''))}</b>\n"
+                f"  📌 {esc(tramite)}\n"
+                f"  ↪ {esc(siguiente)}\n"
+                f"  🔗 <a href=\"{esc(portal_url)}\">Web del proceso</a>"
+            )
+            if doc_url:
+                block += f" · 📎 <a href=\"{esc(doc_url)}\">Último doc</a>"
+            lines.append(block)
+
+    if fuentes_error:
+        lines.append(f"\n⚠️ <b>{len(fuentes_error)} portal(es) con error HTTP:</b>")
+        for fe in fuentes_error[:6]:
+            lines.append(
+                f"• {esc(fe.get('nombre',''))} (HTTP {esc(fe.get('http_status',0))}) — "
+                f"<a href=\"{esc(fe.get('url','#'))}\">Abrir</a>"
+            )
+
+    lines.append(f"\n🌐 <a href=\"{esc(dashboard_url)}\">Abrir Panel Buscaopos</a>")
+    text = "\n".join(lines)[:4000]
+
+    try:
+        payload = json.dumps(
+            {
+                "chat_id": chat_id,
+                "text": text,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True,
+            }
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            if resp.status == 200:
+                print("[OK] Alerta enviada por Telegram.")
+            else:
+                print(f"[WARN] Telegram API devolvió {resp.status}")
+    except Exception as exc:
+        print(f"[WARN] Error enviando alerta por Telegram: {exc}")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Buscaopos Daily Email Digest")
-    parser.add_argument("--output-html", help="Guardar el HTML generado en un archivo y salir sin enviar SMTP")
+    parser = argparse.ArgumentParser(description="Buscaopos Daily Email Digest & Telegram Alerter")
+    parser.add_argument("--output-html", help="Guardar el HTML generado en un archivo y salir sin enviar")
     args = parser.parse_args()
 
     if not DASHBOARD_FILE.exists():
@@ -273,12 +432,25 @@ def main() -> None:
         "DASHBOARD_URL", "https://ozonito.github.io/buscaopos/"
     ).strip()
 
-    subject, html = build_email(data, dashboard_url)
+    subject, html, st = build_email(data, dashboard_url)
 
     if args.output_html:
         Path(args.output_html).write_text(html, encoding="utf-8")
         print(f"SUBJECT: {subject}")
         print(f"[OK] HTML guardado en {args.output_html}")
+        return
+
+    # 1. Instant Telegram alerts (always runs on both 11:00 and 17:30 passes if news or errors)
+    send_telegram_alert(st, dashboard_url)
+
+    # 2. Email dispatch:
+    # On morning 11:00 pass, send email immediately ONLY if there are updates/novedades or IA error.
+    # On evening 17:30 pass (or manual run), ALWAYS send the full daily digest email.
+    schedule = os.environ.get("GITHUB_EVENT_SCHEDULE", "").strip()
+    is_morning_pass = schedule == "0 11 * * *"
+    has_urgent = bool(st["procesos_modificados"] or st["novedades_hoy"] or st["ia_error"])
+    if is_morning_pass and not has_urgent:
+        print("[INFO] Pasada de las 11:00 sin novedades ni errores de IA; el parte diario completo se enviará a las 17:30.")
         return
 
     smtp_host = os.environ.get("SMTP_HOST", "").strip()

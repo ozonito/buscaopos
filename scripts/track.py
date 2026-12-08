@@ -17,6 +17,7 @@ import io
 import json
 import os
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -303,14 +304,64 @@ def update_ficha_file(
     ficha_path.write_text("\n\n".join(parts) + "\n", encoding="utf-8")
 
 
-def fetch_url(url: str) -> tuple[int, str, bytes]:
-    """Descarga una URL devolviendo (status_code, content_type, content_bytes)."""
+JS_RENDER_DOMAINS = (
+    "sedelectronica.es",
+    "laspalmasgc.es",
+)
+
+
+def fetch_url(url: str, retries: int = 3) -> tuple[int, str, bytes]:
+    """Descarga una URL con reintentos ante fallos transitorios devolviendo (status, content_type, bytes)."""
+    last_status, last_ctype, last_content = 0, "", b""
+    for attempt in range(retries):
+        try:
+            resp = requests.get(
+                url, headers=HEADERS, timeout=TIMEOUT, verify=False, allow_redirects=True
+            )
+            ctype = resp.headers.get("Content-Type", "").lower()
+            last_status, last_ctype, last_content = resp.status_code, ctype, resp.content
+            # Retry only on transient server/rate-limit errors (never retry 403/404)
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt < retries - 1:
+                time.sleep(2 * (attempt + 1))
+                continue
+            return last_status, last_ctype, last_content
+        except Exception as exc:
+            last_status, last_ctype, last_content = 0, f"error: {exc}", b""
+            if attempt < retries - 1:
+                time.sleep(2 * (attempt + 1))
+    return last_status, last_ctype, last_content
+
+
+def fetch_html_with_playwright(url: str) -> bytes | None:
+    """Renderiza una página dinámica con JavaScript usando Chromium headless (solo HTTP 200 sin CAPTCHA)."""
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT, verify=False, allow_redirects=True)
-        ctype = resp.headers.get("Content-Type", "").lower()
-        return resp.status_code, ctype, resp.content
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return None
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(headless=True)
+            context = browser.new_context(
+                user_agent=HEADERS["User-Agent"],
+                locale="es-ES",
+                ignore_https_errors=True,
+            )
+            page = context.new_page()
+            resp = page.goto(url, wait_until="networkidle", timeout=25000)
+            if resp is None or resp.status >= 400:
+                browser.close()
+                return None
+            page.wait_for_timeout(1200)
+            html_str = page.content()
+            browser.close()
+            lower_html = html_str.lower()
+            # Never attempt to interact with or bypass CAPTCHAs / anti-bot challenges
+            if any(tok in lower_html for tok in ("captcha", "cf-turnstile", "verify you are human")):
+                return None
+            return html_str.encode("utf-8")
     except Exception as exc:
-        return 0, f"error: {exc}", b""
+        print(f"[WARN] Playwright render skipped for {url}: {exc}")
+        return None
 
 
 DOC_LINK_RE = re.compile(
@@ -502,6 +553,7 @@ def analyze_with_gemini(
             return []
 
     working_model: list[str] = []
+    last_error: list[str] = []
 
     def call_gemini(prompt_text: str) -> dict[str, Any] | None:
         queue = list(working_model) if working_model else list(candidate_models)
@@ -516,35 +568,50 @@ def analyze_with_gemini(
                 "https://generativelanguage.googleapis.com/v1beta/models/"
                 f"{model}:generateContent?key={api_key}"
             )
-            try:
-                resp = requests.post(
-                    endpoint,
-                    json={
-                        "contents": [{"parts": [{"text": prompt_text}]}],
-                        "generationConfig": {"responseMimeType": "application/json"},
-                    },
-                    timeout=90,
-                )
-                if resp.status_code == 404:
-                    print(f"[WARN] Gemini model {model} returned 404, trying fallback...")
-                    if not discovered:
-                        discovered = True
-                        for dm in discover_flash_models():
-                            if dm not in tried and dm not in queue:
-                                queue.append(dm)
-                    continue
-                if resp.status_code != 200:
-                    print(f"[WARN] Gemini API ({model}) returned {resp.status_code}: {resp.text[:300]}")
-                    continue
-                data = resp.json()
-                raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-                raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.DOTALL).strip()
-                if not working_model:
-                    working_model.append(model)
-                return json.loads(raw_text)
-            except Exception as exc:
-                print(f"[WARN] Error calling/parsing Gemini ({model}): {exc}")
-                continue
+            for attempt in range(3):
+                try:
+                    resp = requests.post(
+                        endpoint,
+                        json={
+                            "contents": [{"parts": [{"text": prompt_text}]}],
+                            "generationConfig": {"responseMimeType": "application/json"},
+                        },
+                        timeout=90,
+                    )
+                    if resp.status_code == 404:
+                        print(f"[WARN] Gemini model {model} returned 404, trying fallback...")
+                        last_error.append(f"{model}: HTTP 404")
+                        if not discovered:
+                            discovered = True
+                            for dm in discover_flash_models():
+                                if dm not in tried and dm not in queue:
+                                    queue.append(dm)
+                        break
+                    if resp.status_code in (429, 500, 502, 503, 504):
+                        print(f"[WARN] Gemini ({model}) transient HTTP {resp.status_code} (attempt {attempt + 1}/3)")
+                        last_error.append(f"{model}: HTTP {resp.status_code}")
+                        if attempt < 2:
+                            time.sleep(3 * (attempt + 1))
+                            continue
+                        break
+                    if resp.status_code != 200:
+                        msg = f"{model}: HTTP {resp.status_code} {resp.text[:200]}"
+                        print(f"[WARN] Gemini API error: {msg}")
+                        last_error.append(msg)
+                        break
+                    data = resp.json()
+                    raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.DOTALL).strip()
+                    if not working_model:
+                        working_model.append(model)
+                    return json.loads(raw_text)
+                except Exception as exc:
+                    print(f"[WARN] Error calling/parsing Gemini ({model}, attempt {attempt + 1}/3): {exc}")
+                    last_error.append(f"{model}: {exc}")
+                    if attempt < 2:
+                        time.sleep(3 * (attempt + 1))
+                        continue
+                    break
         return None
 
     # Split changed_sources into batches of 3 so NO process or PDF list is ever truncated!
@@ -638,17 +705,19 @@ Si ninguna fuente de este lote tiene trámites más recientes que los ya registr
                     merged_updates[fid] = upd
 
     if not any_success:
-        print("[ERROR] All Gemini batch calls failed; AI analysis skipped.")
+        print(f"[ERROR] All Gemini batch calls failed ({'; '.join(last_error[-3:])}); AI analysis skipped.")
         return None
 
+    used_model = working_model[0] if working_model else "flash"
     print(
-        f"[OK] Gemini ({working_model[0] if working_model else 'flash'}) completó "
+        f"[OK] Gemini ({used_model}) completó "
         f"{len(batches)} lote(s): {len(merged_novedades)} novedades, "
         f"{len(merged_updates)} fichas actualizadas."
     )
     return {
         "novedades": merged_novedades,
         "actualizaciones_fichas": list(merged_updates.values()),
+        "_modelo": used_model,
     }
 
 
@@ -697,6 +766,7 @@ def main() -> None:
     changed_sources = []
     changed_urls: set[str] = set()
     bulletin_findings = []
+    playwright_used: list[str] = []
     new_hashes = dict(prev_hashes)
     new_last_checked = dict(prev_last_checked)
     new_known_doc_links = {k: list(v) for k, v in prev_known_doc_links.items()}
@@ -737,6 +807,21 @@ def main() -> None:
 
         if ok and "html" in ctype:
             clean_text, links = extract_text_from_html(content, url)
+            pdf_count = sum(
+                1 for lk in links if ".pdf" in lk["url"].lower() or "/documents/" in lk["url"].lower()
+            )
+            needs_js = any(dom in url.lower() for dom in JS_RENDER_DOMAINS) or (
+                linked_ficha is not None and pdf_count == 0
+            )
+            if needs_js:
+                rendered = fetch_html_with_playwright(url)
+                if rendered:
+                    r_text, r_links = extract_text_from_html(rendered, url)
+                    if len(r_links) >= len(links) or len(r_text) > len(clean_text):
+                        clean_text, links = r_text, r_links
+                        playwright_used.append(url)
+                        print(f"[OK] Playwright renderizó contenido JS en: {url} ({len(links)} enlaces)")
+
             content_hash = hashlib.sha256(clean_text.encode("utf-8")).hexdigest()[:16]
             old_hash = prev_hashes.get(url)
             cur_doc_urls = [
@@ -912,10 +997,39 @@ def main() -> None:
             }
         )
 
+    fuentes_error = [
+        {
+            "nombre": s["nombre"],
+            "url": s["url"],
+            "ficha": s.get("ficha", "—"),
+            "http_status": s.get("http_status", 0),
+        }
+        for s in source_statuses
+        if s.get("estado_rastreo") != "ok"
+    ]
+    if not gemini_key:
+        ia_estado = "disabled"
+        ia_modelo = ""
+    elif not changed_sources and not bulletin_findings:
+        ia_estado = "skipped"
+        ia_modelo = ""
+    elif ai_result is None:
+        ia_estado = "error"
+        ia_modelo = ""
+    else:
+        ia_estado = "ok"
+        ia_modelo = str(ai_result.get("_modelo") or "")
+
     dashboard_payload = {
         "ultima_actualizacion": now_iso,
         "fecha_legible": today_str,
-        "ia_activa": bool(gemini_key),
+        "ia_activa": bool(gemini_key) and ia_estado != "error",
+        "salud": {
+            "ia_estado": ia_estado,
+            "ia_modelo": ia_modelo,
+            "fuentes_error": fuentes_error,
+            "playwright_usado": playwright_used,
+        },
         "resumen": {
             "total_procesos": len(procesos_out),
             "total_fuentes": len(source_statuses),

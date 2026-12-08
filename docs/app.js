@@ -368,6 +368,50 @@ function renderProcesos() {
   });
 }
 
+function getErrorSourcesMap() {
+  const map = new Map();
+  const saludErr = dashboardData?.salud?.fuentes_error;
+  const list = Array.isArray(saludErr)
+    ? saludErr
+    : (dashboardData?.fuentes || []).filter((f) => f.estado_rastreo !== "ok");
+  list.forEach((f) => {
+    if (f.url) map.set(String(f.url).replace(/\/+$/, ""), f);
+  });
+  return map;
+}
+
+function renderHealthBanner(data) {
+  const el = document.getElementById("health-banner");
+  if (!el) return;
+  const salud = data.salud || {};
+  const iaError = salud.ia_estado === "error";
+  const errSources = Array.isArray(salud.fuentes_error)
+    ? salud.fuentes_error
+    : (data.fuentes || []).filter((f) => f.estado_rastreo !== "ok");
+
+  if (!iaError && !errSources.length) {
+    el.style.display = "none";
+    el.innerHTML = "";
+    return;
+  }
+
+  let html = `<h3>🚨 Alerta de salud del rastreo automático</h3>`;
+  if (iaError) {
+    html += `<p><strong>❌ Fallo en el análisis con IA (Gemini):</strong> se han conservado los estados previos para reintentar automáticamente en la próxima pasada. Revisa manualmente tus procesos prioritarios.</p>`;
+  }
+  if (errSources.length) {
+    const items = errSources
+      .map(
+        (f) =>
+          `<li><strong>${escapeHtml(f.nombre)}</strong> (HTTP ${escapeHtml(f.http_status || "timeout")}) — <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener">Abrir web manualmente →</a></li>`
+      )
+      .join("");
+    html += `<p>⚠️ <strong>${errSources.length} portal(es) no accesibles automáticamente</strong> (respaldados en paralelo vía BOP/BOC; puedes revisarlos en 1 clic):</p><ul>${items}</ul>`;
+  }
+  el.innerHTML = html;
+  el.style.display = "block";
+}
+
 function renderCard(p, isIncurso = true) {
   const docLink = p.ultimo_documento_url
     ? `<a class="btn btn-outline" href="${escapeHtml(p.ultimo_documento_url)}" target="_blank" rel="noopener" title="${escapeHtml(p.ultimo_documento_titulo || "Último documento publicado")}">📎 Último doc</a>`
@@ -379,6 +423,11 @@ function renderCard(p, isIncurso = true) {
     ? `<span class="badge badge-ok">📋 Lista de reserva publicada</span>`
     : "";
   const ageInfo = getUpdateAgeInfo(p);
+  const errMap = getErrorSourcesMap();
+  const portalErr = p.url_portal ? errMap.get(String(p.url_portal).replace(/\/+$/, "")) : null;
+  const portalErrBadge = portalErr
+    ? `<span class="badge badge-err" title="El portal devolvió HTTP ${escapeHtml(portalErr.http_status || "error")}; revisa manualmente el enlace Web">⚠️ Portal HTTP ${escapeHtml(portalErr.http_status || "err")} · Revisar</span>`
+    : "";
   const tramiteInfo = getEffectiveTramiteInfo(p);
   const editedPill = tramiteInfo.isOverridden
     ? `<span class="tramite-edited-pill" title="Corregido manualmente">Corregido</span>`
@@ -402,6 +451,7 @@ function renderCard(p, isIncurso = true) {
         <div class="card-meta">
           <span class="badge">${escapeHtml(p.grupo)} · ${escapeHtml(p.sistema || "Proceso")}</span>
           ${ageInfo.badgeHtml}
+          ${portalErrBadge}
           ${bajaMotivoBadge}
           ${reservaBadge}
           ${examBadge}
@@ -1045,6 +1095,7 @@ async function init() {
     const resp = await fetch("data/dashboard.json", { cache: "no-store" });
     dashboardData = await resp.json();
     renderStats(dashboardData);
+    renderHealthBanner(dashboardData);
     renderProcesos();
     renderNovedades(dashboardData.novedades);
     renderFuentes(dashboardData.fuentes);

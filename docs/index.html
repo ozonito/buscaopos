@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buscaopos · Panel de Seguimiento de Oposiciones</title>
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <header class="topbar">
@@ -56,6 +56,9 @@
         <strong id="stat-ia" class="stat-value">—</strong>
       </div>
     </section>
+
+    <!-- Alerta de salud del rastreo (IA o portales bloqueados/caídos) -->
+    <section id="health-banner" class="health-banner" style="display:none;" aria-label="Alertas de salud del sistema"></section>
 
     <!-- Filtros -->
     <section class="filters-bar" aria-label="Filtros">
@@ -325,6 +328,6 @@
     <p>Buscaopos · Seguimiento automatizado con GitHub Actions &amp; GitHub Pages · <a href="https://github.com/ozonito/buscaopos" target="_blank" rel="noopener">Repositorio</a></p>
   </footer>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
