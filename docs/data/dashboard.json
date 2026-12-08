@@ -1,12 +1,12 @@
 {
-  "ultima_actualizacion": "2026-12-08T04:45:24Z",
+  "ultima_actualizacion": "2026-12-08T14:33:51Z",
   "fecha_legible": "2026-12-08",
   "ia_activa": true,
   "resumen": {
     "total_procesos": 12,
-    "total_fuentes": 22,
-    "fuentes_ok": 18,
-    "novedades_recientes": 6
+    "total_fuentes": 27,
+    "fuentes_ok": 22,
+    "novedades_recientes": 7
   },
   "procesos": [
     {
@@ -19,11 +19,13 @@
       "cuerpo": "Agentes de Tributos (Subgrupo C1 · OPE 2024)",
       "grupo": "C1",
       "sistema": "Oposición / Turno Libre",
-      "estado": "Celebrada primera parte del ejercicio único (publicada plantilla); a la espera de calificaciones",
+      "estado": "FASE DE PRUEBA DE IDIOMAS Y CALIFICACIONES",
+      "ultimo_tramite": "Publicado el comunicado relativo a la prueba de idiomas (03/12/2026)",
+      "siguiente_paso": "Celebración de la prueba de idiomas y posterior publicación de calificaciones totales de la fase",
       "url_portal": "https://www3.gobiernodecanarias.org/tributos/atc/w/agentes-de-tributos-grupo-c-subgrupo-c1-ope-2024?ida=108891251&prnt=992-1014-768-1656",
-      "ultimo_documento_url": "https://www3.gobiernodecanarias.org/tributos/atc/documents/65729/249149/PLANTILLA+RESPUESTAS+TEST+B+%281%29.pdf/565b4cbe-af50-dc3e-99ac-abb978e0fbf9?t=1794221587155",
-      "ultimo_documento_titulo": "Respuestas correctas del cuestionario tipo test (1.ª parte ejercicio único)",
-      "ultimo_documento_fecha": "2026-11-11",
+      "ultimo_documento_url": "https://www3.gobiernodecanarias.org/tributos/atc/documents/65729/249149/Comunicado+Prueba+de+Idiomas_C1.pdf/bf08f1cc-7997-4e96-936b-31a9f15c4287?t=1796306407614",
+      "ultimo_documento_titulo": "Comunicado Prueba de Idiomas",
+      "ultimo_documento_fecha": "2026-12-03",
       "fecha_examen": "",
       "hora_llamamiento": "",
       "solo_lista_reserva": false,
@@ -35,17 +37,16 @@
         "ATC",
         "OPE 2024"
       ],
-      "ultima_revision": "2026-11-18",
+      "ultima_revision": "2026-12-08",
       "descripcion": "Convocatoria de 6 plazas de Agentes de Tributos (Grupo C, Subgrupo C1, OPE 2024) en la Agencia Tributaria Canaria.",
       "historial": [
+        "2026-12-08: Comunicado Prueba de Idiomas publicado el 03/12/2026",
         "2026-11-11: Publicada la plantilla de respuestas correctas del cuestionario tipo test (plazo de alegaciones del 10 al 12 de noviembre de 2026).",
         "2026-11-09: Publicado el enunciado y las instrucciones del ejercicio único obligatorio.",
         "2026-11-06: Publicados los lugares de examen y distribución de aspirantes.",
         "2026-06-01: Publicada la convocatoria oficial en el BOC."
       ],
-      "situacion_actual": "Se ha celebrado la primera parte del ejercicio único, publicado la plantilla de respuestas correctas el 11/11/2026 y finalizado el plazo de alegaciones el 12/11/2026. El proceso queda a la espera de las calificaciones provisionales.",
-      "ultimo_tramite": "Publicada plantilla de respuestas del 1.er ejercicio (11/11/2026)",
-      "siguiente_paso": "Esperar calificaciones provisionales del ejercicio"
+      "situacion_actual": "Tras la finalización del plazo de alegaciones a la plantilla del ejercicio único, el proceso avanza con la publicación del comunicado sobre la prueba de idiomas el 03/12/2026. El proceso se encuentra actualmente en la fase de realización de la prueba de idiomas y a la espera de las calificaciones definitivas de la oposición."
     },
     {
       "id": "gobierno_de_canarias_c1_c1_gobcan",
@@ -58,6 +59,8 @@
       "grupo": "C1",
       "sistema": "Proceso selectivo",
       "estado": "A la espera de nuevas publicaciones en la web oficial",
+      "ultimo_tramite": "Convocatoria dada de alta (sin trámites analizados aún)",
+      "siguiente_paso": "Esperar análisis de publicaciones y lista provisional de admitidos y excluidos",
       "url_portal": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/CUERPO-ADMINISTRATIVO-Turno-Libre-00001/",
       "ultimo_documento_url": "",
       "ultimo_documento_titulo": "",
@@ -77,9 +80,7 @@
       "historial": [
         "2026-12-01: Alta solicitada desde el dashboard."
       ],
-      "situacion_actual": "Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados.",
-      "ultimo_tramite": "Convocatoria dada de alta (sin trámites analizados aún)",
-      "siguiente_paso": "Esperar análisis de publicaciones y lista provisional de admitidos y excluidos"
+      "situacion_actual": "Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados."
     },
     {
       "id": "cabildo_a1_tag_5_plazas",
@@ -92,6 +93,8 @@
       "grupo": "A1",
       "sistema": "Turno Libre",
       "estado": "Actualizado temario (Ley de Cabildos); a la espera de nuevas resoluciones",
+      "ultimo_tramite": "Nota informativa sobre actualización del temario (Ley de Cabildos)",
+      "siguiente_paso": "Esperar lista provisional de admitidos y excluidos",
       "url_portal": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=7406441",
       "ultimo_documento_url": "https://cabildo.grancanaria.com/documents/38405/3444311/Nota+Info_NUEVA+LEY+DE+CABILDOS.report.pdf/22beebee-03a8-1256-ab7c-44ad6991ba0a?t=1784794990975",
       "ultimo_documento_titulo": "Nota informativa sobre actualización del tema de la Ley de Cabildos",
@@ -113,9 +116,7 @@
         "2026: Publicada nota informativa sobre la actualización del tema de la Ley de Cabildos.",
         "2025-12-12: Publicación de la convocatoria en el BOC."
       ],
-      "situacion_actual": "El último documento publicado corresponde a la nota informativa sobre actualización del tema de la Ley de Cabildos. El proceso queda a la espera de las próximas resoluciones (listas de admitidos/excluidos o convocatoria de ejercicio).",
-      "ultimo_tramite": "Nota informativa sobre actualización del temario (Ley de Cabildos)",
-      "siguiente_paso": "Esperar lista provisional de admitidos y excluidos"
+      "situacion_actual": "El último documento publicado corresponde a la nota informativa sobre actualización del tema de la Ley de Cabildos. El proceso queda a la espera de las próximas resoluciones (listas de admitidos/excluidos o convocatoria de ejercicio)."
     },
     {
       "id": "cabildo_a2_tecnico_gestion_2_plazas",
@@ -128,6 +129,8 @@
       "grupo": "A2",
       "sistema": "Proceso selectivo",
       "estado": "Publicadas bases específicas en el BOP (21/09/2026); a la espera de convocatoria / admitidos",
+      "ultimo_tramite": "Publicadas bases específicas en el BOP (21/09/2026)",
+      "siguiente_paso": "Esperar plazo de instancias y lista provisional de admitidos y excluidos",
       "url_portal": "https://sede.grancanaria.com/tablon-de-anuncios",
       "ultimo_documento_url": "https://www.boplaspalmas.net/boletines/2026/21-09-26/21-09-26.pdf",
       "ultimo_documento_titulo": "Bases específicas de la convocatoria de 2 plazas de Técnico/a de Gestión (OEP 2023)",
@@ -148,9 +151,7 @@
       "historial": [
         "2026-09-21: Publicadas en el BOP de Las Palmas las bases específicas de la convocatoria de 2 plazas de Técnico/a de Gestión (OEP 2023)."
       ],
-      "situacion_actual": "Publicadas las bases específicas el 21/09/2026 en el BOP de Las Palmas. El proceso queda a la espera de la apertura/cierre de instancias y de la lista provisional de aspirantes admitidos y excluidos.",
-      "ultimo_tramite": "Publicadas bases específicas en el BOP (21/09/2026)",
-      "siguiente_paso": "Esperar plazo de instancias y lista provisional de admitidos y excluidos"
+      "situacion_actual": "Publicadas las bases específicas el 21/09/2026 en el BOP de Las Palmas. El proceso queda a la espera de la apertura/cierre de instancias y de la lista provisional de aspirantes admitidos y excluidos."
     },
     {
       "id": "cabildo_c1_11_plazas",
@@ -163,6 +164,8 @@
       "grupo": "C1",
       "sistema": "Turno Libre",
       "estado": "Publicada lista definitiva, Tribunal y fecha de examen (BOP 09/11/2026)",
+      "ultimo_tramite": "Publicada lista definitiva de admitidos, Tribunal y fecha de examen",
+      "siguiente_paso": "Celebración del primer ejercicio en la fecha convocada",
       "url_portal": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=3877323",
       "ultimo_documento_url": "https://cabildo.grancanaria.com/documents/38405/3877377/BOP+LAS+PAL+%2809-11-2026%29.pdf/6dee45a1-e3bc-4bb9-5b19-ec33112c9083?t=1794210914020",
       "ultimo_documento_titulo": "Listado definitivo de admitidos/as, Tribunal y fecha de examen (BOP 09/11/2026)",
@@ -183,9 +186,7 @@
       "historial": [
         "2026-11-09: Publicado en el BOP el listado definitivo de admitidos y excluidos, designación del Tribunal Calificador y fecha de examen."
       ],
-      "situacion_actual": "Conforme al último documento del 09/11/2026, ya se ha publicado la lista definitiva de admitidos/excluidos, el Tribunal Calificador y la fecha del ejercicio.",
-      "ultimo_tramite": "Publicada lista definitiva de admitidos, Tribunal y fecha de examen",
-      "siguiente_paso": "Celebración del primer ejercicio en la fecha convocada"
+      "situacion_actual": "Conforme al último documento del 09/11/2026, ya se ha publicado la lista definitiva de admitidos/excluidos, el Tribunal Calificador y la fecha del ejercicio."
     },
     {
       "id": "consejo_insular_de_aguas_c1_personal_laboral_plazas_vacantes",
@@ -198,6 +199,8 @@
       "grupo": "C1",
       "sistema": "Proceso selectivo",
       "estado": "A la espera de nuevas publicaciones en la web oficial",
+      "ultimo_tramite": "Convocatoria dada de alta (sin trámites analizados aún)",
+      "siguiente_paso": "Esperar análisis de publicaciones en la sede electrónica",
       "url_portal": "https://consejoinsularaguasgrancanaria.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/",
       "ultimo_documento_url": "",
       "ultimo_documento_titulo": "",
@@ -217,9 +220,7 @@
       "historial": [
         "2026-12-01: Alta solicitada desde el dashboard."
       ],
-      "situacion_actual": "Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados.",
-      "ultimo_tramite": "Convocatoria dada de alta (sin trámites analizados aún)",
-      "siguiente_paso": "Esperar análisis de publicaciones en la sede electrónica"
+      "situacion_actual": "Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados."
     },
     {
       "id": "ulpgc_c1_c1_ulpgc_40_plazas",
@@ -232,6 +233,8 @@
       "grupo": "C1",
       "sistema": "Proceso selectivo",
       "estado": "A la espera de nuevas publicaciones en la web oficial",
+      "ultimo_tramite": "Convocatoria dada de alta (sin trámites analizados aún)",
+      "siguiente_paso": "Esperar análisis de publicaciones y lista provisional de admitidos y excluidos",
       "url_portal": "https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026",
       "ultimo_documento_url": "",
       "ultimo_documento_titulo": "",
@@ -251,9 +254,7 @@
       "historial": [
         "2026-11-30: Alta solicitada desde el dashboard."
       ],
-      "situacion_actual": "Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados.",
-      "ultimo_tramite": "Convocatoria dada de alta (sin trámites analizados aún)",
-      "siguiente_paso": "Esperar análisis de publicaciones y lista provisional de admitidos y excluidos"
+      "situacion_actual": "Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados."
     },
     {
       "id": "ulpgc_a1_escala_tecnica",
@@ -266,6 +267,8 @@
       "grupo": "A1",
       "sistema": "Concurso-Oposición (Turno Libre)",
       "estado": "Publicada lista provisional de admitidos/excluidos y Tribunal; a la espera de lista definitiva",
+      "ultimo_tramite": "Publicada lista provisional de admitidos y nombramiento de Tribunal",
+      "siguiente_paso": "Esperar lista definitiva de admitidos y excluidos y fecha de examen",
       "url_portal": "https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade",
       "ultimo_documento_url": "https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade",
       "ultimo_documento_titulo": "Portal Escala Técnica A1 (Económicas / Empresariales / ADE) · ULPGC",
@@ -288,9 +291,7 @@
         "2026: Publicada la lista provisional de aspirantes admitidos y excluidos.",
         "2026-06-17: Publicadas las bases de la convocatoria en el BOC nº 120."
       ],
-      "situacion_actual": "Se ha publicado la lista provisional de aspirantes admitidos y excluidos y el nombramiento del Tribunal Calificador. El proceso queda a la espera de la lista definitiva de admitidos y excluidos y de la fecha del primer ejercicio.",
-      "ultimo_tramite": "Publicada lista provisional de admitidos y nombramiento de Tribunal",
-      "siguiente_paso": "Esperar lista definitiva de admitidos y excluidos y fecha de examen"
+      "situacion_actual": "Se ha publicado la lista provisional de aspirantes admitidos y excluidos y el nombramiento del Tribunal Calificador. El proceso queda a la espera de la lista definitiva de admitidos y excluidos y de la fecha del primer ejercicio."
     },
     {
       "id": "acc_a1_tecnicos_auditoria_lista",
@@ -303,6 +304,8 @@
       "grupo": "A1",
       "sistema": "Concurso-oposición (Lista de empleo interinos)",
       "estado": "Concedida ampliación de plazo (Resolución 31/10/2026); a la espera de próximas resoluciones",
+      "ultimo_tramite": "Concedida ampliación de plazo (Base 9.3 · 31/10/2026)",
+      "siguiente_paso": "Esperar resolución definitiva tras la finalización del plazo ampliado",
       "url_portal": "https://acuentascanarias.org/concurso-oposicion-para-la-constitucion-de-una-lista-de-empleo-especifica-para-el-nombramiento-de-personal-funcionario-interino-del-cuerpo-detecnicos-escala-de-tecnicos-de-auditoria-grupo-a-subgrup/",
       "ultimo_documento_url": "https://acuentascanarias.org/wp-content/uploads/2026/11/20261031-RESOLUCI_N-PRESIDENTE-ACC-AMPLIACI_N-DE-PLAZO.pdf",
       "ultimo_documento_titulo": "Resolución de ampliación de plazo (Base 9.3) - 31/10/2026",
@@ -324,9 +327,7 @@
         "2026-10-31: Resolución del Presidente concediendo la ampliación de plazo prevista en la base 9.3 de la convocatoria.",
         "2026-04-15: Publicación de la convocatoria en el BOC nº 72."
       ],
-      "situacion_actual": "El último documento publicado el 31/10/2026 concede la ampliación de plazo prevista en la base 9.3. El proceso queda a la espera de la resolución correspondiente tras dicho plazo.",
-      "ultimo_tramite": "Concedida ampliación de plazo (Base 9.3 · 31/10/2026)",
-      "siguiente_paso": "Esperar resolución definitiva tras la finalización del plazo ampliado"
+      "situacion_actual": "El último documento publicado el 31/10/2026 concede la ampliación de plazo prevista en la base 9.3. El proceso queda a la espera de la resolución correspondiente tras dicho plazo."
     },
     {
       "id": "lpgc_c1_aux_administrativo",
@@ -339,6 +340,8 @@
       "grupo": "C1",
       "sistema": "Turno Libre",
       "estado": "A la espera de publicaciones de trámites en el portal municipal y BOP",
+      "ultimo_tramite": "Sin trámite específico detectado aún en portal municipal / BOP",
+      "siguiente_paso": "Esperar lista provisional de admitidos y excluidos o próxima resolución",
       "url_portal": "https://www.laspalmasgc.es/es/ayuntamiento/empleo-publico/convocatorias-en-curso/",
       "ultimo_documento_url": "https://www.laspalmasgc.es/es/ayuntamiento/empleo-publico/convocatorias-en-curso/",
       "ultimo_documento_titulo": "Convocatorias en curso · Ayuntamiento LPGC",
@@ -358,9 +361,7 @@
       "historial": [
         "2026-11-18: Ficha incorporada desde `SEGUIMIENTO_ANTIG.md`."
       ],
-      "situacion_actual": "Convocatoria incorporada al seguimiento diario del portal de Empleo Público del Ayuntamiento de Las Palmas de Gran Canaria y del BOP de Las Palmas, a la espera de nuevos trámites o resoluciones.",
-      "ultimo_tramite": "Sin trámite específico detectado aún en portal municipal / BOP",
-      "siguiente_paso": "Esperar lista provisional de admitidos y excluidos o próxima resolución"
+      "situacion_actual": "Convocatoria incorporada al seguimiento diario del portal de Empleo Público del Ayuntamiento de Las Palmas de Gran Canaria y del BOP de Las Palmas, a la espera de nuevos trámites o resoluciones."
     },
     {
       "id": "sbt_a1_lista_tag_sur",
@@ -373,6 +374,8 @@
       "grupo": "A1",
       "sistema": "Lista de reserva",
       "estado": "Publicada lista provisional de admitidos/excluidos (13/10/2026); a la espera de lista definitiva",
+      "ultimo_tramite": "Publicada lista provisional de admitidos y excluidos (13/10/2026)",
+      "siguiente_paso": "Esperar lista definitiva de admitidos y excluidos, Tribunal y fecha de examen",
       "url_portal": "https://www.maspalomas.com/oposicionesyempleo",
       "ultimo_documento_url": "https://www.maspalomas.com/images/stories/documents/TablonAnuncios/Anuncios/2026/20261013_RRHH_BOP_LAS_PALMAS_anuncio_listado_provisional_BolsaTrabajo_TAG.pdf",
       "ultimo_documento_titulo": "Lista provisional de admitidos/as y excluidos/as Bolsa de Trabajo TAG (13/10/2026)",
@@ -394,9 +397,7 @@
         "2026-10-13: Publicada en el tablón y BOP la lista provisional de aspirantes admitidos y excluidos.",
         "2026-07-03: Publicadas en el BOP las bases específicas para la lista de reserva adicional de TAG."
       ],
-      "situacion_actual": "Publicada la lista provisional de admitidos y excluidos el 13/10/2026. El proceso queda a la espera de la lista definitiva de admitidos/excluidos, designación del tribunal y fecha del ejercicio.",
-      "ultimo_tramite": "Publicada lista provisional de admitidos y excluidos (13/10/2026)",
-      "siguiente_paso": "Esperar lista definitiva de admitidos y excluidos, Tribunal y fecha de examen"
+      "situacion_actual": "Publicada la lista provisional de admitidos y excluidos el 13/10/2026. El proceso queda a la espera de la lista definitiva de admitidos/excluidos, designación del tribunal y fecha del ejercicio."
     },
     {
       "id": "santaluciagc_a1_tag_7_plazas",
@@ -409,6 +410,8 @@
       "grupo": "A1",
       "sistema": "Turno Libre",
       "estado": "Publicadas bases y solicitud de participación; a la espera de lista provisional de admitidos",
+      "ultimo_tramite": "Publicadas bases específicas y anexos de solicitud (06/07/2026)",
+      "siguiente_paso": "Esperar lista provisional de admitidos y excluidos",
       "url_portal": "https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/",
       "ultimo_documento_url": "https://www.santaluciagc.com/wp-content/uploads/2026/07/SOLICITUD-DE-PARTICIPACION-ANEXO-editable.pdf",
       "ultimo_documento_titulo": "Solicitud de participación y declaración responsable (Anexo I y II)",
@@ -429,12 +432,19 @@
       "historial": [
         "2026-07-06: Publicadas bases específicas en el BOP de Las Palmas y anexos editables de solicitud de participación."
       ],
-      "situacion_actual": "Publicadas las bases específicas y los modelos de solicitud de participación (Anexos I y II). El proceso queda a la espera de la lista provisional de personas aspirantes admitidas y excluidas.",
-      "ultimo_tramite": "Publicadas bases específicas y anexos de solicitud (06/07/2026)",
-      "siguiente_paso": "Esperar lista provisional de admitidos y excluidos"
+      "situacion_actual": "Publicadas las bases específicas y los modelos de solicitud de participación (Anexos I y II). El proceso queda a la espera de la lista provisional de personas aspirantes admitidas y excluidas."
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-08",
+      "fuente": "Agencia Tributaria Canaria (ATC)",
+      "titulo": "Publicación de Comunicado sobre la Prueba de Idiomas (C1 OPE 2024)",
+      "url": "https://www3.gobiernodecanarias.org/tributos/atc/documents/65729/249149/Comunicado+Prueba+de+Idiomas_C1.pdf/bf08f1cc-7997-4e96-936b-31a9f15c4287?t=1796306407614",
+      "ficha_id": "gobcan_atc_agentes_c1_2024",
+      "relevancia": "alta",
+      "resumen": "Se ha publicado un nuevo comunicado relativo a la prueba de idiomas en el proceso selectivo para el ingreso en la Escala de Agentes de Tributos (C1, OPE 2024). El documento detalla las pautas y aspectos organizativos para los aspirantes convocados a esta fase."
+    },
     {
       "fecha": "2026-12-08",
       "fuente": "Boletín Oficial de Canarias (BOC)",
@@ -499,8 +509,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "AFT · Administración Tributaria y Financiera",
@@ -510,8 +520,8 @@
       "ficha": "gobcan_aft_a1_2026",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-11-18 (próxima en 10d)"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "ATC · Agentes de Tributos (OPE 2024)",
@@ -521,8 +531,8 @@
       "ficha": "gobcan_atc_agentes_c1_2024",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Boletín Oficial de la Provincia (BOP)",
@@ -533,7 +543,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria",
@@ -544,7 +554,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria (Tablón)",
@@ -555,18 +565,18 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Autoridad Única del Transporte de Gran Canaria",
       "ambito": "Técnico/a de Gestión Administrativa y Digital",
       "url": "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0",
-      "frecuencia": "Mensual (Lista de reserva)",
+      "frecuencia": "Periódico",
       "ficha": "autgc_tecnico_gestion_administrativa",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-01 (próxima en 23d)"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Ayuntamiento de Las Palmas de Gran Canaria",
@@ -576,8 +586,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Ayuntamiento de San Bartolomé de Tirajana",
@@ -587,8 +597,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Ayuntamiento de Teror",
@@ -599,7 +609,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Ayuntamiento de Santa Lucía",
@@ -609,8 +619,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Turismo LPA (Ayto)",
@@ -620,8 +630,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "ULPGC (Funcionario TL)",
@@ -632,7 +642,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "ULPGC (Pers. Laboral Fijo)",
@@ -643,7 +653,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Audiencia de Cuentas de Canarias",
@@ -653,8 +663,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Puertos de Las Palmas",
@@ -665,7 +675,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Valora Gestión Tributaria",
@@ -675,8 +685,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "AEAT (Agencia Tributaria)",
@@ -686,8 +696,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Boletín Estatal (PAG)",
@@ -697,8 +707,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "ULPGC",
@@ -709,7 +719,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Gobierno de Canarias",
@@ -717,10 +727,10 @@
       "url": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/CUERPO-ADMINISTRATIVO-Turno-Libre-00001/",
       "frecuencia": "Diario",
       "ficha": "gobierno_de_canarias_c1_c1_gobcan",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     },
     {
       "nombre": "Consejo Insular de Aguas",
@@ -731,7 +741,62 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-08T04:45:24Z"
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
+    },
+    {
+      "nombre": "Audiencia de Cuentas de Canarias · Lista de Empleo Técnicos de Auditoría (A1) · Audiencia de Cuentas",
+      "ambito": "Cuerpo de Técnicos · Escala de Técnicos de Auditoría (A1)",
+      "url": "https://acuentascanarias.org/concurso-oposicion-para-la-constitucion-de-una-lista-de-empleo-especifica-para-el-nombramiento-de-personal-funcionario-interino-del-cuerpo-detecnicos-escala-de-tecnicos-de-auditoria-grupo-a-subgrup/",
+      "frecuencia": "Diario",
+      "ficha": "acc_a1_tecnicos_auditoria_lista",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
+    },
+    {
+      "nombre": "Cabildo de Gran Canaria · A1 TAG · Cabildo de Gran Canaria (5 plazas · BOC 12-12-25)",
+      "ambito": "Técnico/a de Administración General (TAG · Subgrupo A1)",
+      "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=7406441",
+      "frecuencia": "Diario",
+      "ficha": "cabildo_a1_tag_5_plazas",
+      "http_status": 403,
+      "estado_rastreo": "error",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
+    },
+    {
+      "nombre": "Cabildo de Gran Canaria · C1 Administrativo · Cabildo de Gran Canaria (11 plazas)",
+      "ambito": "Administrativo/a (Subgrupo C1)",
+      "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=3877323",
+      "frecuencia": "Diario",
+      "ficha": "cabildo_c1_11_plazas",
+      "http_status": 403,
+      "estado_rastreo": "error",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
+    },
+    {
+      "nombre": "Ayuntamiento de Santa Lucía de Tirajana · TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana",
+      "ambito": "Técnico/a de Administración General (Subgrupo A1)",
+      "url": "https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/",
+      "frecuencia": "Diario",
+      "ficha": "santaluciagc_a1_tag_7_plazas",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
+    },
+    {
+      "nombre": "Universidad de Las Palmas de Gran Canaria (ULPGC) · A1 LADE · Escala Técnica ULPGC (Económicas / Empresariales / ADE)",
+      "ambito": "Escala Técnica (Subgrupo A1 · Económicas, Empresariales o ADE)",
+      "url": "https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade",
+      "frecuencia": "Diario",
+      "ficha": "ulpgc_a1_escala_tecnica",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-08T14:33:51Z"
     }
   ],
   "reglas_entrenamiento_url": "TRAINING_RULES.md"
