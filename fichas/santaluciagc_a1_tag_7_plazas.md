@@ -1,26 +1,29 @@
 ---
 id: santaluciagc_a1_tag_7_plazas
-titulo: "TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana"
-administracion: "Ayuntamientos y Otros"
+titulo: TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana
+administracion: Ayuntamientos y Otros
 nivel_prioridad: 4
-organismo: "Ayuntamiento de Santa Lucía de Tirajana"
-cuerpo: "Técnico/a de Administración General (Subgrupo A1)"
-grupo: "A1"
-sistema: "Turno Libre"
-estado: "Publicadas bases y solicitud de participación; a la espera de lista provisional de admitidos"
-ultimo_tramite: "Publicadas bases específicas y anexos de solicitud (06/07/2026)"
-siguiente_paso: "Esperar lista provisional de admitidos y excluidos"
+organismo: Ayuntamiento de Santa Lucía de Tirajana
+cuerpo: Técnico/a de Administración General (Subgrupo A1)
+grupo: A1
+sistema: Turno Libre
+estado: Publicada lista provisional de admitidos y excluidos; en plazo de subsanación
+ultimo_tramite: Publicación de la lista provisional de admitidos y excluidos en BOP
+  nº 140 (23/11/2026)
+siguiente_paso: Esperar la publicación de la lista definitiva de admitidos y excluidos,
+  nombramiento de Tribunal y fecha de examen
 activo: true
-url_portal: "https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/"
-ultimo_documento_url: "https://www.santaluciagc.com/wp-content/uploads/2026/07/SOLICITUD-DE-PARTICIPACION-ANEXO-editable.pdf"
-ultimo_documento_titulo: "Solicitud de participación y declaración responsable (Anexo I y II)"
-ultimo_documento_fecha: "2026-07-06"
+url_portal: https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/
+ultimo_documento_url: https://www.santaluciagc.com/wp-content/uploads/2026/07/LISTADO-PROVISIONAL-DE-ADMITIDOS-Y-EXCLUIDOS-7-TAG.pdf
+ultimo_documento_titulo: Listado provisional de aspirantes admitidos y excluidos (TAG
+  7 Plazas)
+ultimo_documento_fecha: '2026-11-23'
 keywords:
-  - "Santa Lucía de Tirajana"
-  - "Técnico de Administración General"
-  - "7 plazas"
-  - "TAG"
-ultima_revision: "2026-11-18"
+- Santa Lucía de Tirajana
+- Técnico de Administración General
+- 7 plazas
+- TAG
+ultima_revision: '2026-12-08'
 ---
 
 ## Descripción del proceso
@@ -31,7 +34,8 @@ Convocatoria de 7 plazas de Técnico/a de Administración General (Subgrupo A1) 
 - **Boletín de referencia**: BOP de Las Palmas
 
 ## Historial de hitos y publicaciones
+- **2026-12-08**: Publicado listado provisional de aspirantes admitidos y excluidos con plazo de subsanación hasta el 07/12/2026
 - **2026-07-06**: Publicadas bases específicas en el BOP de Las Palmas y anexos editables de solicitud de participación.
 
 ## Situación actual del proceso selectivo
-Publicadas las bases específicas y los modelos de solicitud de participación (Anexos I y II). El proceso queda a la espera de la lista provisional de personas aspirantes admitidas y excluidas.
+Publicado el listado provisional de aspirantes admitidos y excluidos en el BOP nº 140 de 23 de noviembre de 2026, abriéndose el plazo de subsanación de instancias hasta el 7 de diciembre de 2026. El proceso se encuentra a la espera de la aprobación de la lista definitiva de admitidos y excluidos y la convocatoria del primer ejercicio.

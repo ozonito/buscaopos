@@ -7,16 +7,20 @@ organismo: ULPGC
 cuerpo: C1 ULPGC 40 Plazas
 grupo: C1
 sistema: Proceso selectivo
-estado: A la espera de nuevas publicaciones en la web oficial
-ultimo_tramite: "Convocatoria dada de alta (sin trámites analizados aún)"
-siguiente_paso: "Esperar análisis de publicaciones y lista provisional de admitidos y excluidos"
+estado: Publicación en el BOE y apertura de plazo de instancias
+ultimo_tramite: Publicación anuncio BOE (26/11/2026)
+siguiente_paso: Esperar finalización del plazo de presentación de instancias y publicación
+  de la lista provisional de admitidos y excluidos.
 activo: true
 url_portal: https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026
 keywords:
 - ULPGC
 - C1 ULPGC 40 Plazas
 - C1
-ultima_revision: '2026-11-30'
+ultima_revision: '2026-12-08'
+ultimo_documento_url: https://www.ulpgc.es/sites/default/files/ArchivosULPGC/spersonal-pas/publicacion_boe_26.11.2026.pdf
+ultimo_documento_titulo: Publicación anuncio BOE
+ultimo_documento_fecha: '2026-11-26'
 ---
 
 ## Descripción del proceso
@@ -26,7 +30,8 @@ Proceso selectivo para C1 ULPGC 40 Plazas (C1) convocado por ULPGC.
 - **Web oficial**: [ULPGC](https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026)
 
 ## Historial de hitos y publicaciones
+- **2026-12-08**: Publicado el anuncio en el BOE el 26/11/2026
 - **2026-11-30**: Alta solicitada desde el dashboard.
 
 ## Situación actual del proceso selectivo
-Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados.
+Tras la publicación de las bases en el BOC y el correspondiente anuncio en el BOE el 26/11/2026, el proceso se encuentra abierto para la presentación de instancias por parte de los aspirantes. El siguiente hito será la publicación de la lista provisional de admitidos y excluidos.

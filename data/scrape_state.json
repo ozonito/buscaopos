@@ -3,27 +3,72 @@
     "https://www.gobiernodecanarias.org/boc/": "03d03ad50bdd1f64",
     "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/ADMINISTRACION-TRIBUTARIA-Y-FINANCIERA-Turno-Libre/": "a3e14b6200720442",
     "https://www.boplaspalmas.net/nbop2/index.php": "b5a8484d55ddcdda",
-    "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0": "d0268f44fd8fa78f",
+    "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0": "16eacb13e970f334",
     "https://www.laspalmasgc.es/es/ayuntamiento/empleo-publico/convocatorias-en-curso/": "1bdb1eea60b664de",
     "https://www.maspalomas.com/oposicionesyempleo": "0e9896f357b75001",
-    "https://teror.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/": "bb1667ddcdfe3fd6",
+    "https://teror.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/": "c535f57bd10a1cb0",
     "https://www.santaluciagc.com/empleo_publico/convocatorias-para-cubrir-plazas-en-propiedad/": "5be0d195a2399eaa",
     "https://turismolpa.com/recursos-humanos/": "8fa65eadcb4c7f21",
-    "https://www.ulpgc.es/spersonal-pas/convocatoriasdepromocioni": "073049a27279882a",
-    "https://www.ulpgc.es/spersonal-pas/personallaboralfijo": "5526d3e3503f04ba",
+    "https://www.ulpgc.es/spersonal-pas/convocatoriasdepromocioni": "fc1bedc9da8c410c",
+    "https://www.ulpgc.es/spersonal-pas/personallaboralfijo": "4caa0e41a1b4bc70",
     "https://acuentascanarias.org/empleo-publico/": "48f2c3da8cbd2801",
     "https://www.valoragt.com/empleo": "ddbc8c8ad800bf78",
     "https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria.html": "0bc50640aaea5b88",
     "https://administracion.gob.es/pag_Home/empleoPublico/boletin.html": "d6c3a59ce199c35f",
     "https://www3.gobiernodecanarias.org/tributos/atc/w/agentes-de-tributos-grupo-c-subgrupo-c1-ope-2024?ida=108891251&prnt=992-1014-768-1656": "b4fafd4264e0a7fb",
-    "https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026": "b9daf7733f176f16",
+    "https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026": "acdf1f00e801637c",
     "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/CUERPO-ADMINISTRATIVO-Turno-Libre-00001/": "1eee7f402064d781",
-    "https://consejoinsularaguasgrancanaria.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/": "a5e3cb373d682901",
+    "https://consejoinsularaguasgrancanaria.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/": "0dfc3565da67ee1a",
     "https://acuentascanarias.org/concurso-oposicion-para-la-constitucion-de-una-lista-de-empleo-especifica-para-el-nombramiento-de-personal-funcionario-interino-del-cuerpo-detecnicos-escala-de-tecnicos-de-auditoria-grupo-a-subgrup/": "61b4e7a0521e4f22",
     "https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/": "f496d33b03361f1c",
-    "https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade": "fa6624a250a3de3c"
+    "https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade": "c98e043898ac7d55"
   },
   "novedades": [
+    {
+      "fecha": "2026-12-04",
+      "fuente": "Universidad de Las Palmas de Gran Canaria (ULPGC)",
+      "titulo": "Lista definitiva de admitidos y excluidos, Tribunal y fecha del primer ejercicio (Escala Técnica A1 - LADE)",
+      "url": "https://www.ulpgc.es/sites/default/files/ArchivosULPGC/spersonal-pas/5_1_boc_res_lista_def_adm-excl_a1_economicas.pdf",
+      "ficha_id": "ulpgc_a1_escala_tecnica",
+      "relevancia": "alta",
+      "resumen": "Publicada la resolución en el BOC sobre la lista definitiva de aspirantes admitidos y excluidos, así como la designación del Tribunal Calificador y la indicación de la fecha, hora y lugar de celebración del primer ejercicio para la Escala Técnica A1 (Económicas, Empresariales o ADE)."
+    },
+    {
+      "fecha": "2026-11-23",
+      "fuente": "Ayuntamiento de Santa Lucía de Tirajana",
+      "titulo": "Publicación del listado provisional de admitidos y excluidos (TAG 7 Plazas)",
+      "url": "https://www.santaluciagc.com/wp-content/uploads/2026/07/LISTADO-PROVISIONAL-DE-ADMITIDOS-Y-EXCLUIDOS-7-TAG.pdf",
+      "ficha_id": "santaluciagc_a1_tag_7_plazas",
+      "relevancia": "alta",
+      "resumen": "Se ha publicado en el BOP nº 140 (23/11/2026) el listado provisional de aspirantes admitidos y excluidos para las 7 plazas de Técnico de Administración General (Subgrupo A1). Se establece un plazo de subsanación desde el 24/11/2026 hasta el 07/12/2026."
+    },
+    {
+      "fecha": "2026-12-04",
+      "fuente": "Audiencia de Cuentas de Canarias",
+      "titulo": "Certificación de notas provisionales nominativas (Técnicos de Auditoría A1)",
+      "url": "https://acuentascanarias.org/wp-content/uploads/2026/12/20261204-CERTIFICADO-notas-provisionales-nominativas-firmado.pdf",
+      "ficha_id": "acc_a1_tecnicos_auditoria_lista",
+      "relevancia": "alta",
+      "resumen": "Publicada la certificación de acuerdos del Tribunal Calificador relativos a la identificación nominativa de las calificaciones provisionales de las partes teórica y práctica del ejercicio de la fase de oposición."
+    },
+    {
+      "fecha": "2026-11-26",
+      "fuente": "ULPGC",
+      "titulo": "Publicación anuncio BOE de la Escala Administrativa (C1)",
+      "url": "https://www.ulpgc.es/sites/default/files/ArchivosULPGC/spersonal-pas/publicacion_boe_26.11.2026.pdf",
+      "ficha_id": "ulpgc_c1_c1_ulpgc_40_plazas",
+      "relevancia": "alta",
+      "resumen": "Se ha publicado el anuncio de la convocatoria en el BOE, lo que marca el inicio del plazo de presentación de instancias para la Escala Administrativa (C1) de la ULPGC."
+    },
+    {
+      "fecha": "2026-12-03",
+      "fuente": "ATC · Agentes de Tributos (OPE 2024)",
+      "titulo": "Publicado el comunicado relativo a la prueba de idiomas",
+      "url": "https://www3.gobiernodecanarias.org/tributos/atc/documents/65729/249149/Comunicado+Prueba+de+Idiomas_C1.pdf/bf08f1cc-7997-4e96-936b-31a9f15c4287?t=1796306407614",
+      "ficha_id": "gobcan_atc_agentes_c1_2024",
+      "relevancia": "alta",
+      "resumen": "Se ha publicado el comunicado oficial relativo a la realización de la prueba de idiomas en el proceso selectivo para la Escala de Agentes de Tributos (C1), avanzando en las pruebas posteriores al ejercicio único."
+    },
     {
       "fecha": "2026-12-08",
       "fuente": "Agencia Tributaria Canaria (ATC)",
@@ -224,7 +269,7 @@
     "https://www.boplaspalmas.net/nbop2/index.php": [],
     "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0": [
       "https://ferrocarrilesgrancanaria.sedelectronica.es/board",
-      "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0?x=GkLY6bB36-Mb9be1s4E0JP77fDiMgEIzjwIeH5cn0fuvYsCSqMoiFEfENk*XkuZ*65qzP7a24JJ3dNmkJCJdUg"
+      "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0?x=8X6EkmlUxgp0ipKB2PQfMFf-4ODW3GZ8YFEAgt0mRAABYBlIKYwwJ70gVkQQYV*0DwOTMMcC2ysISO4pTWg4oQ"
     ],
     "https://www.laspalmasgc.es/es/ayuntamiento/empleo-publico/convocatorias-en-curso/": [
       "https://www.laspalmasgc.es/es/la-ciudad/distritos/convocatorias-juntas-municipales-de-distritos/",
@@ -350,7 +395,7 @@
     ],
     "https://teror.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/": [
       "https://teror.sedelectronica.es/board",
-      "https://teror.sedelectronica.es/?x=OJ-72xgjMjGOySzMKNldgnRktMmDKH2EKJae5kT4ktD12xdQ1*aS3hj8z6x4AKf5gEF198V2RA5aJDaRk8fNag",
+      "https://teror.sedelectronica.es/?x=449OgmH3wE*j1*1g7jGtntnHWKIO1V9ezM2xTCK4rR**j0IU6RfM3s5c2iz5bf2Cg1x6gWMDkLS94EihBJrJrA",
       "https://teror.sedelectronica.es/preview-document/dfa38e70-bdb5-4560-af92-bac28bef22d0",
       "https://teror.sedelectronica.es/preview-document/a2670980-e9bf-4fb8-a737-b16f2aeeff33",
       "https://teror.sedelectronica.es/preview-document/567712dc-a1ac-4e75-932f-9406b5f22ab2",
