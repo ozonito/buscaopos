@@ -460,73 +460,14 @@ def analyze_with_gemini(
             "cuerpo": f["cuerpo"],
             "grupo": f["grupo"],
             "estado": f["estado"],
+            "ultimo_tramite": f.get("ultimo_tramite", ""),
+            "ultimo_documento_url": f.get("ultimo_documento_url", ""),
+            "ultimo_documento_fecha": f.get("ultimo_documento_fecha", ""),
             "solo_lista_reserva": bool(f["_raw_meta"].get("solo_lista_reserva", False)),
             "situacion_actual": f["situacion_actual"],
         }
         for f in fichas
     ]
-
-    prompt = f"""Eres el asistente experto de Buscaopos (fecha de hoy: {today_str}).
-Tu tarea es analizar EN PROFUNDIDAD las novedades y documentos publicados hoy en los portales web, en el BOP de Las Palmas y en el BOC de Canarias.
-
-REGLAS OBLIGATORIAS:
-1. Si una ficha tiene "solo_lista_reserva": true, NO generes novedades ni actualizaciones salvo que se publique explícitamente la LISTA DE RESERVA.
-1. El campo "nuevo_estado" NO puede referirse nunca a la tarea del bot (PROHIBIDO usar "En seguimiento", "Vigilado", "Rastreando", etc.). Debe ser un titular breve, claro e intuitivo de la FASE ADMINISTRATIVA REAL (se mostrará destacado al comienzo del cuadro de situación), por ejemplo:
-   - "PLAZO DE INSTANCIAS ABIERTO"
-   - "LISTA PROVISIONAL DE ADMITIDOS · A LA ESPERA DE DEFINITIVA"
-   - "LISTA DEFINITIVA · PENDIENTE DE FECHA DE EXAMEN"
-   - "EXAMEN CONVOCADO (FECHA Y LLAMAMIENTO)"
-   - "PENDIENTE DE CALIFICACIONES PROVISIONALES"
-   - "CALIFICACIONES PROVISIONALES · PLAZO DE ALEGACIONES"
-   - "PENDIENTE DE CALIFICACIONES DEFINITIVAS"
-   - "FASE DE CONCURSO / VALORACIÓN DE MÉRITOS"
-   - "PENDIENTE DE NOMBRAMIENTO"
-2. Analiza en profundidad cada documento publicado, ordena los hitos por fecha y haz especial referencia al ÚLTIMO documento publicado en "nueva_situacion_actual", devolviendo su URL directa en "ultimo_documento_url".
-3. Si en algún documento se estima o convoca una fecha de examen, extrae "fecha_examen" (YYYY-MM-DD) y "hora_llamamiento" (ej. "09:30").
-
-REGLAS DE ENTRENAMIENTO DEL USUARIO:
-{training_rules_md[:3000]}
-
-PROCESOS SELECTIVOS ACTIVOS ACTUALMENTE:
-{json.dumps(fichas_summary, ensure_ascii=False, indent=2)}
-
-CAMBIOS DETECTADOS EN PORTALES WEB:
-{json.dumps(changed_sources, ensure_ascii=False, indent=2)[:28000]}
-
-DOCUMENTOS INVESTIGADOS EN BOP / BOC:
-{json.dumps(bulletin_findings, ensure_ascii=False, indent=2)[:12000]}
-
-Devuelve EXCLUSIVAMENTE un JSON válido (sin markdown ```json) con esta estructura:
-{{
-  "novedades": [
-    {{
-      "fecha": "{today_str}",
-      "fuente": "Nombre de la web o boletín",
-      "titulo": "Resumen corto de la novedad",
-      "url": "URL directa del documento",
-      "ficha_id": "id de la ficha relacionada o null si es nueva convocatoria",
-      "relevancia": "alta|media|baja",
-      "resumen": "Explicación detallada del documento publicado y qué implica para el proceso"
-    }}
-  ],
-  "actualizaciones_fichas": [
-    {{
-      "ficha_id": "id de la ficha a actualizar",
-      "nuevo_estado": "Fase administrativa real del proceso (nunca 'En seguimiento')",
-      "ultimo_tramite": "Trámite concreto más reciente acaecido (ej. 'Publicada convocatoria de ejercicio de inglés (DD/MM/YYYY)')",
-      "siguiente_paso": "Próximo paso lógico previsto en el proceso (ej. 'Celebración del ejercicio en la fecha convocada')",
-      "nuevo_hito": "Texto corto del hito con enlace o referencia al documento",
-      "nueva_situacion_actual": "Párrafo claro haciendo especial referencia al último documento publicado y a qué fase se espera ahora",
-      "ultimo_documento_url": "URL directa del último documento publicado",
-      "ultimo_documento_titulo": "Título del último documento",
-      "ultimo_documento_fecha": "YYYY-MM-DD",
-      "fecha_examen": "YYYY-MM-DD o null",
-      "hora_llamamiento": "HH:MM o null"
-    }}
-  ]
-}}
-Si no hay novedades relevantes tras aplicar las reglas de entrenamiento, devuelve {{"novedades": [], "actualizaciones_fichas": []}}.
-"""
 
     candidate_models = [
         "gemini-2.5-flash",
@@ -547,59 +488,168 @@ Si no hay novedades relevantes tras aplicar las reglas de entrenamiento, devuelv
             for m in models:
                 methods = m.get("supportedGenerationMethods", [])
                 name = m.get("name", "").replace("models/", "")
-                if "generateContent" in methods and "flash" in name.lower() and "tts" not in name.lower() and "image" not in name.lower():
+                if (
+                    "generateContent" in methods
+                    and "flash" in name.lower()
+                    and "tts" not in name.lower()
+                    and "image" not in name.lower()
+                ):
                     found.append(name)
-            # Prefer newest/highest version first
             found.sort(reverse=True)
             return found[:5]
         except Exception as exc:
             print(f"[WARN] Could not discover Gemini models: {exc}")
             return []
 
-    tried: set[str] = set()
-    queue = list(candidate_models)
-    discovered = False
+    working_model: list[str] = []
 
-    while queue:
-        model = queue.pop(0)
-        if model in tried:
-            continue
-        tried.add(model)
-        endpoint = (
-            "https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{model}:generateContent?key={api_key}"
-        )
-        try:
-            resp = requests.post(
-                endpoint,
-                json={
-                    "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": {"responseMimeType": "application/json"},
-                },
-                timeout=90,
+    def call_gemini(prompt_text: str) -> dict[str, Any] | None:
+        queue = list(working_model) if working_model else list(candidate_models)
+        tried: set[str] = set()
+        discovered = False
+        while queue:
+            model = queue.pop(0)
+            if model in tried:
+                continue
+            tried.add(model)
+            endpoint = (
+                "https://generativelanguage.googleapis.com/v1beta/models/"
+                f"{model}:generateContent?key={api_key}"
             )
-            if resp.status_code == 404:
-                print(f"[WARN] Gemini model {model} returned 404, trying fallback...")
-                if not discovered:
-                    discovered = True
-                    for dm in discover_flash_models():
-                        if dm not in tried and dm not in queue:
-                            queue.append(dm)
+            try:
+                resp = requests.post(
+                    endpoint,
+                    json={
+                        "contents": [{"parts": [{"text": prompt_text}]}],
+                        "generationConfig": {"responseMimeType": "application/json"},
+                    },
+                    timeout=90,
+                )
+                if resp.status_code == 404:
+                    print(f"[WARN] Gemini model {model} returned 404, trying fallback...")
+                    if not discovered:
+                        discovered = True
+                        for dm in discover_flash_models():
+                            if dm not in tried and dm not in queue:
+                                queue.append(dm)
+                    continue
+                if resp.status_code != 200:
+                    print(f"[WARN] Gemini API ({model}) returned {resp.status_code}: {resp.text[:300]}")
+                    continue
+                data = resp.json()
+                raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.DOTALL).strip()
+                if not working_model:
+                    working_model.append(model)
+                return json.loads(raw_text)
+            except Exception as exc:
+                print(f"[WARN] Error calling/parsing Gemini ({model}): {exc}")
                 continue
-            if resp.status_code != 200:
-                print(f"[WARN] Gemini API ({model}) returned {resp.status_code}: {resp.text[:300]}")
-                continue
-            data = resp.json()
-            raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-            raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.DOTALL).strip()
-            print(f"[OK] Gemini analysis succeeded with model: {model}")
-            return json.loads(raw_text)
-        except Exception as exc:
-            print(f"[WARN] Error calling/parsing Gemini ({model}): {exc}")
-            continue
+        return None
 
-    print("[ERROR] All Gemini models failed; AI analysis skipped.")
-    return None
+    # Split changed_sources into batches of 3 so NO process or PDF list is ever truncated!
+    batch_size = 3
+    batches: list[tuple[list[dict[str, Any]], list[dict[str, Any]]]] = []
+    if changed_sources:
+        for i in range(0, len(changed_sources), batch_size):
+            chunk = changed_sources[i : i + batch_size]
+            bf_chunk = bulletin_findings if i == 0 else []
+            batches.append((chunk, bf_chunk))
+    elif bulletin_findings:
+        batches.append(([], bulletin_findings))
+
+    merged_novedades: list[dict[str, Any]] = []
+    merged_updates: dict[str, dict[str, Any]] = {}
+    any_success = False
+
+    for b_idx, (src_chunk, bf_chunk) in enumerate(batches, start=1):
+        prompt = f"""Eres el asistente experto de Buscaopos (fecha de hoy: {today_str}).
+Tu tarea es analizar EN PROFUNDIDAD todos los documentos y enlaces publicados en los portales web de este lote (lote {b_idx}/{len(batches)}) y en el BOP/BOC, comparándolos con el estado actual de cada ficha.
+
+ORDEN CRONOLÓGICO ESTÁNDAR DE UN PROCESO SELECTIVO EN ESPAÑA (úsalo SIEMPRE para identificar el trámite más avanzado y anticipar el siguiente paso):
+1. Bases específicas / Convocatoria en BOP o BOC -> siguiente paso: publicación en el BOE y apertura de plazo de instancias.
+2. Publicación en el BOE / Plazo de instancias -> siguiente paso: esperar lista provisional de admitidos y excluidos.
+3. Lista provisional de admitidos y excluidos -> siguiente paso: esperar lista definitiva de admitidos y excluidos (y nombramiento de Tribunal).
+4. Lista definitiva de admitidos y excluidos (sin fecha de examen) -> siguiente paso: esperar convocatoria y fecha del primer ejercicio.
+5. Lista definitiva + Tribunal + Fecha de examen -> siguiente paso: celebración del ejercicio en la fecha convocada.
+6. Celebración de ejercicio / Plantilla provisional de respuestas -> siguiente paso: esperar fin de alegaciones y plantilla definitiva / calificaciones provisionales.
+7. Plantilla definitiva / Calificaciones provisionales -> siguiente paso: esperar plazo de alegaciones y calificaciones definitivas (o siguiente ejercicio).
+8. Prueba de idiomas / siguiente ejercicio convocado -> siguiente paso: celebración de la prueba y publicación de calificaciones.
+9. Calificaciones definitivas / Fase de concurso / Valoración de méritos -> siguiente paso: propuesta de nombramiento y lista de reserva.
+10. Publicación de lista de reserva -> siguiente paso: seguimiento de posibles llamamientos.
+
+REGLAS OBLIGATORIAS:
+1. Revisa TODOS los enlaces de PDFs/documentos en "enlaces_destacados" de cada portal. Si existe un PDF/trámite MÁS AVANZADO o MÁS RECIENTE que el "ultimo_tramite" o "ultimo_documento_url" actual de la ficha (por ejemplo, ya existe un PDF de lista provisional, lista definitiva, plantilla, notas provisionales, prueba de idiomas o BOE), DEBES generar una entrada en "actualizaciones_fichas" para esa ficha!
+2. Si una ficha tiene "solo_lista_reserva": true, NO generes novedades ni actualizaciones salvo que se publique explícitamente la LISTA DE RESERVA.
+3. El campo "nuevo_estado" NO puede referirse nunca a la tarea del bot (PROHIBIDO usar "En seguimiento", "Vigilado", etc.). Debe ser un titular breve de la FASE ADMINISTRATIVA REAL.
+4. Devuelve en "ultimo_documento_url" la URL directa del PDF/documento MÁS RECIENTE y avanzado, en "ultimo_documento_titulo" su título claro, y en "ultimo_documento_fecha" su fecha real (YYYY-MM-DD, extraída del texto o nombre del PDF si figura; si no figura fecha exacta, usa "{today_str}").
+5. Si en algún documento se convoca una fecha de examen, extrae "fecha_examen" (YYYY-MM-DD) y "hora_llamamiento" (ej. "09:30").
+
+REGLAS DE ENTRENAMIENTO DEL USUARIO:
+{training_rules_md[:2500]}
+
+PROCESOS SELECTIVOS ACTIVOS ACTUALMENTE:
+{json.dumps(fichas_summary, ensure_ascii=False, indent=2)}
+
+PORTALES WEB DE ESTE LOTE ({len(src_chunk)} fuente(s)):
+{json.dumps(src_chunk, ensure_ascii=False, indent=2)}
+
+DOCUMENTOS INVESTIGADOS EN BOP / BOC:
+{json.dumps(bf_chunk, ensure_ascii=False, indent=2)[:12000]}
+
+Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura:
+{{
+  "novedades": [
+    {{
+      "fecha": "{today_str}",
+      "fuente": "Nombre de la web o boletín",
+      "titulo": "Resumen corto de la novedad",
+      "url": "URL directa del documento",
+      "ficha_id": "id de la ficha relacionada o null si es nueva convocatoria",
+      "relevancia": "alta|media|baja",
+      "resumen": "Explicación detallada del documento publicado y qué implica para el proceso"
+    }}
+  ],
+  "actualizaciones_fichas": [
+    {{
+      "ficha_id": "id de la ficha a actualizar",
+      "nuevo_estado": "Fase administrativa real del proceso",
+      "ultimo_tramite": "Trámite concreto más reciente acaecido",
+      "siguiente_paso": "Próximo paso lógico previsto en el proceso",
+      "nuevo_hito": "Texto corto del hito con referencia al documento",
+      "nueva_situacion_actual": "Párrafo claro haciendo especial referencia al último documento publicado y a qué fase se espera ahora",
+      "ultimo_documento_url": "URL directa del último documento publicado",
+      "ultimo_documento_titulo": "Título del último documento",
+      "ultimo_documento_fecha": "YYYY-MM-DD",
+      "fecha_examen": "YYYY-MM-DD o null",
+      "hora_llamamiento": "HH:MM o null"
+    }}
+  ]
+}}
+Si ninguna fuente de este lote tiene trámites más recientes que los ya registrados en su ficha, devuelve {{"novedades": [], "actualizaciones_fichas": []}}.
+"""
+        res = call_gemini(prompt)
+        if res is not None:
+            any_success = True
+            merged_novedades.extend(res.get("novedades") or [])
+            for upd in res.get("actualizaciones_fichas") or []:
+                fid = upd.get("ficha_id")
+                if fid:
+                    merged_updates[fid] = upd
+
+    if not any_success:
+        print("[ERROR] All Gemini batch calls failed; AI analysis skipped.")
+        return None
+
+    print(
+        f"[OK] Gemini ({working_model[0] if working_model else 'flash'}) completó "
+        f"{len(batches)} lote(s): {len(merged_novedades)} novedades, "
+        f"{len(merged_updates)} fichas actualizadas."
+    )
+    return {
+        "novedades": merged_novedades,
+        "actualizaciones_fichas": list(merged_updates.values()),
+    }
 
 
 def main() -> None:
