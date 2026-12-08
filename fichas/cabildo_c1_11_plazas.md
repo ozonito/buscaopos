@@ -8,6 +8,8 @@ cuerpo: "Administrativo/a (Subgrupo C1)"
 grupo: "C1"
 sistema: "Turno Libre"
 estado: "Publicada lista definitiva, Tribunal y fecha de examen (BOP 09/11/2026)"
+ultimo_tramite: "Publicada lista definitiva de admitidos, Tribunal y fecha de examen"
+siguiente_paso: "Celebración del primer ejercicio en la fecha convocada"
 activo: true
 url_portal: "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=3877323"
 ultimo_documento_url: "https://cabildo.grancanaria.com/documents/38405/3877377/BOP+LAS+PAL+%2809-11-2026%29.pdf/6dee45a1-e3bc-4bb9-5b19-ec33112c9083?t=1794210914020"

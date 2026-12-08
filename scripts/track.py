@@ -135,6 +135,72 @@ def parse_ficha(path: Path) -> dict[str, Any]:
         if ln.strip().startswith("-")
     ]
 
+    def infer_tramite_y_siguiente(
+        estado_txt: str, situacion_txt: str, ultimo_doc_txt: str
+    ) -> tuple[str, str]:
+        combined = f"{estado_txt} {situacion_txt} {ultimo_doc_txt}".lower()
+        if "lista de reserva" in combined and "publicad" in combined:
+            return (
+                "Publicada la lista de reserva",
+                "Seguimiento de posibles llamamientos de la lista de reserva",
+            )
+        if "calificaciones definitivas" in combined or "valoración definitiva" in combined:
+            return (
+                "Publicadas calificaciones definitivas",
+                "Esperar propuesta de nombramiento y publicación de lista de reserva",
+            )
+        if "calificaciones provisionales" in combined or "notas provisionales" in combined:
+            return (
+                "Publicadas calificaciones provisionales",
+                "Esperar fin de alegaciones y calificaciones definitivas",
+            )
+        if "plantilla" in combined or "respuestas correctas" in combined or "celebrada primera parte" in combined:
+            return (
+                "Publicada plantilla de respuestas del ejercicio",
+                "Esperar calificaciones provisionales del ejercicio",
+            )
+        if "lista definitiva" in combined or "listado definitivo" in combined:
+            if "fecha de examen" in combined or "fecha del ejercicio" in combined:
+                return (
+                    "Publicada lista definitiva de admitidos, Tribunal y fecha de examen",
+                    "Celebración del ejercicio en la fecha convocada",
+                )
+            return (
+                "Publicada lista definitiva de admitidos y excluidos",
+                "Esperar convocatoria y fecha del primer ejercicio",
+            )
+        if "lista provisional" in combined or "listado provisional" in combined:
+            return (
+                "Publicada lista provisional de admitidos y excluidos",
+                "Esperar lista definitiva de admitidos y excluidos",
+            )
+        if "ampliación de plazo" in combined:
+            return (
+                "Concedida ampliación de plazo",
+                "Esperar resolución definitiva tras finalizar el plazo ampliado",
+            )
+        if "temario" in combined or "nota informativa" in combined:
+            return (
+                "Publicada nota informativa / actualización de temario",
+                "Esperar lista provisional de admitidos y excluidos o nueva resolución",
+            )
+        if "bases" in combined or "solicitud" in combined or "convocatoria" in combined:
+            return (
+                "Publicadas bases / convocatoria oficial",
+                "Esperar cierre de instancias y lista provisional de admitidos y excluidos",
+            )
+        return (
+            estado_txt or "Sin trámite específico detectado aún",
+            "Esperar próxima publicación oficial en el portal o boletín",
+        )
+
+    estado_val = meta.get("estado", "A la espera de publicación de novedades")
+    inferred_tramite, inferred_siguiente = infer_tramite_y_siguiente(
+        str(estado_val), situacion_actual, str(meta.get("ultimo_documento_titulo", ""))
+    )
+    ultimo_tramite = str(meta.get("ultimo_tramite", "")).strip() or inferred_tramite
+    siguiente_paso = str(meta.get("siguiente_paso", "")).strip() or inferred_siguiente
+
     return {
         "id": meta.get("id", path.stem),
         "archivo": f"fichas/{path.name}",
@@ -145,7 +211,9 @@ def parse_ficha(path: Path) -> dict[str, Any]:
         "cuerpo": meta.get("cuerpo", ""),
         "grupo": meta.get("grupo", "A1/A2/C1"),
         "sistema": meta.get("sistema", ""),
-        "estado": meta.get("estado", "A la espera de publicación de novedades"),
+        "estado": estado_val,
+        "ultimo_tramite": ultimo_tramite,
+        "siguiente_paso": siguiente_paso,
         "url_portal": meta.get("url_portal", ""),
         "ultimo_documento_url": meta.get("ultimo_documento_url", ""),
         "ultimo_documento_titulo": meta.get("ultimo_documento_titulo", ""),
@@ -177,6 +245,8 @@ def update_ficha_file(
     ultimo_doc_fecha: str | None = None,
     fecha_examen: str | None = None,
     hora_llamamiento: str | None = None,
+    ultimo_tramite: str | None = None,
+    siguiente_paso: str | None = None,
 ) -> None:
     """Actualiza una ficha .md manteniendo siempre 'Situación actual del proceso selectivo' al final."""
     ficha = parse_ficha(ficha_path)
@@ -184,6 +254,10 @@ def update_ficha_file(
     meta["ultima_revision"] = today_str
     if new_estado:
         meta["estado"] = new_estado
+    if ultimo_tramite:
+        meta["ultimo_tramite"] = ultimo_tramite
+    if siguiente_paso:
+        meta["siguiente_paso"] = siguiente_paso
     if ultimo_doc_url:
         meta["ultimo_documento_url"] = ultimo_doc_url
     if ultimo_doc_titulo:
@@ -408,6 +482,8 @@ Devuelve EXCLUSIVAMENTE un JSON válido (sin markdown ```json) con esta estructu
     {{
       "ficha_id": "id de la ficha a actualizar",
       "nuevo_estado": "Fase administrativa real del proceso (nunca 'En seguimiento')",
+      "ultimo_tramite": "Trámite concreto más reciente acaecido (ej. 'Publicada lista provisional de admitidos y excluidos')",
+      "siguiente_paso": "Próximo paso lógico previsto en el proceso (ej. 'Esperar lista definitiva de admitidos y excluidos')",
       "nuevo_hito": "Texto corto del hito con enlace o referencia al documento",
       "nueva_situacion_actual": "Párrafo claro haciendo especial referencia al último documento publicado y a qué fase se espera ahora",
       "ultimo_documento_url": "URL directa del último documento publicado",
@@ -564,6 +640,13 @@ def main() -> None:
                     upd.get("nuevo_hito"),
                     upd.get("nueva_situacion_actual"),
                     today_str,
+                    ultimo_doc_url=upd.get("ultimo_documento_url"),
+                    ultimo_doc_titulo=upd.get("ultimo_documento_titulo"),
+                    ultimo_doc_fecha=upd.get("ultimo_documento_fecha"),
+                    fecha_examen=upd.get("fecha_examen"),
+                    hora_llamamiento=upd.get("hora_llamamiento"),
+                    ultimo_tramite=upd.get("ultimo_tramite"),
+                    siguiente_paso=upd.get("siguiente_paso"),
                 )
     else:
         # Deterministic fallback novedades when changes/bulletin matches are detected without AI
@@ -618,6 +701,8 @@ def main() -> None:
                 "grupo": f["grupo"],
                 "sistema": f["sistema"],
                 "estado": f["estado"],
+                "ultimo_tramite": f["ultimo_tramite"],
+                "siguiente_paso": f["siguiente_paso"],
                 "url_portal": f["url_portal"],
                 "ultimo_documento_url": f["ultimo_documento_url"],
                 "ultimo_documento_titulo": f["ultimo_documento_titulo"],

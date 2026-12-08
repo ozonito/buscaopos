@@ -8,6 +8,8 @@ cuerpo: "Técnico/a de Gestión (Subgrupo A2 · OEP 2023)"
 grupo: "A2"
 sistema: "Proceso selectivo"
 estado: "Publicadas bases específicas en el BOP (21/09/2026); a la espera de convocatoria / admitidos"
+ultimo_tramite: "Publicadas bases específicas en el BOP (21/09/2026)"
+siguiente_paso: "Esperar plazo de instancias y lista provisional de admitidos y excluidos"
 activo: true
 url_portal: "https://sede.grancanaria.com/tablon-de-anuncios"
 ultimo_documento_url: "https://www.boplaspalmas.net/boletines/2026/21-09-26/21-09-26.pdf"

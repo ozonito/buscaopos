@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buscaopos · Panel de Seguimiento de Oposiciones</title>
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -268,10 +268,63 @@
     </div>
   </dialog>
 
+  <!-- Modal para corregir el último trámite estimado y el siguiente paso -->
+  <dialog id="tramite-edit-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span class="badge">Corrección de trámite</span>
+          <h2>✏️ Corregir último trámite</h2>
+          <p id="te-process-subtitle" class="muted"></p>
+        </div>
+        <button id="te-modal-close" class="btn btn-icon" aria-label="Cerrar" type="button">✕</button>
+      </div>
+      <form id="tramite-edit-form" class="modal-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="te-ultimo-tramite">Último trámite vigente</label>
+            <input
+              id="te-ultimo-tramite"
+              class="input"
+              type="text"
+              placeholder="Ej.: Publicada lista provisional de admitidos y excluidos"
+              maxlength="180"
+              required
+            />
+          </div>
+
+          <div class="baja-suggestions-wrap">
+            <span class="baja-suggestions-label">⚡ Trámites habituales (autocompletan también el siguiente paso):</span>
+            <div id="te-stage-chips" class="baja-suggestions-chips"></div>
+          </div>
+
+          <div class="form-field">
+            <label for="te-siguiente-paso">Siguiente paso previsto</label>
+            <input
+              id="te-siguiente-paso"
+              class="input"
+              type="text"
+              placeholder="Ej.: Esperar lista definitiva de admitidos y excluidos"
+              maxlength="180"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="te-reset-btn" class="btn btn-outline" type="button" style="display:none;margin-right:auto;">↩️ Restaurar</button>
+          <button id="te-cancel-btn" class="btn btn-outline" type="button">Cancelar</button>
+          <button id="te-save-local-btn" class="btn btn-outline" type="submit">💾 Guardar aquí</button>
+          <button id="te-save-sync-btn" class="btn btn-primary" type="button">📤 Guardar y sincronizar (GitHub)</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
   <footer class="footer container">
     <p>Buscaopos · Seguimiento automatizado con GitHub Actions &amp; GitHub Pages · <a href="https://github.com/ozonito/buscaopos" target="_blank" rel="noopener">Repositorio</a></p>
   </footer>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

@@ -8,6 +8,8 @@ cuerpo: "Cuerpo de Técnicos · Escala de Técnicos de Auditoría (A1)"
 grupo: "A1"
 sistema: "Concurso-oposición (Lista de empleo interinos)"
 estado: "Concedida ampliación de plazo (Resolución 31/10/2026); a la espera de próximas resoluciones"
+ultimo_tramite: "Concedida ampliación de plazo (Base 9.3 · 31/10/2026)"
+siguiente_paso: "Esperar resolución definitiva tras la finalización del plazo ampliado"
 activo: true
 url_portal: "https://acuentascanarias.org/concurso-oposicion-para-la-constitucion-de-una-lista-de-empleo-especifica-para-el-nombramiento-de-personal-funcionario-interino-del-cuerpo-detecnicos-escala-de-tecnicos-de-auditoria-grupo-a-subgrup/"
 ultimo_documento_url: "https://acuentascanarias.org/wp-content/uploads/2026/11/20261031-RESOLUCI_N-PRESIDENTE-ACC-AMPLIACI_N-DE-PLAZO.pdf"

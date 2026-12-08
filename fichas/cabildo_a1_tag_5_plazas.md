@@ -8,6 +8,8 @@ cuerpo: "Técnico/a de Administración General (TAG · Subgrupo A1)"
 grupo: "A1"
 sistema: "Turno Libre"
 estado: "Actualizado temario (Ley de Cabildos); a la espera de nuevas resoluciones"
+ultimo_tramite: "Nota informativa sobre actualización del temario (Ley de Cabildos)"
+siguiente_paso: "Esperar lista provisional de admitidos y excluidos"
 activo: true
 url_portal: "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=7406441"
 ultimo_documento_url: "https://cabildo.grancanaria.com/documents/38405/3444311/Nota+Info_NUEVA+LEY+DE+CABILDOS.report.pdf/22beebee-03a8-1256-ab7c-44ad6991ba0a?t=1784794990975"

@@ -8,6 +8,8 @@ cuerpo: "Técnico/a de Administración General (Lista de Reserva · A1)"
 grupo: "A1"
 sistema: "Lista de reserva"
 estado: "Publicada lista provisional de admitidos/excluidos (13/10/2026); a la espera de lista definitiva"
+ultimo_tramite: "Publicada lista provisional de admitidos y excluidos (13/10/2026)"
+siguiente_paso: "Esperar lista definitiva de admitidos y excluidos, Tribunal y fecha de examen"
 activo: true
 url_portal: "https://www.maspalomas.com/oposicionesyempleo"
 ultimo_documento_url: "https://www.maspalomas.com/images/stories/documents/TablonAnuncios/Anuncios/2026/20261013_RRHH_BOP_LAS_PALMAS_anuncio_listado_provisional_BolsaTrabajo_TAG.pdf"

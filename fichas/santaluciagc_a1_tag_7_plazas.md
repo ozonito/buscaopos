@@ -8,6 +8,8 @@ cuerpo: "Técnico/a de Administración General (Subgrupo A1)"
 grupo: "A1"
 sistema: "Turno Libre"
 estado: "Publicadas bases y solicitud de participación; a la espera de lista provisional de admitidos"
+ultimo_tramite: "Publicadas bases específicas y anexos de solicitud (06/07/2026)"
+siguiente_paso: "Esperar lista provisional de admitidos y excluidos"
 activo: true
 url_portal: "https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/"
 ultimo_documento_url: "https://www.santaluciagc.com/wp-content/uploads/2026/07/SOLICITUD-DE-PARTICIPACION-ANEXO-editable.pdf"

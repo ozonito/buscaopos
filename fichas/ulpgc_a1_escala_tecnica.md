@@ -8,6 +8,8 @@ cuerpo: "Escala Técnica (Subgrupo A1 · Económicas, Empresariales o ADE)"
 grupo: "A1"
 sistema: "Concurso-Oposición (Turno Libre)"
 estado: "Publicada lista provisional de admitidos/excluidos y Tribunal; a la espera de lista definitiva"
+ultimo_tramite: "Publicada lista provisional de admitidos y nombramiento de Tribunal"
+siguiente_paso: "Esperar lista definitiva de admitidos y excluidos y fecha de examen"
 activo: true
 url_portal: "https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade"
 ultimo_documento_url: "https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade"

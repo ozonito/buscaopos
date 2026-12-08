@@ -8,6 +8,8 @@ cuerpo: C1 ULPGC 40 Plazas
 grupo: C1
 sistema: Proceso selectivo
 estado: A la espera de nuevas publicaciones en la web oficial
+ultimo_tramite: "Convocatoria dada de alta (sin trámites analizados aún)"
+siguiente_paso: "Esperar análisis de publicaciones y lista provisional de admitidos y excluidos"
 activo: true
 url_portal: https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026
 keywords:

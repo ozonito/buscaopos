@@ -8,6 +8,8 @@ cuerpo: "Agentes de Tributos (Subgrupo C1 · OPE 2024)"
 grupo: "C1"
 sistema: "Oposición / Turno Libre"
 estado: "Celebrada primera parte del ejercicio único (publicada plantilla); a la espera de calificaciones"
+ultimo_tramite: "Publicada plantilla de respuestas del 1.er ejercicio (11/11/2026)"
+siguiente_paso: "Esperar calificaciones provisionales del ejercicio"
 activo: true
 url_portal: "https://www3.gobiernodecanarias.org/tributos/atc/w/agentes-de-tributos-grupo-c-subgrupo-c1-ope-2024?ida=108891251&prnt=992-1014-768-1656"
 ultimo_documento_url: "https://www3.gobiernodecanarias.org/tributos/atc/documents/65729/249149/PLANTILLA+RESPUESTAS+TEST+B+%281%29.pdf/565b4cbe-af50-dc3e-99ac-abb978e0fbf9?t=1794221587155"

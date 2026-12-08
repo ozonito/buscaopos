@@ -52,6 +52,8 @@ def rebuild_dashboard() -> None:
                 "grupo",
                 "sistema",
                 "estado",
+                "ultimo_tramite",
+                "siguiente_paso",
                 "url_portal",
                 "ultimo_documento_url",
                 "ultimo_documento_titulo",
@@ -195,6 +197,57 @@ def handle_nuevo_proceso(title: str, body: str, today_str: str) -> str:
     return f"Alta completada: creada ficha `fichas/{fid}.md` y añadida la fuente a `webs.md`."
 
 
+def handle_correccion_tramite(body: str, today_str: str) -> str:
+    def extract_field(label: str) -> str:
+        m = re.search(rf"\*\*{re.escape(label)}\*\*:\s*(.+)", body)
+        return m.group(1).strip().strip("`") if m else ""
+
+    fid = extract_field("ID")
+    ultimo_tramite = extract_field("Último trámite vigente")
+    siguiente_paso = extract_field("Siguiente paso previsto")
+
+    if not fid:
+        m_id = re.search(r"`([a-zA-Z0-9_\-]+)`", body)
+        fid = m_id.group(1) if m_id else ""
+
+    if not fid:
+        return "No se encontró el ID de ficha en la corrección de trámite."
+
+    p = t.FICHAS_DIR / f"{fid}.md"
+    if not p.exists():
+        return f"No existe la ficha `fichas/{fid}.md`."
+
+    ficha = t.parse_ficha(p)
+    meta = ficha["_raw_meta"]
+    if ultimo_tramite:
+        meta["ultimo_tramite"] = ultimo_tramite
+        meta["estado"] = (
+            f"{ultimo_tramite}; {siguiente_paso.lower()}"
+            if siguiente_paso
+            else ultimo_tramite
+        )
+    if siguiente_paso:
+        meta["siguiente_paso"] = siguiente_paso
+    meta["ultima_revision"] = today_str
+
+    yaml_str = yaml.safe_dump(meta, allow_unicode=True, sort_keys=False).strip()
+    sections = ficha["_sections"]
+    ordered = [k for k in sections if k not in ("_intro", "Situación actual del proceso selectivo")]
+    ordered.append("Situación actual del proceso selectivo")
+    parts = [f"---\n{yaml_str}\n---"]
+    for k in ordered:
+        if k in sections and sections[k].strip():
+            parts.append(f"## {k}\n{sections[k].strip()}")
+    p.write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+
+    rebuild_dashboard()
+    return (
+        f"Trámite corregido en `fichas/{fid}.md`: "
+        f"**Último trámite**: {ultimo_tramite or '—'} · "
+        f"**Siguiente paso**: {siguiente_paso or '—'}."
+    )
+
+
 def handle_training_rule(title: str, body: str, today_str: str) -> str:
     clean_title = re.sub(r"^\[Entrenamiento\]\s*", "", title).strip()
     summary_lines = [ln.strip() for ln in body.splitlines() if ln.strip() and not ln.strip().startswith("#")]
@@ -215,6 +268,8 @@ def main() -> None:
         msg = handle_baja(body, today_str)
     elif title.startswith("[Nuevo proceso]"):
         msg = handle_nuevo_proceso(title, body, today_str)
+    elif title.startswith("[Corrección trámite]"):
+        msg = handle_correccion_tramite(body, today_str)
     else:
         msg = handle_training_rule(title, body, today_str)
 

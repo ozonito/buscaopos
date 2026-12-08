@@ -8,6 +8,8 @@ cuerpo: C1 Gobcan
 grupo: C1
 sistema: Proceso selectivo
 estado: A la espera de nuevas publicaciones en la web oficial
+ultimo_tramite: "Convocatoria dada de alta (sin trámites analizados aún)"
+siguiente_paso: "Esperar análisis de publicaciones y lista provisional de admitidos y excluidos"
 activo: true
 url_portal: https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/CUERPO-ADMINISTRATIVO-Turno-Libre-00001/
 keywords:

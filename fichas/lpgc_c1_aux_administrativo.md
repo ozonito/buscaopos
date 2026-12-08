@@ -8,6 +8,8 @@ cuerpo: "Auxiliar Administrativo (Subgrupo C1 / C2)"
 grupo: "C1"
 sistema: "Turno Libre"
 estado: "A la espera de publicaciones de trámites en el portal municipal y BOP"
+ultimo_tramite: "Sin trámite específico detectado aún en portal municipal / BOP"
+siguiente_paso: "Esperar lista provisional de admitidos y excluidos o próxima resolución"
 activo: true
 url_portal: "https://www.laspalmasgc.es/es/ayuntamiento/empleo-publico/convocatorias-en-curso/"
 ultimo_documento_url: "https://www.laspalmasgc.es/es/ayuntamiento/empleo-publico/convocatorias-en-curso/"

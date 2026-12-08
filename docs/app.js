@@ -10,6 +10,7 @@ const ADMIN_LEVELS = {
 let dashboardData = null;
 let showBajas = false;
 let pendingBajaId = null;
+let editingTramiteId = null;
 
 const DEFAULT_BAJA_CAUSA = "Suspenso · A la espera de lista de reserva";
 const SUGGESTED_BAJA_CAUSAS = [
@@ -22,6 +23,147 @@ const SUGGESTED_BAJA_CAUSAS = [
 ];
 const BAJA_CAUSAS_STORAGE_KEY = "buscaopos_baja_causas";
 const BAJA_MOTIVOS_STORAGE_KEY = "buscaopos_baja_motivos";
+const TRAMITE_OVERRIDES_STORAGE_KEY = "buscaopos_tramite_overrides";
+
+const COMMON_TRAMITE_STAGES = [
+  {
+    label: "Bases / Convocatoria",
+    tramite: "Publicadas bases específicas y convocatoria oficial",
+    siguiente: "Esperar cierre de instancias y lista provisional de admitidos y excluidos",
+  },
+  {
+    label: "Lista provisional",
+    tramite: "Publicada lista provisional de admitidos y excluidos",
+    siguiente: "Esperar lista definitiva de admitidos y excluidos",
+  },
+  {
+    label: "Lista definitiva",
+    tramite: "Publicada lista definitiva de admitidos y excluidos",
+    siguiente: "Esperar designación de Tribunal y fecha del primer ejercicio",
+  },
+  {
+    label: "Tribunal y fecha examen",
+    tramite: "Publicada lista definitiva, Tribunal y fecha de examen",
+    siguiente: "Celebración del primer ejercicio en la fecha convocada",
+  },
+  {
+    label: "Plantilla de respuestas",
+    tramite: "Publicada plantilla de respuestas del ejercicio",
+    siguiente: "Esperar calificaciones provisionales del ejercicio",
+  },
+  {
+    label: "Calificaciones provisionales",
+    tramite: "Publicadas calificaciones provisionales del ejercicio",
+    siguiente: "Esperar plazo de alegaciones y calificaciones definitivas",
+  },
+  {
+    label: "Calificaciones definitivas",
+    tramite: "Publicadas calificaciones definitivas",
+    siguiente: "Esperar siguiente ejercicio o fase de concurso / propuesta de nombramiento",
+  },
+  {
+    label: "Lista de reserva",
+    tramite: "Publicada la lista de reserva",
+    siguiente: "Seguimiento de posibles llamamientos de la lista de reserva",
+  },
+];
+
+function getTramiteOverrides() {
+  try {
+    return JSON.parse(localStorage.getItem(TRAMITE_OVERRIDES_STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function setTramiteOverride(id, ultimoTramite, siguientePaso) {
+  const map = getTramiteOverrides();
+  map[id] = {
+    ultimo_tramite: String(ultimoTramite || "").trim(),
+    siguiente_paso: String(siguientePaso || "").trim(),
+  };
+  localStorage.setItem(TRAMITE_OVERRIDES_STORAGE_KEY, JSON.stringify(map));
+}
+
+function clearTramiteOverride(id) {
+  const map = getTramiteOverrides();
+  if (id in map) {
+    delete map[id];
+    localStorage.setItem(TRAMITE_OVERRIDES_STORAGE_KEY, JSON.stringify(map));
+  }
+}
+
+function inferTramiteFallback(p) {
+  const txt = `${p.estado || ""} ${p.situacion_actual || ""} ${p.ultimo_documento_titulo || ""}`.toLowerCase();
+  if (txt.includes("lista de reserva") && txt.includes("publicad")) {
+    return {
+      ultimo_tramite: "Publicada la lista de reserva",
+      siguiente_paso: "Seguimiento de posibles llamamientos de la lista de reserva",
+    };
+  }
+  if (txt.includes("calificaciones definitivas")) {
+    return {
+      ultimo_tramite: "Publicadas calificaciones definitivas",
+      siguiente_paso: "Esperar propuesta de nombramiento y lista de reserva",
+    };
+  }
+  if (txt.includes("calificaciones provisionales")) {
+    return {
+      ultimo_tramite: "Publicadas calificaciones provisionales",
+      siguiente_paso: "Esperar fin de alegaciones y calificaciones definitivas",
+    };
+  }
+  if (txt.includes("plantilla") || txt.includes("respuestas correctas")) {
+    return {
+      ultimo_tramite: "Publicada plantilla de respuestas del ejercicio",
+      siguiente_paso: "Esperar calificaciones provisionales del ejercicio",
+    };
+  }
+  if (txt.includes("lista definitiva") || txt.includes("listado definitivo")) {
+    return {
+      ultimo_tramite: "Publicada lista definitiva de admitidos y excluidos",
+      siguiente_paso: txt.includes("fecha de examen") || txt.includes("fecha del ejercicio")
+        ? "Celebración del ejercicio en la fecha convocada"
+        : "Esperar convocatoria y fecha del primer ejercicio",
+    };
+  }
+  if (txt.includes("lista provisional") || txt.includes("listado provisional")) {
+    return {
+      ultimo_tramite: "Publicada lista provisional de admitidos y excluidos",
+      siguiente_paso: "Esperar lista definitiva de admitidos y excluidos",
+    };
+  }
+  if (txt.includes("bases") || txt.includes("solicitud")) {
+    return {
+      ultimo_tramite: "Publicadas bases / convocatoria oficial",
+      siguiente_paso: "Esperar cierre de instancias y lista provisional de admitidos y excluidos",
+    };
+  }
+  return {
+    ultimo_tramite: p.estado || "Sin trámite específico detectado aún",
+    siguiente_paso: "Esperar próxima publicación oficial en el portal o boletín",
+  };
+}
+
+function getEffectiveTramiteInfo(p) {
+  const overrides = getTramiteOverrides();
+  const ov = overrides[p.id];
+  const fallback = inferTramiteFallback(p);
+  const baseTramite = (p.ultimo_tramite || "").trim() || fallback.ultimo_tramite;
+  const baseSiguiente = (p.siguiente_paso || "").trim() || fallback.siguiente_paso;
+  if (ov && (ov.ultimo_tramite || ov.siguiente_paso)) {
+    return {
+      ultimo_tramite: ov.ultimo_tramite || baseTramite,
+      siguiente_paso: ov.siguiente_paso || baseSiguiente,
+      isOverridden: true,
+    };
+  }
+  return {
+    ultimo_tramite: baseTramite,
+    siguiente_paso: baseSiguiente,
+    isOverridden: false,
+  };
+}
 
 function parseIsoDate(dateStr) {
   if (!dateStr || typeof dateStr !== "string") return null;
@@ -203,6 +345,13 @@ function renderProcesos() {
     btn.addEventListener("click", () => openModal(btn.getAttribute("data-open-modal")));
   });
 
+  container.querySelectorAll("[data-edit-tramite]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openTramiteEditModal(btn.getAttribute("data-edit-tramite"));
+    });
+  });
+
   container.querySelectorAll("[data-incurso-toggle]").forEach((input) => {
     input.addEventListener("change", () => {
       const id = input.getAttribute("data-incurso-toggle");
@@ -230,6 +379,10 @@ function renderCard(p, isIncurso = true) {
     ? `<span class="badge badge-ok">📋 Lista de reserva publicada</span>`
     : "";
   const ageInfo = getUpdateAgeInfo(p);
+  const tramiteInfo = getEffectiveTramiteInfo(p);
+  const editedPill = tramiteInfo.isOverridden
+    ? `<span class="tramite-edited-pill" title="Corregido manualmente">Corregido</span>`
+    : "";
   const motivosMap = getBajaMotivosMap();
   const motivoBaja = !isIncurso ? (motivosMap[p.id] || p.motivo_baja || DEFAULT_BAJA_CAUSA) : "";
   const bajaMotivoBadge = motivoBaja
@@ -259,9 +412,26 @@ function renderCard(p, isIncurso = true) {
       </div>
 
       <div class="situacion-box">
-        <h4>Situación actual</h4>
-        <p class="situacion-headline">${escapeHtml(p.estado || "Pendiente de actualización")}</p>
-        <p class="situacion-detail">${escapeHtml(p.situacion_actual || "Sin datos adicionales registrados todavía.")}</p>
+        <div class="tramite-header">
+          <h4>📌 Último trámite vigente ${editedPill}</h4>
+        </div>
+        <div class="tramite-main-row">
+          <p class="tramite-headline">${escapeHtml(tramiteInfo.ultimo_tramite)}</p>
+          <button
+            class="btn-tramite-edit"
+            type="button"
+            data-edit-tramite="${escapeHtml(p.id)}"
+            title="Corregir último trámite o siguiente paso"
+            aria-label="Corregir último trámite"
+          >✏️</button>
+        </div>
+        <div class="tramite-sub-block">
+          <p class="siguiente-paso-line">
+            <span class="siguiente-paso-label">↪ Siguiente paso:</span>
+            ${escapeHtml(tramiteInfo.siguiente_paso)}
+          </p>
+          <p class="situacion-detail">${escapeHtml(p.situacion_actual || "Sin datos adicionales registrados todavía.")}</p>
+        </div>
       </div>
 
       <div class="card-actions">
@@ -311,6 +481,10 @@ function openModal(id) {
     : "";
 
   const ageInfo = getUpdateAgeInfo(p);
+  const tramiteInfo = getEffectiveTramiteInfo(p);
+  const editedPill = tramiteInfo.isOverridden
+    ? `<span class="tramite-edited-pill">Corregido</span>`
+    : "";
   const updateAgeHtml = `
     <div>
       <h4>Última actualización registrada</h4>
@@ -322,7 +496,8 @@ function openModal(id) {
   `;
 
   // El último apartado debe ser siempre la situación actual del proceso selectivo
-  document.getElementById("modal-body").innerHTML = `
+  const modalBody = document.getElementById("modal-body");
+  modalBody.innerHTML = `
     <div>
       <h4>Descripción</h4>
       <p>${escapeHtml(p.descripcion || "—")}</p>
@@ -334,11 +509,34 @@ function openModal(id) {
       ${histHtml}
     </div>
     <div class="situacion-box">
-      <h4>Situación actual del proceso selectivo</h4>
-      <p class="situacion-headline">${escapeHtml(p.estado || "Pendiente de actualización")}</p>
-      <p class="situacion-detail">${escapeHtml(p.situacion_actual || "Pendiente de actualización.")}</p>
+      <div class="tramite-header">
+        <h4>📌 Último trámite vigente ${editedPill}</h4>
+      </div>
+      <div class="tramite-main-row">
+        <p class="tramite-headline">${escapeHtml(tramiteInfo.ultimo_tramite)}</p>
+        <button
+          class="btn-tramite-edit"
+          type="button"
+          data-edit-tramite="${escapeHtml(p.id)}"
+          title="Corregir último trámite o siguiente paso"
+        >✏️ Corregir</button>
+      </div>
+      <div class="tramite-sub-block">
+        <p class="siguiente-paso-line">
+          <span class="siguiente-paso-label">↪ Siguiente paso:</span>
+          ${escapeHtml(tramiteInfo.siguiente_paso)}
+        </p>
+        <p class="situacion-detail">${escapeHtml(p.situacion_actual || "Pendiente de actualización.")}</p>
+      </div>
     </div>
   `;
+
+  modalBody.querySelectorAll("[data-edit-tramite]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      modal.close();
+      openTramiteEditModal(btn.getAttribute("data-edit-tramite"));
+    });
+  });
 
   modal.showModal();
 }
@@ -716,10 +914,119 @@ function initNewProcessModal() {
   });
 }
 
+function openTramiteEditModal(id) {
+  const modal = document.getElementById("tramite-edit-modal");
+  const p = (dashboardData?.procesos || []).find((x) => x.id === id);
+  if (!modal || !p) return;
+
+  editingTramiteId = id;
+  const info = getEffectiveTramiteInfo(p);
+
+  const subEl = document.getElementById("te-process-subtitle");
+  const tramiteInput = document.getElementById("te-ultimo-tramite");
+  const siguienteInput = document.getElementById("te-siguiente-paso");
+  const resetBtn = document.getElementById("te-reset-btn");
+
+  if (subEl) subEl.textContent = `${p.titulo} — ${p.organismo}`;
+  if (tramiteInput) tramiteInput.value = info.ultimo_tramite;
+  if (siguienteInput) siguienteInput.value = info.siguiente_paso;
+  if (resetBtn) resetBtn.style.display = info.isOverridden ? "inline-flex" : "none";
+
+  modal.showModal();
+  tramiteInput?.focus();
+}
+
+function initTramiteEditModal() {
+  const modal = document.getElementById("tramite-edit-modal");
+  const closeBtn = document.getElementById("te-modal-close");
+  const cancelBtn = document.getElementById("te-cancel-btn");
+  const resetBtn = document.getElementById("te-reset-btn");
+  const syncBtn = document.getElementById("te-save-sync-btn");
+  const form = document.getElementById("tramite-edit-form");
+  const chipsContainer = document.getElementById("te-stage-chips");
+  const tramiteInput = document.getElementById("te-ultimo-tramite");
+  const siguienteInput = document.getElementById("te-siguiente-paso");
+  if (!modal || !form) return;
+
+  if (chipsContainer) {
+    chipsContainer.innerHTML = COMMON_TRAMITE_STAGES.map(
+      (st, idx) =>
+        `<button type="button" class="baja-chip" data-stage-idx="${idx}">${escapeHtml(st.label)}</button>`
+    ).join("");
+    chipsContainer.querySelectorAll("[data-stage-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const st = COMMON_TRAMITE_STAGES[Number(btn.getAttribute("data-stage-idx"))];
+        if (!st) return;
+        if (tramiteInput) tramiteInput.value = st.tramite;
+        if (siguienteInput) siguienteInput.value = st.siguiente;
+      });
+    });
+  }
+
+  const closeFlow = () => {
+    editingTramiteId = null;
+    modal.close();
+  };
+
+  closeBtn?.addEventListener("click", closeFlow);
+  cancelBtn?.addEventListener("click", closeFlow);
+
+  resetBtn?.addEventListener("click", () => {
+    if (!editingTramiteId) return;
+    clearTramiteOverride(editingTramiteId);
+    closeFlow();
+    renderProcesos();
+  });
+
+  const saveCorrection = (syncToGitHub) => {
+    if (!editingTramiteId) return;
+    const tramite = (tramiteInput?.value || "").trim();
+    const siguiente = (siguienteInput?.value || "").trim();
+    if (!tramite) {
+      tramiteInput?.focus();
+      return;
+    }
+    if (!siguiente) {
+      siguienteInput?.focus();
+      return;
+    }
+
+    const p = (dashboardData?.procesos || []).find((x) => x.id === editingTramiteId);
+    setTramiteOverride(editingTramiteId, tramite, siguiente);
+
+    if (syncToGitHub && p) {
+      const issueTitle = encodeURIComponent(`[Corrección trámite] ${p.titulo}`);
+      const issueBody = encodeURIComponent(
+        `### Corrección de último trámite y siguiente paso\n` +
+        `- **ID**: \`${p.id}\`\n` +
+        `- **Organismo**: ${p.organismo}\n` +
+        `- **Último trámite vigente**: ${tramite}\n` +
+        `- **Siguiente paso previsto**: ${siguiente}\n`
+      );
+      window.open(
+        `${REPO_URL}/issues/new?labels=training-feedback&title=${issueTitle}&body=${issueBody}`,
+        "_blank",
+        "noopener"
+      );
+    }
+
+    closeFlow();
+    renderProcesos();
+  };
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    saveCorrection(false);
+  });
+
+  syncBtn?.addEventListener("click", () => saveCorrection(true));
+}
+
 async function init() {
   initTheme();
   initNewProcessModal();
   initBajaConfirmModal();
+  initTramiteEditModal();
   document.getElementById("modal-close").addEventListener("click", () => {
     document.getElementById("process-modal").close();
   });

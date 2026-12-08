@@ -8,6 +8,8 @@ cuerpo: Personal Laboral (Plazas Vacantes)
 grupo: C1
 sistema: Proceso selectivo
 estado: A la espera de nuevas publicaciones en la web oficial
+ultimo_tramite: "Convocatoria dada de alta (sin trámites analizados aún)"
+siguiente_paso: "Esperar análisis de publicaciones en la sede electrónica"
 activo: true
 url_portal: https://consejoinsularaguasgrancanaria.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/
 keywords:

@@ -530,4 +530,99 @@ body {
   color: var(--primary);
 }
 
+/* Último trámite destacado + botón de corrección + situación/siguiente paso en tono más suave */
+.tramite-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-bottom: 0.3rem;
+}
+
+.tramite-header h4 {
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tramite-main-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tramite-headline {
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.35;
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+.btn-tramite-edit {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  background: rgba(15, 23, 42, 0.55);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.btn-tramite-edit:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+  border-color: var(--primary);
+}
+
+.tramite-edited-pill {
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(96, 165, 250, 0.18);
+  color: var(--primary);
+}
+
+.tramite-sub-block {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.siguiente-paso-line {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  line-height: 1.38;
+  margin: 0;
+}
+
+.siguiente-paso-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.tramite-sub-block .situacion-detail {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  opacity: 0.86;
+  line-height: 1.38;
+}
+
+
 
