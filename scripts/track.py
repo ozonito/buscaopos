@@ -514,6 +514,7 @@ def analyze_with_gemini(
             "ultimo_tramite": f.get("ultimo_tramite", ""),
             "ultimo_documento_url": f.get("ultimo_documento_url", ""),
             "ultimo_documento_fecha": f.get("ultimo_documento_fecha", ""),
+            "fecha_examen": f.get("fecha_examen", ""),
             "solo_lista_reserva": bool(f["_raw_meta"].get("solo_lista_reserva", False)),
             "situacion_actual": f["situacion_actual"],
         }
@@ -650,7 +651,7 @@ REGLAS OBLIGATORIAS:
 2. Si una ficha tiene "solo_lista_reserva": true, NO generes novedades ni actualizaciones salvo que se publique explícitamente la LISTA DE RESERVA.
 3. El campo "nuevo_estado" NO puede referirse nunca a la tarea del bot (PROHIBIDO usar "En seguimiento", "Vigilado", etc.). Debe ser un titular breve de la FASE ADMINISTRATIVA REAL.
 4. Devuelve en "ultimo_documento_url" la URL directa del PDF/documento MÁS RECIENTE y avanzado, en "ultimo_documento_titulo" su título claro, y en "ultimo_documento_fecha" su fecha real (YYYY-MM-DD, extraída del texto o nombre del PDF si figura; si no figura fecha exacta, usa "{today_str}").
-5. Si en algún documento se convoca una fecha de examen, extrae "fecha_examen" (YYYY-MM-DD) y "hora_llamamiento" (ej. "09:30").
+5. Si en algún documento o en "extractos_pdfs_examen" se convoca una fecha de examen (especialmente si la ficha aún tiene "fecha_examen": ""), DEBES generar una actualización en "actualizaciones_fichas" extrayendo "fecha_examen" (YYYY-MM-DD) y "hora_llamamiento" (ej. "09:30").
 
 REGLAS DE ENTRENAMIENTO DEL USUARIO:
 {training_rules_md[:2500]}
@@ -851,12 +852,19 @@ def main() -> None:
                     r"examen|ejercicio|idioma|ingl[eé]s|lista_def|listado_def|llamamiento|lugar|fecha|tribunal|convoca",
                     re.IGNORECASE,
                 )
-                pdf_candidates = [
+                pdf_candidates = []
+                if linked_ficha and linked_ficha.get("ultimo_documento_url"):
+                    u_doc = linked_ficha["ultimo_documento_url"]
+                    if ".pdf" in u_doc.lower() or "/documents/" in u_doc.lower():
+                        pdf_candidates.append(
+                            {"url": u_doc, "text": linked_ficha.get("ultimo_documento_titulo", "Último documento")}
+                        )
+                pdf_candidates.extend(
                     lk
-                    for lk in (added_doc_links + links)
+                    for lk in (added_doc_links + list(reversed(links)))
                     if (".pdf" in lk["url"].lower() or "/documents/" in lk["url"].lower())
                     and (exam_pdf_re.search(lk["url"]) or exam_pdf_re.search(lk["text"]))
-                ]
+                )
                 seen_pdf_urls: set[str] = set()
                 exam_pdf_extracts = []
                 for lk in pdf_candidates:
