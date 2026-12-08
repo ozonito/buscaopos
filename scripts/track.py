@@ -313,20 +313,51 @@ def fetch_url(url: str) -> tuple[int, str, bytes]:
         return 0, f"error: {exc}", b""
 
 
+DOC_LINK_RE = re.compile(
+    r"\.pdf(\?|$)|/documents/|/descarga|/archivo|resoluc|anuncio|lista|admitid|excluid|"
+    r"calificaci|nota|plantilla|examen|ejercicio|tribunal|idioma|ingl[eé]s|acta|convocatoria|bases|bop|boc",
+    re.IGNORECASE,
+)
+
+
 def extract_text_from_html(html_bytes: bytes, base_url: str) -> tuple[str, list[dict[str, str]]]:
-    """Extrae texto limpio y enlaces relevantes (especialmente PDFs y resoluciones)."""
+    """Extrae texto limpio del contenido principal y prioriza enlaces a documentos/PDFs."""
     soup = BeautifulSoup(html_bytes, "html.parser")
-    for tag in soup(["script", "style", "noscript"]):
+    for tag in soup(["script", "style", "noscript", "svg"]):
         tag.decompose()
-    text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
-    links = []
+
+    # Collect links before stripping chrome, prioritizing document/process links
+    doc_links: list[dict[str, str]] = []
+    other_links: list[dict[str, str]] = []
+    seen_urls: set[str] = set()
     for a in soup.find_all("a", href=True):
         href = a["href"].strip()
         label = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-        if not href or href.startswith("#") or href.startswith("javascript:"):
+        if not href or href.startswith("#") or href.startswith("javascript:") or href.startswith("mailto:"):
             continue
         full_url = urljoin(base_url, href)
-        links.append({"text": label[:180], "url": full_url})
+        if full_url in seen_urls:
+            continue
+        seen_urls.add(full_url)
+        item = {"text": label[:180], "url": full_url}
+        if DOC_LINK_RE.search(full_url) or DOC_LINK_RE.search(label):
+            doc_links.append(item)
+        else:
+            other_links.append(item)
+    links = doc_links + other_links
+
+    # Prefer main content container for clean text so nav/menus don't crowd out the documents
+    main_el = (
+        soup.find("main")
+        or soup.find("article")
+        or soup.find(id=re.compile(r"main|content|contenido", re.I))
+        or soup
+    )
+    for chrome in main_el.find_all(["nav", "footer"]):
+        chrome.decompose()
+    text = re.sub(r"\s+", " ", main_el.get_text(" ", strip=True))
+    if len(text) < 200:
+        text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
     return text, links
 
 
@@ -460,10 +491,10 @@ PROCESOS SELECTIVOS ACTIVOS ACTUALMENTE:
 {json.dumps(fichas_summary, ensure_ascii=False, indent=2)}
 
 CAMBIOS DETECTADOS EN PORTALES WEB:
-{json.dumps(changed_sources, ensure_ascii=False, indent=2)[:6000]}
+{json.dumps(changed_sources, ensure_ascii=False, indent=2)[:28000]}
 
 DOCUMENTOS INVESTIGADOS EN BOP / BOC:
-{json.dumps(bulletin_findings, ensure_ascii=False, indent=2)[:8000]}
+{json.dumps(bulletin_findings, ensure_ascii=False, indent=2)[:12000]}
 
 Devuelve EXCLUSIVAMENTE un JSON válido (sin markdown ```json) con esta estructura:
 {{
@@ -482,8 +513,8 @@ Devuelve EXCLUSIVAMENTE un JSON válido (sin markdown ```json) con esta estructu
     {{
       "ficha_id": "id de la ficha a actualizar",
       "nuevo_estado": "Fase administrativa real del proceso (nunca 'En seguimiento')",
-      "ultimo_tramite": "Trámite concreto más reciente acaecido (ej. 'Publicada lista provisional de admitidos y excluidos')",
-      "siguiente_paso": "Próximo paso lógico previsto en el proceso (ej. 'Esperar lista definitiva de admitidos y excluidos')",
+      "ultimo_tramite": "Trámite concreto más reciente acaecido (ej. 'Publicada convocatoria de ejercicio de inglés (DD/MM/YYYY)')",
+      "siguiente_paso": "Próximo paso lógico previsto en el proceso (ej. 'Celebración del ejercicio en la fecha convocada')",
       "nuevo_hito": "Texto corto del hito con enlace o referencia al documento",
       "nueva_situacion_actual": "Párrafo claro haciendo especial referencia al último documento publicado y a qué fase se espera ahora",
       "ultimo_documento_url": "URL directa del último documento publicado",
@@ -497,51 +528,128 @@ Devuelve EXCLUSIVAMENTE un JSON válido (sin markdown ```json) con esta estructu
 Si no hay novedades relevantes tras aplicar las reglas de entrenamiento, devuelve {{"novedades": [], "actualizaciones_fichas": []}}.
 """
 
-    endpoint = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-2.0-flash:generateContent?key={api_key}"
-    )
-    try:
-        resp = requests.post(
-            endpoint,
-            json={"contents": [{"parts": [{"text": prompt}]}]},
-            timeout=45,
+    candidate_models = [
+        "gemini-2.5-flash",
+        "gemini-flash-latest",
+        "gemini-2.5-flash-lite",
+    ]
+
+    def discover_flash_models() -> list[str]:
+        try:
+            r = requests.get(
+                f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}",
+                timeout=20,
+            )
+            if r.status_code != 200:
+                return []
+            models = r.json().get("models", [])
+            found = []
+            for m in models:
+                methods = m.get("supportedGenerationMethods", [])
+                name = m.get("name", "").replace("models/", "")
+                if "generateContent" in methods and "flash" in name.lower() and "tts" not in name.lower() and "image" not in name.lower():
+                    found.append(name)
+            # Prefer newest/highest version first
+            found.sort(reverse=True)
+            return found[:5]
+        except Exception as exc:
+            print(f"[WARN] Could not discover Gemini models: {exc}")
+            return []
+
+    tried: set[str] = set()
+    queue = list(candidate_models)
+    discovered = False
+
+    while queue:
+        model = queue.pop(0)
+        if model in tried:
+            continue
+        tried.add(model)
+        endpoint = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model}:generateContent?key={api_key}"
         )
-        if resp.status_code != 200:
-            print(f"[WARN] Gemini API returned {resp.status_code}: {resp.text[:200]}")
-            return None
-        data = resp.json()
-        raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-        raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.DOTALL).strip()
-        return json.loads(raw_text)
-    except Exception as exc:
-        print(f"[WARN] Error calling/parsing Gemini: {exc}")
-        return None
+        try:
+            resp = requests.post(
+                endpoint,
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"responseMimeType": "application/json"},
+                },
+                timeout=90,
+            )
+            if resp.status_code == 404:
+                print(f"[WARN] Gemini model {model} returned 404, trying fallback...")
+                if not discovered:
+                    discovered = True
+                    for dm in discover_flash_models():
+                        if dm not in tried and dm not in queue:
+                            queue.append(dm)
+                continue
+            if resp.status_code != 200:
+                print(f"[WARN] Gemini API ({model}) returned {resp.status_code}: {resp.text[:300]}")
+                continue
+            data = resp.json()
+            raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.DOTALL).strip()
+            print(f"[OK] Gemini analysis succeeded with model: {model}")
+            return json.loads(raw_text)
+        except Exception as exc:
+            print(f"[WARN] Error calling/parsing Gemini ({model}): {exc}")
+            continue
+
+    print("[ERROR] All Gemini models failed; AI analysis skipped.")
+    return None
 
 
 def main() -> None:
     now_utc = datetime.now(timezone.utc)
     today_str = now_utc.strftime("%Y-%m-%d")
     now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+    force_reanalyze = os.environ.get("FORCE_REANALYZE", "").strip().lower() in ("1", "true", "yes")
 
     rules_json = load_json(RULES_JSON_FILE, {})
     training_rules_md = (
         RULES_MD_FILE.read_text(encoding="utf-8") if RULES_MD_FILE.exists() else ""
     )
-    prev_state = load_json(STATE_FILE, {"hashes": {}, "novedades": [], "last_checked": {}})
+    prev_state = load_json(
+        STATE_FILE,
+        {"hashes": {}, "novedades": [], "last_checked": {}, "known_doc_links": {}},
+    )
     prev_hashes: dict[str, str] = prev_state.get("hashes", {})
     prev_last_checked: dict[str, str] = prev_state.get("last_checked", {})
+    prev_known_doc_links: dict[str, list[str]] = prev_state.get("known_doc_links", {})
 
     sources = parse_webs_md()
     ficha_files = sorted(FICHAS_DIR.glob("*.md"))
     fichas = [parse_ficha(p) for p in ficha_files]
     ficha_by_id = {f["id"]: f for f in fichas}
 
+    # Ensure every active ficha's direct url_portal is always monitored daily
+    existing_urls = {s["url"].rstrip("/") for s in sources}
+    for f in fichas:
+        if f["_raw_meta"].get("activo", True) is False:
+            continue
+        portal_url = (f.get("url_portal") or "").strip()
+        if portal_url and portal_url.rstrip("/") not in existing_urls:
+            sources.append(
+                {
+                    "nombre": f"{f['organismo']} · {f['titulo']}",
+                    "ambito": f.get("cuerpo") or f.get("grupo") or "Proceso activo",
+                    "url": portal_url,
+                    "frecuencia": "Mensual (Lista de reserva)" if f.get("solo_lista_reserva") else "Diario",
+                    "ficha": f["id"],
+                }
+            )
+            existing_urls.add(portal_url.rstrip("/"))
+
     source_statuses = []
     changed_sources = []
+    changed_urls: set[str] = set()
     bulletin_findings = []
     new_hashes = dict(prev_hashes)
     new_last_checked = dict(prev_last_checked)
+    new_known_doc_links = {k: list(v) for k, v in prev_known_doc_links.items()}
 
     for src in sources:
         url = src["url"]
@@ -550,7 +658,7 @@ def main() -> None:
             linked_ficha and bool(linked_ficha["_raw_meta"].get("solo_lista_reserva", False))
         )
         last_chk_str = prev_last_checked.get(url, "")
-        if is_monthly and last_chk_str:
+        if is_monthly and last_chk_str and not force_reanalyze:
             try:
                 days_since = (now_utc.date() - datetime.strptime(last_chk_str, "%Y-%m-%d").date()).days
                 if days_since < 30:
@@ -581,18 +689,37 @@ def main() -> None:
             clean_text, links = extract_text_from_html(content, url)
             content_hash = hashlib.sha256(clean_text.encode("utf-8")).hexdigest()[:16]
             old_hash = prev_hashes.get(url)
+            cur_doc_urls = [
+                lk["url"]
+                for lk in links
+                if DOC_LINK_RE.search(lk["url"]) or DOC_LINK_RE.search(lk["text"])
+            ][:60]
+            old_doc_urls = set(prev_known_doc_links.get(url, []))
+            added_doc_links = [
+                lk for lk in links if lk["url"] in set(cur_doc_urls) - old_doc_urls
+            ]
+
             if old_hash and old_hash != content_hash:
                 changed = True
+            if old_doc_urls and added_doc_links:
+                changed = True
+            if force_reanalyze and linked_ficha and linked_ficha["_raw_meta"].get("activo", True) is not False:
+                changed = True
+
             new_hashes[url] = content_hash
-            text_sample = clean_text[:2000]
+            new_known_doc_links[url] = cur_doc_urls
+            text_sample = clean_text[:4000]
 
             if changed:
+                changed_urls.add(url)
                 changed_sources.append(
                     {
                         "nombre": src["nombre"],
+                        "ficha_id": src["ficha"],
                         "url": url,
+                        "nuevos_enlaces_detectados": added_doc_links[:15],
                         "extracto": text_sample,
-                        "enlaces_destacados": links[:12],
+                        "enlaces_destacados": links[:35],
                     }
                 )
 
@@ -604,6 +731,7 @@ def main() -> None:
             content_hash = hashlib.sha256(content).hexdigest()[:16]
             if prev_hashes.get(url) and prev_hashes.get(url) != content_hash:
                 changed = True
+                changed_urls.add(url)
             new_hashes[url] = content_hash
 
         source_statuses.append(
@@ -625,6 +753,20 @@ def main() -> None:
     ai_result = analyze_with_gemini(
         gemini_key, fichas, changed_sources, bulletin_findings, training_rules_md, today_str
     )
+
+    # CRITICAL: If Gemini was configured and failed while there were changed sources,
+    # do NOT advance their hashes/known_doc_links so the next run retries them instead of swallowing changes!
+    if gemini_key and changed_urls and ai_result is None:
+        print(f"[WARN] Preserving previous hashes for {len(changed_urls)} changed source(s) due to AI failure.")
+        for u in changed_urls:
+            if u in prev_hashes:
+                new_hashes[u] = prev_hashes[u]
+            else:
+                new_hashes.pop(u, None)
+            if u in prev_known_doc_links:
+                new_known_doc_links[u] = prev_known_doc_links[u]
+            else:
+                new_known_doc_links.pop(u, None)
 
     new_novedades = list(prev_state.get("novedades", []))
     if ai_result:
@@ -738,7 +880,12 @@ def main() -> None:
 
     save_json(
         STATE_FILE,
-        {"hashes": new_hashes, "novedades": dedup_nov, "last_checked": new_last_checked},
+        {
+            "hashes": new_hashes,
+            "novedades": dedup_nov,
+            "last_checked": new_last_checked,
+            "known_doc_links": new_known_doc_links,
+        },
     )
     save_json(DASHBOARD_FILE, dashboard_payload)
     # Also copy dashboard.json to docs/data/dashboard.json so GitHub Pages serves it cleanly

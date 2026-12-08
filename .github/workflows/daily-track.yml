@@ -4,6 +4,15 @@ on:
   schedule:
     - cron: "0 16 * * *"
   workflow_dispatch:
+    inputs:
+      force_reanalyze:
+        description: "Forzar reanálisis completo con IA de todos los procesos activos"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
 
 permissions:
   contents: write
@@ -28,6 +37,7 @@ jobs:
       - name: Ejecutar rastreo diario e investigación BOP/BOC
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE_REANALYZE: ${{ github.event.inputs.force_reanalyze || 'false' }}
         run: python scripts/track.py
 
       - name: Enviar aviso inmediato si hay modificaciones
