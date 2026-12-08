@@ -3,27 +3,45 @@
     "https://www.gobiernodecanarias.org/boc/": "03d03ad50bdd1f64",
     "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/ADMINISTRACION-TRIBUTARIA-Y-FINANCIERA-Turno-Libre/": "a3e14b6200720442",
     "https://www.boplaspalmas.net/nbop2/index.php": "b5a8484d55ddcdda",
-    "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0": "eb17a76d9e42cf55",
+    "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0": "057c8cfc39c261bf",
     "https://www.laspalmasgc.es/es/ayuntamiento/empleo-publico/convocatorias-en-curso/": "1bdb1eea60b664de",
     "https://www.maspalomas.com/oposicionesyempleo": "0e9896f357b75001",
-    "https://teror.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/": "0154b30aa8ea9417",
+    "https://teror.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/": "884e78977a70908d",
     "https://www.santaluciagc.com/empleo_publico/convocatorias-para-cubrir-plazas-en-propiedad/": "5be0d195a2399eaa",
     "https://turismolpa.com/recursos-humanos/": "8fa65eadcb4c7f21",
-    "https://www.ulpgc.es/spersonal-pas/convocatoriasdepromocioni": "ffe1995d6283c19a",
-    "https://www.ulpgc.es/spersonal-pas/personallaboralfijo": "f2b7561d26c4ed99",
+    "https://www.ulpgc.es/spersonal-pas/convocatoriasdepromocioni": "b1d138f3181af395",
+    "https://www.ulpgc.es/spersonal-pas/personallaboralfijo": "a37fd3e2897fb949",
     "https://acuentascanarias.org/empleo-publico/": "48f2c3da8cbd2801",
     "https://www.valoragt.com/empleo": "ddbc8c8ad800bf78",
     "https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria.html": "0bc50640aaea5b88",
     "https://administracion.gob.es/pag_Home/empleoPublico/boletin.html": "d6c3a59ce199c35f",
     "https://www3.gobiernodecanarias.org/tributos/atc/w/agentes-de-tributos-grupo-c-subgrupo-c1-ope-2024?ida=108891251&prnt=992-1014-768-1656": "b4fafd4264e0a7fb",
-    "https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026": "a249f04bbfa1e9ef",
+    "https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026": "5a1101df597a172f",
     "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/CUERPO-ADMINISTRATIVO-Turno-Libre-00001/": "1eee7f402064d781",
-    "https://consejoinsularaguasgrancanaria.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/": "d1268c848d2124fc",
+    "https://consejoinsularaguasgrancanaria.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/": "104e220f7cc8ac67",
     "https://acuentascanarias.org/concurso-oposicion-para-la-constitucion-de-una-lista-de-empleo-especifica-para-el-nombramiento-de-personal-funcionario-interino-del-cuerpo-detecnicos-escala-de-tecnicos-de-auditoria-grupo-a-subgrup/": "61b4e7a0521e4f22",
     "https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/": "f496d33b03361f1c",
-    "https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade": "a9490d943aa09474"
+    "https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade": "1f17b6306c7dc302"
   },
   "novedades": [
+    {
+      "fecha": "2026-12-04",
+      "fuente": "Audiencia de Cuentas de Canarias",
+      "titulo": "Certificación de calificaciones provisionales nominativas (Técnicos de Auditoría A1)",
+      "url": "https://acuentascanarias.org/wp-content/uploads/2026/12/20261204-CERTIFICADO-notas-provisionales-nominativas-firmado.pdf",
+      "ficha_id": "acc_a1_tecnicos_auditoria_lista",
+      "relevancia": "alta",
+      "resumen": "Se han publicado las calificaciones provisionales nominativas de las partes teórica y práctica de la fase de oposición tras la apertura de sobres de identificación, abriéndose el plazo de tres días hábiles para formular reclamaciones."
+    },
+    {
+      "fecha": "2026-12-03",
+      "fuente": "ATC · Agentes de Tributos (OPE 2024)",
+      "titulo": "Publicado el comunicado sobre la prueba voluntaria de idiomas",
+      "url": "https://www3.gobiernodecanarias.org/tributos/atc/documents/65729/249149/Comunicado+Prueba+de+Idiomas_C1.pdf/bf08f1cc-7997-4e96-936b-31a9f15c4287?t=1796306407614",
+      "ficha_id": "gobcan_atc_agentes_c1_2024",
+      "relevancia": "alta",
+      "resumen": "Se ha publicado el comunicado relativo a la prueba voluntaria de idiomas para la Escala de Agentes de Tributos (C1), fijando de manera orientativa la realización de la prueba para el 21 de diciembre de 2026, indicando que previamente se conocerán las notas provisionales y definitivas del ejercicio único celebrado el 7 de noviembre de 2026."
+    },
     {
       "fecha": "2026-12-04",
       "fuente": "Universidad de Las Palmas de Gran Canaria (ULPGC)",
@@ -305,7 +323,7 @@
     "https://www.boplaspalmas.net/nbop2/index.php": [],
     "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0": [
       "https://ferrocarrilesgrancanaria.sedelectronica.es/board",
-      "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0?x=LVUSmPlKmtuM61pwSo30YgFzzKibEDlQFgV2SKHxQhbCpuN2A-770YdJ-zXTIOUr272p4x3gIo5ZJODNMrsuSQ"
+      "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0?x=30PyUJS23eomZ22TsQ8YaVnZXoeS9sPCKOv9Um4BzbHJRGPdyO8qz2ZkeHi2bfSo1UkAbPJ1gWXpDNyEEA0uKg"
     ],
     "https://www.laspalmasgc.es/es/ayuntamiento/empleo-publico/convocatorias-en-curso/": [
       "https://www.laspalmasgc.es/es/la-ciudad/distritos/convocatorias-juntas-municipales-de-distritos/",
@@ -431,7 +449,7 @@
     ],
     "https://teror.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/": [
       "https://teror.sedelectronica.es/board",
-      "https://teror.sedelectronica.es/?x=y4IR7warIcLU6jsYu28KvH69sPz4fZMC5fcceFbl2yN3cels14us8oO8pVB3G972wlREoz*JhimqG1YcCLjx*A",
+      "https://teror.sedelectronica.es/?x=4kNlZqcurRzfTyvE*vvkmYhWNHyk4a5Cg3R4bwe2lB9XMmKy3roAtjBeCnoURFOWcXDKEOoOZv6UDxez4H-blg",
       "https://teror.sedelectronica.es/preview-document/dfa38e70-bdb5-4560-af92-bac28bef22d0",
       "https://teror.sedelectronica.es/preview-document/a2670980-e9bf-4fb8-a737-b16f2aeeff33",
       "https://teror.sedelectronica.es/preview-document/567712dc-a1ac-4e75-932f-9406b5f22ab2",
@@ -593,6 +611,7 @@
     "https://consejoinsularaguasgrancanaria.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/": [
       "https://consejoinsularaguasgrancanaria.sedelectronica.es/board",
       "https://consejoinsularaguasgrancanaria.sedelectronica.es/citizen-service/2a633aab-e65d-47f5-85ac-cb573a637dca",
+      "https://consejoinsularaguasgrancanaria.sedelectronica.es/?x=DHjdbocZfQR5porBizEF5qieHjaqAuJZcdKzZ0iRfLtgAb-m7BXPbvwzb-hSVKd18pkW2zaW9N3DV-*XdIuRyA",
       "https://consejoinsularaguasgrancanaria.sedelectronica.es/preview-document/0971590e-0248-42f5-b91e-4e2427326082",
       "https://consejoinsularaguasgrancanaria.sedelectronica.es/preview-document/403dbee9-310f-4423-8103-c2d0347fcd9b",
       "https://consejoinsularaguasgrancanaria.sedelectronica.es/preview-document/9bcdc07b-35dc-4d3b-b38e-3ef1e053bf5f",
