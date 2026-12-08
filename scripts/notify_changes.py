@@ -1,39 +1,284 @@
 #!/usr/bin/env python3
 """
-Buscaopos Immediate Change Notifier
------------------------------------
-Envía un aviso inmediato por correo electrónico si en la ejecución de hoy
-se ha detectado alguna modificación en cualquiera de las convocatorias.
-Requiere los secrets: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, EMAIL_TO.
+Buscaopos Daily Email Digest & Change Notifier
+----------------------------------------------
+Envía un correo electrónico diario en HTML con:
+1. Los procesos selectivos modificados hoy (con último trámite, siguiente paso,
+   enlace directo a la web del proceso y al último documento publicado).
+2. Las novedades detectadas hoy en BOP/BOC y portales.
+3. Un resumen compacto del estado del resto de procesos activos con enlace directo
+   a la web de cada proceso y contador de días desde su última actualización.
+
+Requiere los secrets en GitHub Actions:
+  SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, EMAIL_TO
 """
 
+import argparse
+import html as html_lib
 import json
 import os
+import re
 import smtplib
+from datetime import datetime, date
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
+from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DASHBOARD_FILE = ROOT_DIR / "data" / "dashboard.json"
 
 
+def esc(val: Any) -> str:
+    return html_lib.escape(str(val or ""), quote=True)
+
+
+def extract_last_date(p: dict[str, Any]) -> str:
+    candidates: list[str] = []
+    doc_fecha = str(p.get("ultimo_documento_fecha") or "").strip()
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", doc_fecha):
+        candidates.append(doc_fecha)
+    for item in p.get("historial") or []:
+        m = re.search(r"\b(\d{4}-\d{2}-\d{2})\b", str(item))
+        if m:
+            candidates.append(m.group(1))
+    if candidates:
+        candidates.sort()
+        return candidates[-1]
+    rev = str(p.get("ultima_revision") or "").strip()
+    return rev if re.match(r"^\d{4}-\d{2}-\d{2}$", rev) else ""
+
+
+def days_since(date_str: str, ref_date_str: str) -> int | None:
+    if not date_str or not ref_date_str:
+        return None
+    try:
+        d1 = date.fromisoformat(date_str)
+        d2 = date.fromisoformat(ref_date_str)
+        return max(0, (d2 - d1).days)
+    except ValueError:
+        return None
+
+
+def build_email(data: dict[str, Any], dashboard_url: str) -> tuple[str, str]:
+    today_str = data.get("fecha_legible") or datetime.utcnow().strftime("%Y-%m-%d")
+    procesos: list[dict[str, Any]] = data.get("procesos", [])
+    novedades_all: list[dict[str, Any]] = data.get("novedades", [])
+    fuentes: list[dict[str, Any]] = data.get("fuentes", [])
+
+    novedades_hoy = [n for n in novedades_all if n.get("fecha") == today_str]
+    fuentes_con_cambios = [f for f in fuentes if f.get("cambio_detectado")]
+
+    proc_by_id = {p["id"]: p for p in procesos if p.get("id")}
+    modified_ids: set[str] = set()
+
+    for p in procesos:
+        if str(p.get("ultima_revision") or "") == today_str:
+            modified_ids.add(p["id"])
+    for n in novedades_hoy:
+        fid = n.get("ficha_id")
+        if fid and fid in proc_by_id:
+            modified_ids.add(fid)
+
+    procesos_modificados = [p for p in procesos if p["id"] in modified_ids]
+    otros_procesos = [p for p in procesos if p["id"] not in modified_ids]
+
+    total_alertas = len(procesos_modificados) + len(novedades_hoy)
+    if procesos_modificados or novedades_hoy:
+        subject = (
+            f"🔔 Buscaopos · {len(procesos_modificados)} proceso(s) con cambios hoy ({today_str})"
+            if procesos_modificados
+            else f"🔔 Buscaopos · {len(novedades_hoy)} novedad(es) detectada(s) hoy ({today_str})"
+        )
+    else:
+        subject = f"✅ Buscaopos · Parte diario sin novedades ({today_str})"
+
+    # Section 1: Modified processes cards
+    if procesos_modificados:
+        mod_cards = []
+        for p in procesos_modificados:
+            tramite = p.get("ultimo_tramite") or p.get("estado") or "Actualización detectada"
+            siguiente = p.get("siguiente_paso") or "Esperar próxima resolución oficial"
+            portal_url = p.get("url_portal") or dashboard_url
+            doc_url = p.get("ultimo_documento_url") or ""
+            doc_title = p.get("ultimo_documento_titulo") or "Ver último documento"
+            last_dt = extract_last_date(p)
+            d_cnt = days_since(last_dt, today_str)
+            age_badge = ""
+            if d_cnt is not None:
+                if d_cnt < 15:
+                    age_badge = (
+                        f"<span style='display:inline-block;padding:2px 8px;border-radius:999px;"
+                        f"background:#fff000;color:#090d16;font-weight:700;font-size:12px;'>"
+                        f"⚡ Hace {d_cnt} día(s)</span>"
+                    )
+                else:
+                    age_badge = (
+                        f"<span style='display:inline-block;padding:2px 8px;border-radius:999px;"
+                        f"background:#e2e8f0;color:#334155;font-weight:600;font-size:12px;'>"
+                        f"⏱️ Hace {d_cnt} días</span>"
+                    )
+            doc_btn = (
+                f"<a href='{esc(doc_url)}' style='display:inline-block;padding:7px 12px;"
+                f"background:#0f172a;color:#ffffff;text-decoration:none;border-radius:6px;"
+                f"font-size:13px;font-weight:600;margin-right:8px;' title='{esc(doc_title)}'>"
+                f"📎 Último documento</a>"
+                if doc_url
+                else ""
+            )
+            mod_cards.append(
+                f"""
+                <div style="border:1px solid #cbd5e1;border-left:4px solid #2563eb;border-radius:8px;padding:14px 16px;margin-bottom:12px;background:#f8fafc;">
+                  <div style="margin-bottom:6px;">
+                    <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-weight:700;font-size:12px;margin-right:6px;">{esc(p.get('grupo',''))} · {esc(p.get('administracion',''))}</span>
+                    {age_badge}
+                  </div>
+                  <h4 style="margin:4px 0 2px;font-size:16px;color:#0f172a;">{esc(p.get('titulo',''))}</h4>
+                  <p style="margin:0 0 8px;font-size:13px;color:#475569;">{esc(p.get('organismo',''))}</p>
+                  <p style="margin:0 0 4px;font-size:14px;color:#0f172a;"><strong>📌 Último trámite:</strong> {esc(tramite)}</p>
+                  <p style="margin:0 0 6px;font-size:13px;color:#334155;"><strong>↪ Siguiente paso:</strong> {esc(siguiente)}</p>
+                  <p style="margin:0 0 10px;font-size:13px;color:#475569;">{esc(p.get('situacion_actual',''))}</p>
+                  <div>
+                    <a href="{esc(portal_url)}" style="display:inline-block;padding:7px 12px;background:#2563eb;color:#ffffff;text-decoration:none;border-radius:6px;font-size:13px;font-weight:600;margin-right:8px;">🔗 Web del proceso</a>
+                    {doc_btn}
+                  </div>
+                </div>
+                """
+            )
+        mod_section = (
+            "<h3 style='color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:6px;'>"
+            f"🚨 Procesos modificados hoy ({len(procesos_modificados)})</h3>"
+            + "".join(mod_cards)
+        )
+    else:
+        mod_section = (
+            "<div style='border:1px solid #cbd5e1;border-radius:8px;padding:12px 14px;background:#f8fafc;margin-bottom:16px;'>"
+            "<strong>✅ Sin modificaciones en tus fichas hoy.</strong> "
+            f"Se han comprobado {data.get('resumen', {}).get('fuentes_ok', 0)}/{data.get('resumen', {}).get('total_fuentes', 0)} fuentes correctamente."
+            "</div>"
+        )
+
+    # Section 2: Novedades today
+    nov_section = ""
+    if novedades_hoy:
+        nov_items = []
+        for n in novedades_hoy:
+            fid = n.get("ficha_id")
+            linked_proc = proc_by_id.get(fid) if fid else None
+            portal_link = (
+                f" · <a href='{esc(linked_proc['url_portal'])}' style='color:#2563eb;font-weight:600;'>Web del proceso</a>"
+                if linked_proc and linked_proc.get("url_portal")
+                else ""
+            )
+            nov_items.append(
+                f"<li style='margin-bottom:8px;'>"
+                f"<strong>{esc(n.get('fuente',''))}</strong>: "
+                f"<a href='{esc(n.get('url','#'))}' style='color:#1d4ed8;font-weight:600;'>{esc(n.get('titulo',''))}</a>"
+                f"{portal_link}<br>"
+                f"<span style='font-size:13px;color:#475569;'>{esc(n.get('resumen',''))}</span>"
+                f"</li>"
+            )
+        nov_section = (
+            "<h3 style='color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:6px;'>"
+            f"📄 Novedades analizadas hoy ({len(novedades_hoy)})</h3>"
+            f"<ul style='padding-left:18px;'>{''.join(nov_items)}</ul>"
+        )
+
+    # Section 3: Compact overview of remaining active processes with direct web link
+    rows_html = []
+    for p in otros_procesos:
+        tramite = p.get("ultimo_tramite") or p.get("estado") or "—"
+        siguiente = p.get("siguiente_paso") or "—"
+        portal_url = p.get("url_portal") or dashboard_url
+        last_dt = extract_last_date(p)
+        d_cnt = days_since(last_dt, today_str)
+        if d_cnt is None:
+            age_txt = "Sin fecha"
+            age_style = "color:#64748b;"
+        elif d_cnt < 15:
+            age_txt = f"⚡ {d_cnt}d"
+            age_style = "background:#fff000;color:#090d16;font-weight:700;padding:2px 6px;border-radius:4px;"
+        else:
+            age_txt = f"{d_cnt}d"
+            age_style = "color:#475569;"
+        rows_html.append(
+            f"<tr>"
+            f"<td style='padding:8px;border:1px solid #e2e8f0;vertical-align:top;'>"
+            f"<a href='{esc(portal_url)}' style='color:#1d4ed8;font-weight:600;text-decoration:none;'>{esc(p.get('titulo',''))}</a><br>"
+            f"<span style='font-size:12px;color:#64748b;'>{esc(p.get('organismo',''))} · {esc(p.get('grupo',''))}</span>"
+            f"</td>"
+            f"<td style='padding:8px;border:1px solid #e2e8f0;vertical-align:top;font-size:13px;'>"
+            f"<strong>{esc(tramite)}</strong><br>"
+            f"<span style='color:#64748b;'>↪ {esc(siguiente)}</span>"
+            f"</td>"
+            f"<td style='padding:8px;border:1px solid #e2e8f0;vertical-align:top;text-align:center;white-space:nowrap;font-size:12px;'>"
+            f"<span style='{age_style}'>{esc(age_txt)}</span>"
+            f"</td>"
+            f"</tr>"
+        )
+
+    overview_section = (
+        "<h3 style='color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:6px;margin-top:22px;'>"
+        f"🏛️ Resto de procesos activos ({len(otros_procesos)})</h3>"
+        "<table style='border-collapse:collapse;width:100%;font-size:13px;'>"
+        "<thead><tr style='background:#f1f5f9;'>"
+        "<th style='padding:8px;border:1px solid #e2e8f0;text-align:left;'>Proceso (enlace directo)</th>"
+        "<th style='padding:8px;border:1px solid #e2e8f0;text-align:left;'>Último trámite y siguiente paso</th>"
+        "<th style='padding:8px;border:1px solid #e2e8f0;text-align:center;'>Hace</th>"
+        "</tr></thead>"
+        f"<tbody>{''.join(rows_html)}</tbody>"
+        "</table>"
+        if rows_html
+        else ""
+    )
+
+    resumen = data.get("resumen", {})
+    html = f"""
+    <html>
+      <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1e293b;max-width:780px;margin:0 auto;padding:16px;">
+        <div style="background:#0f172a;color:#f8fafc;padding:16px 20px;border-radius:10px;margin-bottom:18px;">
+          <h2 style="margin:0 0 4px;font-size:20px;">⚖️ Buscaopos · Parte Diario ({esc(today_str)})</h2>
+          <p style="margin:0;font-size:13px;color:#cbd5e1;">
+            {resumen.get('total_procesos', len(procesos))} procesos activos ·
+            {resumen.get('fuentes_ok', 0)}/{resumen.get('total_fuentes', 0)} fuentes OK ·
+            {total_alertas} novedad(es)/cambio(s) hoy
+          </p>
+          <p style="margin:10px 0 0;">
+            <a href="{esc(dashboard_url)}" style="display:inline-block;padding:7px 14px;background:#60a5fa;color:#0b1120;text-decoration:none;border-radius:6px;font-weight:700;font-size:13px;">Abrir Panel Buscaopos</a>
+          </p>
+        </div>
+        {mod_section}
+        {nov_section}
+        {overview_section}
+        <p style="margin-top:20px;font-size:12px;color:#64748b;text-align:center;">
+          Aviso automático diario de Buscaopos · <a href="{esc(dashboard_url)}" style="color:#2563eb;">{esc(dashboard_url)}</a>
+        </p>
+      </body>
+    </html>
+    """
+    return subject, html
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Buscaopos Daily Email Digest")
+    parser.add_argument("--output-html", help="Guardar el HTML generado en un archivo y salir sin enviar SMTP")
+    args = parser.parse_args()
+
     if not DASHBOARD_FILE.exists():
         print("[INFO] No existe data/dashboard.json. Se omite el aviso.")
         return
 
     data = json.loads(DASHBOARD_FILE.read_text(encoding="utf-8"))
-    today_str = data.get("fecha_legible", "")
-    novedades_hoy = [
-        n for n in data.get("novedades", []) if n.get("fecha") == today_str
-    ]
-    fuentes_con_cambios = [
-        f for f in data.get("fuentes", []) if f.get("cambio_detectado")
-    ]
+    dashboard_url = os.environ.get(
+        "DASHBOARD_URL", "https://ozonito.github.io/buscaopos/"
+    ).strip()
 
-    if not novedades_hoy and not fuentes_con_cambios:
-        print("[INFO] Sin modificaciones hoy en las convocatorias. No se envía aviso.")
+    subject, html = build_email(data, dashboard_url)
+
+    if args.output_html:
+        Path(args.output_html).write_text(html, encoding="utf-8")
+        print(f"SUBJECT: {subject}")
+        print(f"[OK] HTML guardado en {args.output_html}")
         return
 
     smtp_host = os.environ.get("SMTP_HOST", "").strip()
@@ -41,39 +286,16 @@ def main() -> None:
     smtp_user = os.environ.get("SMTP_USER", "").strip()
     smtp_pass = os.environ.get("SMTP_PASS", "").strip()
     email_to = os.environ.get("EMAIL_TO", "").strip()
-    dashboard_url = os.environ.get(
-        "DASHBOARD_URL", "https://ozonito.github.io/buscaopos/"
-    ).strip()
 
     if not all([smtp_host, smtp_user, smtp_pass, email_to]):
         print(
-            f"[INFO] Detectadas {len(novedades_hoy)} novedades y {len(fuentes_con_cambios)} fuentes con cambios hoy, "
-            "pero faltan secrets SMTP para enviar el aviso por correo."
+            f"[INFO] Parte diario listo ({subject}), pero faltan secrets SMTP "
+            "(SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, EMAIL_TO) para enviarlo automáticamente."
         )
         return
 
-    nov_html = "".join(
-        f"<li><strong>{n.get('fuente', '')}</strong>: "
-        f"<a href='{n.get('url', '#')}'>{n.get('titulo', '')}</a> — {n.get('resumen', '')}</li>"
-        for n in novedades_hoy
-    )
-    src_html = "".join(
-        f"<li><strong>{f.get('nombre', '')}</strong>: <a href='{f.get('url', '#')}'>{f.get('url', '')}</a></li>"
-        for f in fuentes_con_cambios
-    )
-
-    html = f"""
-    <html><body style="font-family:sans-serif;color:#1e293b;max-width:760px;margin:auto;">
-      <h2>🔔 Aviso Buscaopos · Modificación detectada ({today_str})</h2>
-      <p>Se han detectado cambios en tus convocatorias vigiladas.
-         <a href="{dashboard_url}">Abrir Dashboard en GitHub Pages</a></p>
-      {"<h3>📄 Novedades analizadas</h3><ul>" + nov_html + "</ul>" if nov_html else ""}
-      {"<h3>🌐 Portales con cambios</h3><ul>" + src_html + "</ul>" if src_html else ""}
-    </body></html>
-    """
-
     msg = MIMEMultipart("alternative")
-    msg["Subject"] = f"🔔 Buscaopos · Modificación en convocatorias ({today_str})"
+    msg["Subject"] = subject
     msg["From"] = smtp_user
     msg["To"] = email_to
     msg.attach(MIMEText(html, "html", "utf-8"))
@@ -82,7 +304,7 @@ def main() -> None:
         server.starttls()
         server.login(smtp_user, smtp_pass)
         server.sendmail(smtp_user, [email_to], msg.as_string())
-    print(f"[OK] Aviso inmediato enviado a {email_to}")
+    print(f"[OK] Parte diario enviado a {email_to}: {subject}")
 
 
 if __name__ == "__main__":
