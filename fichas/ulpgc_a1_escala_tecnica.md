@@ -10,7 +10,8 @@ sistema: Concurso-Oposición (Turno Libre)
 estado: Publicada lista definitiva de admitidos, Tribunal y fecha de examen
 ultimo_tramite: Publicación de la lista definitiva y fecha de examen en el BOC nº
   244 (04/12/2026)
-siguiente_paso: Celebración del primer ejercicio de la oposición en la fecha convocada.
+siguiente_paso: Celebración del primer ejercicio de la fase de oposición en la fecha
+  y lugar indicados en la convocatoria.
 activo: true
 url_portal: https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade
 ultimo_documento_url: https://www.ulpgc.es/sites/default/files/ArchivosULPGC/spersonal-pas/5_1_boc_res_lista_def_adm-excl_a1_economicas.pdf
@@ -22,7 +23,7 @@ keywords:
 - Escala Técnica
 - ADE
 - Económicas
-ultima_revision: '2026-12-08'
+ultima_revision: '2026-12-09'
 ---
 
 ## Descripción del proceso
@@ -33,6 +34,7 @@ Convocatoria de acceso libre (concurso-oposición, 2 plazas) de la Escala Técni
 - **Boletines de referencia**: BOC (nº 120 de 17/06/2026) / BOE
 
 ## Historial de hitos y publicaciones
+- **2026-12-09**: Aprobación de la lista definitiva de admitidos y convocatoria del primer ejercicio (BOC 04/12/2026)
 - **2026-12-08**: Aprobación de la lista definitiva de admitidos y convocatoria del primer ejercicio en el BOC.
 - **2026-12-08**: Publicada resolución en el BOC nº 244 con la lista definitiva de admitidos, Tribunal y fecha de examen
 - **2026-12-08**: Publicada lista definitiva de admitidos y excluidos, tribunal y convocatoria de examen
