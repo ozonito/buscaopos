@@ -6,11 +6,11 @@ X-WR-CALNAME:Buscaopos · Exámenes Oposiciones
 X-WR-TIMEZONE:Atlantic/Canary
 BEGIN:VEVENT
 UID:gobcan_atc_agentes_c1_2024-2026-12-21@buscaopos
-DTSTAMP:20261209T025437Z
+DTSTAMP:20261210T011507Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:📝 EXAMEN: Agentes de Tributos · ATC (OPE 2024\, 6 plazas)
-DESCRIPTION:Organismo: Agencia Tributaria Canaria (ATC)\nÚltimo trámite: Publicación del comunicado sobre la prueba voluntaria de idiomas (03/12/2026)\nWeb: https://www3.gobiernodecanarias.org/tributos/atc/w/agentes-de-tributos-grupo-c-subgrupo-c1-ope-2024?ida=108891251&prnt=992-1014-768-1656\nDocumento: https://www3.gobiernodecanarias.org/tributos/atc/documents/65729/249149/Comunicado+Prueba+de+Idiomas_C1.pdf/bf08f1cc-7997-4e96-936b-31a9f15c4287?t=1796306407614
+DESCRIPTION:Organismo: Agencia Tributaria Canaria (ATC)\nÚltimo trámite: Publicación de la Resolución de calificaciones provisionales del ejercicio único obligatorio (09/12/2026)\nWeb: https://www3.gobiernodecanarias.org/tributos/atc/w/agentes-de-tributos-grupo-c-subgrupo-c1-ope-2024?ida=108891251&prnt=992-1014-768-1656\nDocumento: https://www3.gobiernodecanarias.org/tributos/atc/documents/65729/249149/RESOL.+PROVISIONAL+NOTAS+PARA+PUBLICAR+firmada.pdf/e15a0795-163d-4f0c-651d-a8c92f8f10d4?t=1796827942282
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P15D

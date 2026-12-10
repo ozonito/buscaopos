@@ -7,21 +7,23 @@ organismo: Agencia Tributaria Canaria (ATC)
 cuerpo: Agentes de Tributos (Subgrupo C1 · OPE 2024)
 grupo: C1
 sistema: Oposición / Turno Libre
-estado: En fase de realización de la prueba de idiomas y a la espera de calificaciones
-ultimo_tramite: Publicación del comunicado sobre la prueba voluntaria de idiomas (03/12/2026)
-siguiente_paso: Esperar la publicación de calificaciones provisionales del ejercicio
-  único y la posterior realización de la prueba de idiomas
+estado: Publicadas calificaciones provisionales del ejercicio único; en plazo de reclamaciones
+ultimo_tramite: Publicación de la Resolución de calificaciones provisionales del ejercicio
+  único obligatorio (09/12/2026)
+siguiente_paso: Resolución de alegaciones, publicación de calificaciones definitivas
+  y realización de la prueba voluntaria de idiomas prevista para el 21 de diciembre
+  de 2026
 activo: true
 url_portal: https://www3.gobiernodecanarias.org/tributos/atc/w/agentes-de-tributos-grupo-c-subgrupo-c1-ope-2024?ida=108891251&prnt=992-1014-768-1656
-ultimo_documento_url: https://www3.gobiernodecanarias.org/tributos/atc/documents/65729/249149/Comunicado+Prueba+de+Idiomas_C1.pdf/bf08f1cc-7997-4e96-936b-31a9f15c4287?t=1796306407614
-ultimo_documento_titulo: Comunicado Prueba de Idiomas.
-ultimo_documento_fecha: '2026-12-03'
+ultimo_documento_url: https://www3.gobiernodecanarias.org/tributos/atc/documents/65729/249149/RESOL.+PROVISIONAL+NOTAS+PARA+PUBLICAR+firmada.pdf/e15a0795-163d-4f0c-651d-a8c92f8f10d4?t=1796827942282
+ultimo_documento_titulo: Resolución calificaciones provisionales ejercicio único obligatorio
+ultimo_documento_fecha: '2026-12-09'
 keywords:
 - Agencia Tributaria Canaria
 - Agentes de Tributos
 - ATC
 - OPE 2024
-ultima_revision: '2026-12-08'
+ultima_revision: '2026-12-10'
 fecha_examen: '2026-12-21'
 ---
 
@@ -33,6 +35,7 @@ Convocatoria de 6 plazas de Agentes de Tributos (Grupo C, Subgrupo C1, OPE 2024)
 - **Boletín de referencia**: BOC
 
 ## Historial de hitos y publicaciones
+- **2026-12-10**: Publicadas calificaciones provisionales del ejercicio único y abierto plazo de alegaciones del 10 al 14 de diciembre de 2026
 - **2026-12-08**: Comunicado prueba de idiomas (21/12/2026)
 - **2026-12-08**: Comunicado de la prueba de idiomas fijada para el 21/12/2026
 - **2026-12-08**: Publicado comunicado sobre la prueba voluntaria de idiomas (03/12/2026)
@@ -43,4 +46,4 @@ Convocatoria de 6 plazas de Agentes de Tributos (Grupo C, Subgrupo C1, OPE 2024)
 - **2026-06-01**: Publicada la convocatoria oficial en el BOC.
 
 ## Situación actual del proceso selectivo
-Tras la celebración del ejercicio único y la revisión de alegaciones, se ha publicado el comunicado sobre la prueba de idiomas fijada para el 21 de diciembre de 2026. El proceso se encuentra a la espera de conocer las calificaciones provisionales y definitivas del primer ejercicio.
+Tras la celebración del ejercicio único el pasado 7 de noviembre de 2026, se han publicado las calificaciones provisionales mediante resolución del Tribunal Calificador. El proceso se encuentra en el plazo de alegaciones (del 10 al 14 de diciembre de 2026), previo a la publicación de las notas definitivas y la posterior prueba voluntaria de idiomas fijada para el 21 de diciembre de 2026.
