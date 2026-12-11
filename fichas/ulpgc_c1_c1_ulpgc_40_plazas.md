@@ -7,7 +7,7 @@ organismo: ULPGC
 cuerpo: C1 ULPGC 40 Plazas
 grupo: C1
 sistema: Proceso selectivo
-estado: Plazo de presentación de instancias abierto
+estado: Plazo de presentación de instancias abierto tras anuncio en BOE
 ultimo_tramite: Publicación del anuncio de convocatoria en el BOE (26/11/2026)
 siguiente_paso: Esperar finalización del plazo de instancias y publicación de la lista
   provisional de admitidos y excluidos
@@ -17,7 +17,7 @@ keywords:
 - ULPGC
 - C1 ULPGC 40 Plazas
 - C1
-ultima_revision: '2026-12-10'
+ultima_revision: '2026-12-11'
 ultimo_documento_url: https://www.ulpgc.es/sites/default/files/ArchivosULPGC/spersonal-pas/publicacion_boe_26.11.2026.pdf
 ultimo_documento_titulo: Publicación anuncio BOE
 ultimo_documento_fecha: '2026-11-26'
@@ -30,10 +30,11 @@ Proceso selectivo para C1 ULPGC 40 Plazas (C1) convocado por ULPGC.
 - **Web oficial**: [ULPGC](https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026)
 
 ## Historial de hitos y publicaciones
+- **2026-12-11**: Publicación anuncio BOE de la Escala Administrativa C1 (40 plazas)
 - **2026-12-10**: Publicado anuncio en el BOE (26/11/2026)
 - **2026-12-09**: Publicación en el BOE el 26/11/2026, abriendo el plazo de solicitudes
 - **2026-12-08**: Publicado el anuncio en el BOE el 26/11/2026
 - **2026-11-30**: Alta solicitada desde el dashboard.
 
 ## Situación actual del proceso selectivo
-Tras la publicación de las bases en el BOC y su posterior anuncio en el BOE el 26 de noviembre de 2026, se encuentra abierto el plazo de presentación de instancias para las 40 plazas de la Escala Administrativa C1 de la ULPGC. El proceso avanza hacia el cierre del plazo de solicitudes para la posterior publicación de la lista provisional de admitidos y excluidos.
+Tras la publicación de las bases en el BOC y el posterior anuncio en el BOE el 26 de noviembre de 2026, se encuentra abierto el plazo de presentación de instancias para las 40 plazas de la Escala Administrativa C1 de la ULPGC. El proceso avanza hacia el cierre de solicitudes para la posterior publicación de la lista provisional de admitidos y excluidos.
