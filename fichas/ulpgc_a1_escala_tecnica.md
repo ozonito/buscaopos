@@ -7,11 +7,12 @@ organismo: Universidad de Las Palmas de Gran Canaria (ULPGC)
 cuerpo: Escala Técnica (Subgrupo A1 · Económicas, Empresariales o ADE)
 grupo: A1
 sistema: Concurso-Oposición (Turno Libre)
-estado: Publicada lista definitiva de admitidos, Tribunal y fecha de examen
+estado: Publicada lista definitiva de admitidos y Tribunal; a la espera de la celebración
+  del primer ejercicio
 ultimo_tramite: Publicación de la lista definitiva de admitidos y excluidos y fecha
   de examen en el BOC nº 244 (04/12/2026)
 siguiente_paso: Celebración del primer ejercicio de la fase de oposición en la fecha
-  y lugar convocados
+  y lugar convocados.
 activo: true
 url_portal: https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade
 ultimo_documento_url: https://www.ulpgc.es/sites/default/files/ArchivosULPGC/spersonal-pas/5_1_boc_res_lista_def_adm-excl_a1_economicas.pdf
@@ -23,7 +24,7 @@ keywords:
 - Escala Técnica
 - ADE
 - Económicas
-ultima_revision: '2026-12-11'
+ultima_revision: '2026-12-12'
 ---
 
 ## Descripción del proceso
@@ -34,6 +35,7 @@ Convocatoria de acceso libre (concurso-oposición, 2 plazas) de la Escala Técni
 - **Boletines de referencia**: BOC (nº 120 de 17/06/2026) / BOE
 
 ## Historial de hitos y publicaciones
+- **2026-12-12**: Publicada la lista definitiva de admitidos y convocatoria del primer ejercicio en el BOC (04/12/2026).
 - **2026-12-11**: Aprobación de la lista definitiva y convocatoria de examen publicada en el BOC de 04/12/2026
 - **2026-12-10**: Aprobación de la lista definitiva de admitidos/excluidos y convocatoria de examen en el BOC
 - **2026-12-09**: Aprobación de la lista definitiva de admitidos y convocatoria del primer ejercicio (BOC 04/12/2026)
