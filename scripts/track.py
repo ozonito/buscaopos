@@ -652,6 +652,7 @@ REGLAS OBLIGATORIAS:
 3. El campo "nuevo_estado" NO puede referirse nunca a la tarea del bot (PROHIBIDO usar "En seguimiento", "Vigilado", etc.). Debe ser un titular breve de la FASE ADMINISTRATIVA REAL.
 4. Devuelve en "ultimo_documento_url" la URL directa del PDF/documento MÁS RECIENTE y avanzado, en "ultimo_documento_titulo" su título claro, y en "ultimo_documento_fecha" su fecha real (YYYY-MM-DD, extraída del texto o nombre del PDF si figura; si no figura fecha exacta, usa "{today_str}").
 5. Si en algún documento o en "extractos_pdfs_examen" se convoca una fecha de examen (especialmente si la ficha aún tiene "fecha_examen": ""), DEBES generar una actualización en "actualizaciones_fichas" extrayendo "fecha_examen" (YYYY-MM-DD) y "hora_llamamiento" (ej. "09:30").
+6. NO dupliques actualizaciones de fichas ya existentes dentro de "novedades": los cambios de procesos que ya tienen ficha van EXCLUSIVAMENTE en "actualizaciones_fichas". Reserva "novedades" SOLO para nuevas convocatorias, bolsas de empleo o anuncios relevantes de grupos A1/A2/C1 que NO tengan ficha creada todavía ("ficha_id": null) y que tengan URL específica del anuncio/PDF (nunca la portada genérica del boletín).
 
 REGLAS DE ENTRENAMIENTO DEL USUARIO:
 {training_rules_md[:2500]}
@@ -670,12 +671,13 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura:
   "novedades": [
     {{
       "fecha": "{today_str}",
-      "fuente": "Nombre de la web o boletín",
-      "titulo": "Resumen corto de la novedad",
-      "url": "URL directa del documento",
-      "ficha_id": "id de la ficha relacionada o null si es nueva convocatoria",
+      "fuente": "Nombre del organismo o boletín",
+      "titulo": "Título claro de la nueva convocatoria o bolsa no vigilada aún",
+      "url": "URL directa del anuncio o PDF (nunca portada genérica)",
+      "ficha_id": null,
+      "categoria": "convocatoria|bolsa|boletin|otro",
       "relevancia": "alta|media|baja",
-      "resumen": "Explicación detallada del documento publicado y qué implica para el proceso"
+      "resumen": "Explicación breve de las plazas, grupo (A1/A2/C1) y plazo"
     }}
   ],
   "actualizaciones_fichas": [
@@ -982,16 +984,6 @@ def main() -> None:
                 },
             )
 
-    # Keep latest 50 novedades deduplicated by (fecha, url, titulo)
-    dedup_nov = []
-    seen_nov = set()
-    for n in new_novedades:
-        key = (n.get("fecha", ""), n.get("url", ""), n.get("titulo", ""))
-        if key not in seen_nov:
-            seen_nov.add(key)
-            dedup_nov.append(n)
-    dedup_nov = dedup_nov[:50]
-
     # Reload fichas after potential AI updates and sort strictly by Administration Priority
     fichas_final = [
         parse_ficha(p)
@@ -1003,6 +995,46 @@ def main() -> None:
         )
     ]
     fichas_final.sort(key=lambda x: (x["nivel_prioridad"], x["organismo"], x["titulo"]))
+
+    # Keep only NEW/UNTRACKED novedades (not already covered by an active ficha),
+    # drop generic homepage URLs, and deduplicate strictly by normalized URL & title.
+    def _norm_url(u: str) -> str:
+        return re.sub(r"[?&]t=\d+", "", str(u or "").strip()).rstrip("/").lower()
+
+    tracked_ids = {f["id"] for f in fichas_final}
+    tracked_urls = {
+        _norm_url(u)
+        for f in fichas_final
+        for u in (f.get("url_portal", ""), f.get("ultimo_documento_url", ""))
+        if u
+    }
+    generic_roots = {
+        "https://www.gobiernodecanarias.org",
+        "https://www.gobiernodecanarias.org/boc",
+        "https://www.boplaspalmas.net/nbop2/index.php",
+        "https://www.boplaspalmas.net",
+    }
+
+    dedup_nov = []
+    seen_urls: set[str] = set()
+    seen_titles: set[str] = set()
+    for n in new_novedades:
+        fid = n.get("ficha_id")
+        if fid and fid in tracked_ids:
+            continue
+        nu = _norm_url(n.get("url", ""))
+        if not nu or nu in generic_roots or nu in tracked_urls:
+            continue
+        title_key = (
+            str(n.get("fuente", "")).strip().lower(),
+            re.sub(r"\s+", " ", str(n.get("titulo", "")).strip().lower()),
+        )
+        if nu in seen_urls or title_key in seen_titles:
+            continue
+        seen_urls.add(nu)
+        seen_titles.add(title_key)
+        dedup_nov.append(n)
+    dedup_nov = dedup_nov[:40]
 
     # Remove internal fields before serializing
     procesos_out = []

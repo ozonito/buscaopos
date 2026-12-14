@@ -591,29 +591,175 @@ function openModal(id) {
   modal.showModal();
 }
 
+let activeRadarCategory = "all";
+
+const RADAR_CATEGORIES = {
+  convocatoria: { label: "🏛️ Nueva convocatoria / Bases" },
+  bolsa: { label: "📋 Bolsa / Lista de reserva" },
+  boletin: { label: "📰 Boletín (BOP / BOC)" },
+  otro: { label: "📌 Otros anuncios" },
+};
+
+function normalizeRadarUrl(url) {
+  return String(url || "")
+    .trim()
+    .replace(/[?&]t=\d+/g, "")
+    .replace(/\/+$/, "")
+    .toLowerCase();
+}
+
+function isGenericRootUrl(url) {
+  const norm = normalizeRadarUrl(url);
+  if (!norm) return true;
+  return (
+    norm === "https://www.gobiernodecanarias.org" ||
+    norm === "https://www.gobiernodecanarias.org/boc" ||
+    norm === "https://www.boplaspalmas.net/nbop2/index.php" ||
+    norm === "https://www.boplaspalmas.net"
+  );
+}
+
+function classifyRadarNovedad(n) {
+  if (n.categoria && RADAR_CATEGORIES[n.categoria]) return n.categoria;
+  const txt = `${n.titulo || ""} ${n.resumen || ""} ${n.fuente || ""}`.toLowerCase();
+  if (/bolsa|lista\s+de\s+reserva/i.test(txt)) return "bolsa";
+  if (/convocatoria|bases\s+espec|plazas|oep|ope|oposici[oó]n|proceso\s+selectivo/i.test(txt)) return "convocatoria";
+  if (/bop|boc|bolet[ií]n/i.test(txt)) return "boletin";
+  return "otro";
+}
+
+function getCleanRadarNovedades(novedades) {
+  const procesos = dashboardData?.procesos || [];
+  const trackedIds = new Set(procesos.map((p) => p.id));
+  const trackedUrls = new Set();
+  procesos.forEach((p) => {
+    if (p.url_portal) trackedUrls.add(normalizeRadarUrl(p.url_portal));
+    if (p.ultimo_documento_url) trackedUrls.add(normalizeRadarUrl(p.ultimo_documento_url));
+  });
+
+  const seenUrls = new Set();
+  const seenTitles = new Set();
+  const clean = [];
+
+  (novedades || []).forEach((n) => {
+    // 1. Excluir novedades que ya pertenecen a una ficha existente en el panel superior
+    if (n.ficha_id && trackedIds.has(n.ficha_id)) return;
+    const normUrl = normalizeRadarUrl(n.url);
+    if (isGenericRootUrl(n.url)) return;
+    if (trackedUrls.has(normUrl)) return;
+
+    // 2. Deduplicar por URL normalizada y por (fuente + título normalizado)
+    const titleKey = `${(n.fuente || "").toLowerCase().trim()}|${(n.titulo || "").toLowerCase().replace(/\s+/g, " ").trim()}`;
+    if (seenUrls.has(normUrl) || seenTitles.has(titleKey)) return;
+    seenUrls.add(normUrl);
+    seenTitles.add(titleKey);
+
+    clean.push({
+      ...n,
+      _cat: classifyRadarNovedad(n),
+    });
+  });
+
+  return clean;
+}
+
+function openNewProcessFromRadar(n) {
+  const modal = document.getElementById("new-process-modal");
+  const tituloInput = document.getElementById("np-titulo");
+  const webInput = document.getElementById("np-web");
+  const orgSelect = document.getElementById("np-organismo");
+  const orgOther = document.getElementById("np-organismo-otro");
+  if (!modal) return;
+
+  if (tituloInput) tituloInput.value = n.titulo || "";
+  if (webInput && n.url) webInput.value = n.url;
+  if (orgSelect && n.fuente) {
+    const matched = Array.from(orgSelect.options).find(
+      (opt) => opt.value !== "__otro__" && n.fuente.toLowerCase().includes(opt.value.split("·")[0].trim().toLowerCase())
+    );
+    if (matched) {
+      orgSelect.value = matched.value;
+      orgSelect.dispatchEvent(new Event("change"));
+    } else if (orgOther) {
+      orgSelect.value = "__otro__";
+      orgSelect.dispatchEvent(new Event("change"));
+      orgOther.value = n.fuente;
+    }
+  }
+  modal.showModal();
+}
+
 function renderNovedades(novedades) {
   const el = document.getElementById("novedades-list");
-  if (!novedades || !novedades.length) {
-    el.innerHTML = `<p class="muted">No se han registrado novedades recientes todavía. El bot comprobará BOP Las Palmas, BOC y los portales en la próxima ejecución diaria.</p>`;
+  const filtersEl = document.getElementById("novedades-filters");
+  const clean = getCleanRadarNovedades(novedades);
+
+  const statNov = document.getElementById("stat-novedades");
+  if (statNov) statNov.textContent = clean.length;
+
+  if (!clean.length) {
+    if (filtersEl) filtersEl.innerHTML = "";
+    el.innerHTML = `<p class="muted">✅ Sin hallazgos nuevos fuera de tus fichas activas. Todas las actualizaciones de tus procesos vigilados aparecen ya arriba en sus respectivas tarjetas.</p>`;
     return;
   }
-  el.innerHTML = novedades
-    .slice(0, 15)
+
+  // Contadores por categoría
+  const counts = { all: clean.length };
+  clean.forEach((n) => {
+    counts[n._cat] = (counts[n._cat] || 0) + 1;
+  });
+
+  if (filtersEl) {
+    const catKeys = ["all", ...Object.keys(RADAR_CATEGORIES).filter((k) => counts[k])];
+    filtersEl.innerHTML = catKeys
+      .map((k) => {
+        const label = k === "all" ? `Todas (${counts.all})` : `${RADAR_CATEGORIES[k].label} (${counts[k]})`;
+        return `<button type="button" class="radar-filter-btn ${activeRadarCategory === k ? "is-active" : ""}" data-radar-cat="${k}">${escapeHtml(label)}</button>`;
+      })
+      .join("");
+    filtersEl.querySelectorAll("[data-radar-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeRadarCategory = btn.getAttribute("data-radar-cat") || "all";
+        renderNovedades(novedades);
+      });
+    });
+  }
+
+  const visible = activeRadarCategory === "all"
+    ? clean
+    : clean.filter((n) => n._cat === activeRadarCategory);
+
+  el.innerHTML = visible
+    .slice(0, 20)
     .map(
-      (n) => `
+      (n, idx) => `
       <div class="novedad-item">
         <div class="card-meta">
-          <strong>${escapeHtml(n.fuente)}</strong>
+          <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+            <span class="badge">${escapeHtml(RADAR_CATEGORIES[n._cat]?.label || "📌 Otros")}</span>
+            <strong>${escapeHtml(n.fuente)}</strong>
+          </div>
           <span class="badge badge-muted">${escapeHtml(n.fecha)}</span>
         </div>
-        <p style="margin:0.35rem 0;">
+        <p style="margin:0.4rem 0 0.25rem;">
           <a href="${escapeHtml(n.url)}" target="_blank" rel="noopener">${escapeHtml(n.titulo)}</a>
         </p>
         <p class="muted" style="margin:0;">${escapeHtml(n.resumen)}</p>
+        <div class="novedad-footer">
+          <a class="btn btn-outline" href="${escapeHtml(n.url)}" target="_blank" rel="noopener" style="font-size:0.78rem;padding:0.3rem 0.65rem;">🔗 Ver publicación</a>
+          <button type="button" class="btn btn-outline" data-radar-add="${idx}" style="font-size:0.78rem;padding:0.3rem 0.65rem;">➕ Incorporar a mis fichas</button>
+        </div>
       </div>
     `
     )
     .join("");
+
+  el.querySelectorAll("[data-radar-add]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = visible[Number(btn.getAttribute("data-radar-add"))];
+      if (item) openNewProcessFromRadar(item);
+    });
+  });
 }
 
 function renderFuentes(fuentes) {

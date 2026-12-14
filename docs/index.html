@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buscaopos · Panel de Seguimiento de Oposiciones</title>
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <header class="topbar">
@@ -48,7 +48,7 @@
         <strong id="stat-fuentes" class="stat-value">—</strong>
       </div>
       <div class="stat-card">
-        <span class="stat-label">Novedades recientes</span>
+        <span class="stat-label">Radar (nuevas)</span>
         <strong id="stat-novedades" class="stat-value">—</strong>
       </div>
       <div class="stat-card">
@@ -56,9 +56,6 @@
         <strong id="stat-ia" class="stat-value">—</strong>
       </div>
     </section>
-
-    <!-- Alerta de salud del rastreo (IA o portales bloqueados/caídos) -->
-    <section id="health-banner" class="health-banner" style="display:none;" aria-label="Alertas de salud del sistema"></section>
 
     <!-- Filtros -->
     <section class="filters-bar" aria-label="Filtros">
@@ -72,7 +69,8 @@
         <option value="all">Todas las administraciones (por prioridad)</option>
         <option value="1">1. Gobierno de Canarias</option>
         <option value="2">2. Cabildo de Gran Canaria</option>
-        <option value="3">3. Ayuntamientos y Otros</option>
+        <option value="3">3. ULPGC</option>
+        <option value="4">4. Ayuntamientos y Otros</option>
       </select>
       <select id="filter-grupo" class="select" aria-label="Filtrar por grupo">
         <option value="all">Todos los grupos</option>
@@ -89,10 +87,14 @@
       <div class="loading">Cargando procesos selectivos...</div>
     </section>
 
-    <!-- Novedades BOP / BOC / Portales -->
-    <section class="panel" aria-label="Novedades recientes">
+    <!-- Radar de nuevas convocatorias NO incorporadas aún en las fichas -->
+    <section class="panel" aria-label="Radar de nuevas convocatorias">
       <div class="panel-header">
-        <h2>🔔 Novedades en BOP Las Palmas, BOC y Portales</h2>
+        <div>
+          <h2>🔭 Radar de Nuevas Convocatorias (BOP, BOC y Portales)</h2>
+          <p class="muted" style="margin:0.2rem 0 0;">Solo hallazgos nuevos que aún no tienen ficha arriba, deduplicados y clasificados.</p>
+        </div>
+        <div id="novedades-filters" class="radar-filters"></div>
       </div>
       <div id="novedades-list" class="novedades-list"></div>
     </section>
@@ -118,6 +120,9 @@
         </table>
       </div>
     </section>
+
+    <!-- Alerta de salud del rastreo (IA o portales bloqueados/caídos) al final de la página -->
+    <section id="health-banner" class="health-banner" style="display:none;" aria-label="Alertas de salud del sistema"></section>
   </main>
 
   <!-- Modal de detalle de proceso -->
@@ -328,6 +333,6 @@
     <p>Buscaopos · Seguimiento automatizado con GitHub Actions &amp; GitHub Pages · <a href="https://github.com/ozonito/buscaopos" target="_blank" rel="noopener">Repositorio</a></p>
   </footer>
 
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
