@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-12-14T02:16:00Z",
+  "ultima_actualizacion": "2026-12-14T07:08:30Z",
   "fecha_legible": "2026-12-14",
   "ia_activa": true,
   "salud": {
@@ -25,27 +25,9 @@
         "http_status": 0
       },
       {
-        "nombre": "ULPGC (Funcionario TL)",
-        "url": "https://www.ulpgc.es/spersonal-pas/convocatoriasdepromocioni",
-        "ficha": "ulpgc_a1_escala_tecnica",
-        "http_status": 0
-      },
-      {
-        "nombre": "ULPGC (Pers. Laboral Fijo)",
-        "url": "https://www.ulpgc.es/spersonal-pas/personallaboralfijo",
-        "ficha": "—",
-        "http_status": 0
-      },
-      {
         "nombre": "Puertos de Las Palmas",
         "url": "https://www.palmasport.es/es/informacion-publica/ofertas-de-empleo/",
         "ficha": "—",
-        "http_status": 0
-      },
-      {
-        "nombre": "ULPGC",
-        "url": "https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026",
-        "ficha": "ulpgc_c1_c1_ulpgc_40_plazas",
         "http_status": 0
       },
       {
@@ -65,12 +47,6 @@
         "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=3877323",
         "ficha": "cabildo_c1_11_plazas",
         "http_status": 403
-      },
-      {
-        "nombre": "Universidad de Las Palmas de Gran Canaria (ULPGC) · A1 LADE · Escala Técnica ULPGC (Económicas / Empresariales / ADE)",
-        "url": "https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade",
-        "ficha": "ulpgc_a1_escala_tecnica",
-        "http_status": 0
       }
     ],
     "playwright_usado": []
@@ -78,7 +54,7 @@
   "resumen": {
     "total_procesos": 12,
     "total_fuentes": 27,
-    "fuentes_ok": 16,
+    "fuentes_ok": 20,
     "novedades_recientes": 36
   },
   "procesos": [
@@ -868,8 +844,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "AFT · Administración Tributaria y Financiera",
@@ -891,7 +867,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Boletín Oficial de la Provincia (BOP)",
@@ -902,7 +878,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria",
@@ -913,7 +889,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria (Tablón)",
@@ -924,7 +900,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Autoridad Única del Transporte de Gran Canaria",
@@ -946,7 +922,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Ayuntamiento de San Bartolomé de Tirajana",
@@ -957,7 +933,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Ayuntamiento de Teror",
@@ -968,7 +944,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Ayuntamiento de Santa Lucía",
@@ -979,7 +955,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Turismo LPA (Ayto)",
@@ -990,7 +966,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "ULPGC (Funcionario TL)",
@@ -998,10 +974,10 @@
       "url": "https://www.ulpgc.es/spersonal-pas/convocatoriasdepromocioni",
       "frecuencia": "Periódico",
       "ficha": "ulpgc_a1_escala_tecnica",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "ULPGC (Pers. Laboral Fijo)",
@@ -1009,10 +985,10 @@
       "url": "https://www.ulpgc.es/spersonal-pas/personallaboralfijo",
       "frecuencia": "Periódico",
       "ficha": "—",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Audiencia de Cuentas de Canarias",
@@ -1023,7 +999,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Puertos de Las Palmas",
@@ -1034,7 +1010,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Valora Gestión Tributaria",
@@ -1045,7 +1021,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "AEAT (Agencia Tributaria)",
@@ -1056,7 +1032,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Boletín Estatal (PAG)",
@@ -1066,8 +1042,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "ULPGC",
@@ -1075,10 +1051,10 @@
       "url": "https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026",
       "frecuencia": "Diario",
       "ficha": "ulpgc_c1_c1_ulpgc_40_plazas",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Gobierno de Canarias",
@@ -1089,7 +1065,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Consejo Insular de Aguas",
@@ -1100,7 +1076,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Audiencia de Cuentas de Canarias · Lista de Empleo Técnicos de Auditoría (A1) · Audiencia de Cuentas",
@@ -1111,7 +1087,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria · A1 TAG · Cabildo de Gran Canaria (5 plazas · BOC 12-12-25)",
@@ -1122,7 +1098,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria · C1 Administrativo · Cabildo de Gran Canaria (11 plazas)",
@@ -1133,7 +1109,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Ayuntamiento de Santa Lucía de Tirajana · TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana",
@@ -1144,7 +1120,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     },
     {
       "nombre": "Universidad de Las Palmas de Gran Canaria (ULPGC) · A1 LADE · Escala Técnica ULPGC (Económicas / Empresariales / ADE)",
@@ -1152,10 +1128,10 @@
       "url": "https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade",
       "frecuencia": "Diario",
       "ficha": "ulpgc_a1_escala_tecnica",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-14T02:16:00Z"
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-14T07:08:30Z"
     }
   ],
   "reglas_entrenamiento_url": "TRAINING_RULES.md"
