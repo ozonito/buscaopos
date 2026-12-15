@@ -34,6 +34,8 @@ Este archivo contiene el listado de páginas web y boletines oficiales que el bo
 
 | **Consejo Insular de Aguas** | Personal Laboral (Plazas Vacantes) (C1) | https://consejoinsularaguasgrancanaria.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/ | Diario | `consejo_insular_de_aguas_c1_personal_laboral_plazas_vacantes` |
 
+| **Ayuntamiento de Arucas** | C1 3 Plazas BOP 149 14/12/2026 (C1) | https://arucas.sedelectronica.es/preview-document/b1f16ded-4886-4803-8fde-f65246f4b059/ | Diario | `ayuntamiento_de_arucas_c1_c1_3_plazas_bop_149_14_12_2026` |
+
 ---
 
 ## 📝 Instrucciones para Añadir Nuevos Organismos

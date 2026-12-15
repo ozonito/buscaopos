@@ -52,7 +52,7 @@
     "playwright_usado": []
   },
   "resumen": {
-    "total_procesos": 12,
+    "total_procesos": 13,
     "total_fuentes": 27,
     "fuentes_ok": 20,
     "novedades_recientes": 0
@@ -100,6 +100,40 @@
         "2026-06-01: Publicada la convocatoria oficial en el BOC."
       ],
       "situacion_actual": "Tras la celebración del ejercicio único el pasado 7 de noviembre de 2026, se han publicado las calificaciones provisionales mediante resolución del Tribunal Calificador. El proceso se encuentra en el plazo de alegaciones (del 10 al 14 de diciembre de 2026), previo a la publicación de las notas definitivas y la posterior prueba voluntaria de idiomas fijada para el 21 de diciembre de 2026."
+    },
+    {
+      "id": "ayuntamiento_de_arucas_c1_c1_3_plazas_bop_149_14_12_2026",
+      "archivo": "fichas/ayuntamiento_de_arucas_c1_c1_3_plazas_bop_149_14_12_2026.md",
+      "titulo": "C1 3 Plazas BOP 149 14/12/2026 · Ayuntamiento de Arucas",
+      "administracion": "Gobierno de Canarias",
+      "nivel_prioridad": 1,
+      "organismo": "Ayuntamiento de Arucas",
+      "cuerpo": "C1 3 Plazas BOP 149 14/12/2026",
+      "grupo": "C1",
+      "sistema": "Proceso selectivo",
+      "estado": "A la espera de nuevas publicaciones en la web oficial",
+      "ultimo_tramite": "A la espera de nuevas publicaciones en la web oficial",
+      "siguiente_paso": "Esperar próxima publicación oficial en el portal o boletín",
+      "url_portal": "https://arucas.sedelectronica.es/preview-document/b1f16ded-4886-4803-8fde-f65246f4b059/",
+      "ultimo_documento_url": "",
+      "ultimo_documento_titulo": "",
+      "ultimo_documento_fecha": "",
+      "fecha_examen": "",
+      "hora_llamamiento": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
+      "motivo_baja": "",
+      "keywords": [
+        "Ayuntamiento de Arucas",
+        "C1 3 Plazas BOP 149 14/12/2026",
+        "C1"
+      ],
+      "ultima_revision": "2026-12-15",
+      "descripcion": "Proceso selectivo para C1 3 Plazas BOP 149 14/12/2026 (C1) convocado por Ayuntamiento de Arucas.",
+      "historial": [
+        "2026-12-15: Alta solicitada desde el dashboard."
+      ],
+      "situacion_actual": "Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados."
     },
     {
       "id": "gobierno_de_canarias_c1_c1_gobcan",
