@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-12-17T17:00:13Z",
+  "ultima_actualizacion": "2026-12-17T21:25:25Z",
   "fecha_legible": "2026-12-17",
   "ia_activa": true,
   "salud": {
@@ -566,8 +566,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "AFT · Administración Tributaria y Financiera",
@@ -588,8 +588,8 @@
       "ficha": "gobcan_atc_agentes_c1_2024",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Boletín Oficial de la Provincia (BOP)",
@@ -600,7 +600,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria",
@@ -611,7 +611,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria (Tablón)",
@@ -622,7 +622,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Autoridad Única del Transporte de Gran Canaria",
@@ -643,8 +643,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Ayuntamiento de San Bartolomé de Tirajana",
@@ -655,7 +655,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Ayuntamiento de Teror",
@@ -666,7 +666,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Ayuntamiento de Santa Lucía",
@@ -677,7 +677,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Turismo LPA (Ayto)",
@@ -688,7 +688,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "ULPGC (Funcionario TL)",
@@ -699,7 +699,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "ULPGC (Pers. Laboral Fijo)",
@@ -710,7 +710,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Audiencia de Cuentas de Canarias",
@@ -720,8 +720,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Puertos de Las Palmas",
@@ -732,7 +732,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Valora Gestión Tributaria",
@@ -743,7 +743,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "AEAT (Agencia Tributaria)",
@@ -754,7 +754,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Boletín Estatal (PAG)",
@@ -764,8 +764,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "ULPGC",
@@ -776,7 +776,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Gobierno de Canarias",
@@ -787,7 +787,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Consejo Insular de Aguas",
@@ -798,7 +798,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Ayuntamiento de Arucas",
@@ -809,7 +809,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Audiencia de Cuentas de Canarias · Lista de Empleo Técnicos de Auditoría (A1) · Audiencia de Cuentas",
@@ -819,8 +819,8 @@
       "ficha": "acc_a1_tecnicos_auditoria_lista",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria · A1 TAG · Cabildo de Gran Canaria (5 plazas · BOC 12-12-25)",
@@ -831,7 +831,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria · C1 Administrativo · Cabildo de Gran Canaria (11 plazas)",
@@ -842,7 +842,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Ayuntamiento de Santa Lucía de Tirajana · TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana",
@@ -853,7 +853,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     },
     {
       "nombre": "Universidad de Las Palmas de Gran Canaria (ULPGC) · A1 LADE · Escala Técnica ULPGC (Económicas / Empresariales / ADE)",
@@ -864,7 +864,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-17T17:00:13Z"
+      "ultima_comprobacion": "2026-12-17T21:25:25Z"
     }
   ],
   "reglas_entrenamiento_url": "TRAINING_RULES.md"
