@@ -1,43 +1,43 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//Buscaopos//Calendario de Examenes//ES
-CALSCALE:GREGORIAN
-X-WR-CALNAME:Buscaopos · Exámenes Oposiciones
-X-WR-TIMEZONE:Atlantic/Canary
-BEGIN:VEVENT
-UID:gobcan_atc_agentes_c1_2024-2026-12-21@buscaopos
-DTSTAMP:20261218T212226Z
-DTSTART;VALUE=DATE:20261221
-DTEND;VALUE=DATE:20261222
-SUMMARY:📝 EXAMEN: Agentes de Tributos · ATC (OPE 2024\, 6 plazas)
-DESCRIPTION:Organismo: Agencia Tributaria Canaria (ATC)\nÚltimo trámite: Publicación de la Resolución de calificaciones definitivas del ejercicio único obligatorio\, convocatoria e instrucciones para la prueba voluntaria de idiomas (17/12/2026)\nWeb: https://www3.gobiernodecanarias.org/tributos/atc/w/agentes-de-tributos-grupo-c-subgrupo-c1-ope-2024?ida=108891251&prnt=992-1014-768-1656\nDocumento: https://www3.gobiernodecanarias.org/tributos/atc/documents/65729/249149/CONVOCATORIA+PRUEBA+DE+IDIOMAS+FIRMADA.pdf/9932aa6e-3c95-31ef-6de6-487772aa5bac?t=1797512917776
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P15D
-DESCRIPTION:Faltan 15 días para el examen: Agentes de Tributos · ATC (OPE 2024\, 6 plazas)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P7D
-DESCRIPTION:Faltan 7 días para el examen: Agentes de Tributos · ATC (OPE 2024\, 6 plazas)
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:santaluciagc_a1_tag_7_plazas-2027-02-02@buscaopos
-DTSTAMP:20261218T212226Z
-DTSTART;VALUE=DATE:20270202
-DTEND;VALUE=DATE:20270203
-SUMMARY:📝 EXAMEN: TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana (10:00)
-DESCRIPTION:Organismo: Ayuntamiento de Santa Lucía de Tirajana\nÚltimo trámite: Publicación del Decreto de aprobación de la lista definitiva de aspirantes admitidos y excluidos\, designación del Tribunal y fecha de celebración del primer ejercicio (18/12/2026)\nWeb: https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/\nDocumento: https://www.santaluciagc.com/wp-content/uploads/2026/07/20261218_Resolucion_DECRETO-2026-8453-Resolucion-PR_2026_10080-Procedimiento-Generico-Sin-fiscalizacion-1.pdf
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P15D
-DESCRIPTION:Faltan 15 días para el examen: TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P7D
-DESCRIPTION:Faltan 7 días para el examen: TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Buscaopos//Calendario de Examenes//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Buscaopos · Exámenes Oposiciones
+X-WR-TIMEZONE:Atlantic/Canary
+BEGIN:VEVENT
+UID:gobcan_atc_agentes_c1_2024-2026-12-21@buscaopos
+DTSTAMP:20261219T091100Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:📝 EXAMEN: Agentes de Tributos · ATC (OPE 2024\, 6 plazas)
+DESCRIPTION:Organismo: Agencia Tributaria Canaria (ATC)\nÚltimo trámite: Publicación de la Resolución de calificaciones definitivas del ejercicio único obligatorio\, convocatoria e instrucciones para la prueba voluntaria de idiomas (17/12/2026)\nWeb: https://www3.gobiernodecanarias.org/tributos/atc/w/agentes-de-tributos-grupo-c-subgrupo-c1-ope-2024?ida=108891251&prnt=992-1014-768-1656\nDocumento: https://www3.gobiernodecanarias.org/tributos/atc/documents/65729/249149/CONVOCATORIA+PRUEBA+DE+IDIOMAS+FIRMADA.pdf/9932aa6e-3c95-31ef-6de6-487772aa5bac?t=1797512917776
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P15D
+DESCRIPTION:Faltan 15 días para el examen: Agentes de Tributos · ATC (OPE 2024\, 6 plazas)
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P7D
+DESCRIPTION:Faltan 7 días para el examen: Agentes de Tributos · ATC (OPE 2024\, 6 plazas)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:santaluciagc_a1_tag_7_plazas-2027-02-02@buscaopos
+DTSTAMP:20261219T091100Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:📝 EXAMEN: TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana (10:00)
+DESCRIPTION:Organismo: Ayuntamiento de Santa Lucía de Tirajana\nÚltimo trámite: Publicación del Decreto de aprobación de la lista definitiva de aspirantes admitidos y excluidos\, designación del Tribunal y fecha de celebración del primer ejercicio (18/12/2026)\nWeb: https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/\nDocumento: https://www.santaluciagc.com/wp-content/uploads/2026/07/20261218_Resolucion_DECRETO-2026-8453-Resolucion-PR_2026_10080-Procedimiento-Generico-Sin-fiscalizacion-1.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P15D
+DESCRIPTION:Faltan 15 días para el examen: TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P7D
+DESCRIPTION:Faltan 7 días para el examen: TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana
+END:VALARM
+END:VEVENT
+END:VCALENDAR

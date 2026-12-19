@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buscaopos · Panel de Seguimiento de Oposiciones</title>
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <header class="topbar">
@@ -57,6 +57,21 @@
       </div>
     </section>
 
+    <!-- Fechas de exámenes (automáticas + edición manual prioritaria) -->
+    <section id="exams-panel" class="panel exams-panel" aria-label="Fechas de exámenes">
+      <div class="panel-header">
+        <div>
+          <h2>📅 Próximas Fechas de Exámenes</h2>
+          <p class="muted" style="margin:0.2rem 0 0;">Detectadas automáticamente en las publicaciones oficiales; puedes añadir o cambiar cualquier fecha manualmente.</p>
+        </div>
+        <div class="exams-header-actions">
+          <a class="btn btn-outline" href="data/examenes.ics" download="examenes-buscaopos.ics" title="Descargar calendario .ics">📆 .ics</a>
+          <button id="open-exam-modal-btn" class="btn btn-primary" type="button">➕ Añadir / editar fecha</button>
+        </div>
+      </div>
+      <div id="exams-list" class="exams-list"></div>
+    </section>
+
     <!-- Filtros -->
     <section class="filters-bar" aria-label="Filtros">
       <input
@@ -67,6 +82,7 @@
       />
       <select id="filter-admin" class="select" aria-label="Filtrar por administración">
         <option value="all">Todas las administraciones (por prioridad)</option>
+        <option value="0">🏦 Agencia Tributaria Canaria (ATC)</option>
         <option value="1">1. Gobierno de Canarias</option>
         <option value="2">2. Cabildo de Gran Canaria</option>
         <option value="3">3. ULPGC</option>
@@ -170,6 +186,7 @@
           <div class="form-field">
             <label for="np-admin">Administración convocante</label>
             <select id="np-admin" class="select" required>
+              <option value="0|Agencia Tributaria Canaria (ATC)">0. Agencia Tributaria Canaria (ATC)</option>
               <option value="1|Gobierno de Canarias">1. Gobierno de Canarias</option>
               <option value="2|Cabildo de Gran Canaria">2. Cabildo de Gran Canaria (y organismos dependientes)</option>
               <option value="3|ULPGC">3. ULPGC (Universidad de Las Palmas de G.C.)</option>
@@ -179,8 +196,8 @@
           <div class="form-field">
             <label for="np-organismo">Organismo / Entidad concreta</label>
             <select id="np-organismo" class="select" required>
+              <option value="Agencia Tributaria Canaria (ATC)" data-admin="0|Agencia Tributaria Canaria (ATC)">Agencia Tributaria Canaria (ATC)</option>
               <option value="Gobierno de Canarias · Dirección General de la Función Pública" data-admin="1|Gobierno de Canarias">Gobierno de Canarias · Dirección General de la Función Pública</option>
-              <option value="Agencia Tributaria Canaria (ATC)" data-admin="1|Gobierno de Canarias">Agencia Tributaria Canaria (ATC)</option>
               <option value="Cabildo de Gran Canaria" data-admin="2|Cabildo de Gran Canaria">Cabildo de Gran Canaria</option>
               <option value="Autoridad Única del Transporte de Gran Canaria (AUTGC)" data-admin="2|Cabildo de Gran Canaria">Autoridad Única del Transporte de Gran Canaria (AUTGC)</option>
               <option value="Universidad de Las Palmas de Gran Canaria (ULPGC)" data-admin="3|ULPGC">Universidad de Las Palmas de Gran Canaria (ULPGC)</option>
@@ -329,10 +346,51 @@
     </div>
   </dialog>
 
+  <!-- Modal para añadir o sobrescribir manualmente una fecha de examen -->
+  <dialog id="exam-edit-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span class="badge">Calendario de exámenes</span>
+          <h2>📅 Fecha de examen (Manual / Auto)</h2>
+          <p class="muted">Tu fecha manual siempre prevalece sobre la detectada automáticamente.</p>
+        </div>
+        <button id="ee-modal-close" class="btn btn-icon" aria-label="Cerrar" type="button">✕</button>
+      </div>
+      <form id="exam-edit-form" class="modal-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="ee-process-select">Proceso selectivo</label>
+            <select id="ee-process-select" class="select" required></select>
+          </div>
+          <div id="ee-auto-hint" class="exam-auto-hint" style="display:none;"></div>
+          <div class="form-field">
+            <label for="ee-fecha">Fecha del examen</label>
+            <input id="ee-fecha" class="input" type="date" required />
+          </div>
+          <div class="form-field">
+            <label for="ee-hora">Hora de llamamiento (opcional)</label>
+            <input id="ee-hora" class="input" type="time" />
+          </div>
+          <div class="form-field">
+            <label for="ee-nota">Ejercicio / lugar / nota (opcional)</label>
+            <input id="ee-nota" class="input" type="text" placeholder="Ej.: 1.er ejercicio · Aulario Campus Tafira" maxlength="140" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="ee-reset-btn" class="btn btn-outline" type="button" style="display:none;margin-right:auto;">↩️ Restaurar auto / Quitar</button>
+          <button id="ee-cancel-btn" class="btn btn-outline" type="button">Cancelar</button>
+          <button id="ee-save-local-btn" class="btn btn-outline" type="submit">💾 Guardar aquí</button>
+          <button id="ee-save-sync-btn" class="btn btn-primary" type="button">📤 Guardar y sincronizar (GitHub)</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
   <footer class="footer container">
     <p>Buscaopos · Seguimiento automatizado con GitHub Actions &amp; GitHub Pages · <a href="https://github.com/ozonito/buscaopos" target="_blank" rel="noopener">Repositorio</a></p>
   </footer>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

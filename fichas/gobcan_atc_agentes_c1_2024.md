@@ -1,8 +1,8 @@
 ---
 id: gobcan_atc_agentes_c1_2024
 titulo: Agentes de Tributos · ATC (OPE 2024, 6 plazas)
-administracion: Gobierno de Canarias
-nivel_prioridad: 1
+administracion: Agencia Tributaria Canaria (ATC)
+nivel_prioridad: 0
 organismo: Agencia Tributaria Canaria (ATC)
 cuerpo: Agentes de Tributos (Subgrupo C1 · OPE 2024)
 grupo: C1

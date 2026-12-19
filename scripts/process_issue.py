@@ -60,6 +60,9 @@ def rebuild_dashboard() -> None:
                 "ultimo_documento_fecha",
                 "fecha_examen",
                 "hora_llamamiento",
+                "fecha_examen_manual",
+                "fecha_examen_auto",
+                "fecha_examen_nota",
                 "solo_lista_reserva",
                 "lista_reserva_publicada",
                 "motivo_baja",
@@ -80,6 +83,7 @@ def rebuild_dashboard() -> None:
         d["procesos"] = procesos_out
         d["resumen"]["total_procesos"] = len(procesos_out)
         t.save_json(path, d)
+    t.generate_exams_ics(procesos_out, t.ROOT_DIR / "docs" / "data" / "examenes.ics")
 
 
 def handle_baja(body: str, today_str: str) -> str:
@@ -146,7 +150,9 @@ def handle_nuevo_proceso(title: str, body: str, today_str: str) -> str:
 
     nivel = 4
     admin = "Ayuntamientos y Otros"
-    if "Nivel 1" in admin_raw or "Gobierno de Canarias" in admin_raw:
+    if "Nivel 0" in admin_raw or "Agencia Tributaria Canaria" in admin_raw or "Agencia Tributaria Canaria" in organismo or "(ATC)" in organismo:
+        nivel, admin = 0, "Agencia Tributaria Canaria (ATC)"
+    elif "Nivel 1" in admin_raw or "Gobierno de Canarias" in admin_raw:
         nivel, admin = 1, "Gobierno de Canarias"
     elif "Nivel 2" in admin_raw or "Cabildo" in admin_raw:
         nivel, admin = 2, "Cabildo de Gran Canaria"
@@ -248,6 +254,68 @@ def handle_correccion_tramite(body: str, today_str: str) -> str:
     )
 
 
+def handle_fecha_examen(body: str, today_str: str) -> str:
+    def extract_field(label: str) -> str:
+        m = re.search(rf"\*\*{re.escape(label)}\*\*:\s*(.+)", body)
+        return m.group(1).strip().strip("`") if m else ""
+
+    fid = extract_field("ID")
+    if not fid:
+        m_id = re.search(r"`([a-zA-Z0-9_\-]+)`", body)
+        fid = m_id.group(1) if m_id else ""
+    if not fid:
+        return "No se encontró el ID de ficha en la actualización de fecha de examen."
+
+    p = t.FICHAS_DIR / f"{fid}.md"
+    if not p.exists():
+        return f"No existe la ficha `fichas/{fid}.md`."
+
+    modo = extract_field("Modo").lower()
+    fecha = extract_field("Fecha de examen")
+    hora = extract_field("Hora de llamamiento")
+    nota = extract_field("Nota / Ejercicio")
+
+    ficha = t.parse_ficha(p)
+    meta = ficha["_raw_meta"]
+
+    if modo == "restaurar" or not fecha or fecha == "—":
+        meta["fecha_examen_manual"] = False
+        auto_fecha = str(meta.get("fecha_examen_auto") or "").strip()
+        if auto_fecha:
+            meta["fecha_examen"] = auto_fecha
+        else:
+            meta.pop("fecha_examen", None)
+        meta.pop("fecha_examen_nota", None)
+        res_msg = f"Fecha de examen restaurada a modo automático en `fichas/{fid}.md`."
+    else:
+        meta["fecha_examen"] = fecha
+        meta["fecha_examen_manual"] = True
+        if hora and hora != "—":
+            meta["hora_llamamiento"] = hora
+        else:
+            meta.pop("hora_llamamiento", None)
+        if nota and nota != "—":
+            meta["fecha_examen_nota"] = nota
+        else:
+            meta.pop("fecha_examen_nota", None)
+        res_msg = f"Fecha de examen manual guardada en `fichas/{fid}.md`: **{fecha}**" + (
+            f" ({hora})" if hora and hora != "—" else ""
+        )
+
+    yaml_str = yaml.safe_dump(meta, allow_unicode=True, sort_keys=False).strip()
+    sections = ficha["_sections"]
+    ordered = [k for k in sections if k not in ("_intro", "Situación actual del proceso selectivo")]
+    ordered.append("Situación actual del proceso selectivo")
+    parts = [f"---\n{yaml_str}\n---"]
+    for k in ordered:
+        if k in sections and sections[k].strip():
+            parts.append(f"## {k}\n{sections[k].strip()}")
+    p.write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+
+    rebuild_dashboard()
+    return res_msg
+
+
 def handle_training_rule(title: str, body: str, today_str: str) -> str:
     clean_title = re.sub(r"^\[Entrenamiento\]\s*", "", title).strip()
     summary_lines = [ln.strip() for ln in body.splitlines() if ln.strip() and not ln.strip().startswith("#")]
@@ -270,6 +338,8 @@ def main() -> None:
         msg = handle_nuevo_proceso(title, body, today_str)
     elif title.startswith("[Corrección trámite]"):
         msg = handle_correccion_tramite(body, today_str)
+    elif title.startswith("[Fecha examen]"):
+        msg = handle_fecha_examen(body, today_str)
     else:
         msg = handle_training_rule(title, body, today_str)
 

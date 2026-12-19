@@ -221,6 +221,9 @@ def parse_ficha(path: Path) -> dict[str, Any]:
         "ultimo_documento_fecha": str(meta.get("ultimo_documento_fecha", "")),
         "fecha_examen": str(meta.get("fecha_examen", "")),
         "hora_llamamiento": str(meta.get("hora_llamamiento", "")),
+        "fecha_examen_manual": bool(meta.get("fecha_examen_manual", False)),
+        "fecha_examen_auto": str(meta.get("fecha_examen_auto", "")),
+        "fecha_examen_nota": str(meta.get("fecha_examen_nota", "")),
         "solo_lista_reserva": bool(meta.get("solo_lista_reserva", False)),
         "lista_reserva_publicada": bool(meta.get("lista_reserva_publicada", False)),
         "motivo_baja": str(meta.get("motivo_baja", "")),
@@ -266,8 +269,10 @@ def update_ficha_file(
     if ultimo_doc_fecha:
         meta["ultimo_documento_fecha"] = ultimo_doc_fecha
     if fecha_examen:
-        meta["fecha_examen"] = fecha_examen
-    if hora_llamamiento:
+        meta["fecha_examen_auto"] = fecha_examen
+        if not meta.get("fecha_examen_manual", False):
+            meta["fecha_examen"] = fecha_examen
+    if hora_llamamiento and not meta.get("fecha_examen_manual", False):
         meta["hora_llamamiento"] = hora_llamamiento
     if meta.get("solo_lista_reserva", False):
         meta["lista_reserva_publicada"] = True
@@ -276,7 +281,8 @@ def update_ficha_file(
     sections = ficha["_sections"]
     if new_hito:
         hist = sections.get("Historial de hitos y publicaciones", "").strip()
-        entry = f"- **{today_str}**: {new_hito}"
+        hito_date = ultimo_doc_fecha or today_str
+        entry = f"- **{hito_date}**: {new_hito}"
         if new_hito not in hist:
             sections["Historial de hitos y publicaciones"] = (
                 f"{entry}\n{hist}" if hist else entry
@@ -1059,6 +1065,9 @@ def main() -> None:
                 "ultimo_documento_fecha": f["ultimo_documento_fecha"],
                 "fecha_examen": f["fecha_examen"],
                 "hora_llamamiento": f["hora_llamamiento"],
+                "fecha_examen_manual": f["fecha_examen_manual"],
+                "fecha_examen_auto": f["fecha_examen_auto"],
+                "fecha_examen_nota": f["fecha_examen_nota"],
                 "solo_lista_reserva": f["solo_lista_reserva"],
                 "lista_reserva_publicada": f["lista_reserva_publicada"],
                 "motivo_baja": f["motivo_baja"],

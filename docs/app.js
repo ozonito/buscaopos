@@ -1,6 +1,7 @@
 const REPO_URL = "https://github.com/ozonito/buscaopos";
 
 const ADMIN_LEVELS = {
+  0: { label: "Agencia Tributaria Canaria (ATC)", icon: "🏦" },
   1: { label: "1. Gobierno de Canarias", icon: "🏛️" },
   2: { label: "2. Cabildo de Gran Canaria", icon: "🏝️" },
   3: { label: "3. ULPGC", icon: "🎓" },
@@ -24,6 +25,7 @@ const SUGGESTED_BAJA_CAUSAS = [
 const BAJA_CAUSAS_STORAGE_KEY = "buscaopos_baja_causas";
 const BAJA_MOTIVOS_STORAGE_KEY = "buscaopos_baja_motivos";
 const TRAMITE_OVERRIDES_STORAGE_KEY = "buscaopos_tramite_overrides";
+const EXAM_OVERRIDES_STORAGE_KEY = "buscaopos_exam_overrides";
 
 const COMMON_TRAMITE_STAGES = [
   {
@@ -179,21 +181,102 @@ function formatDateEs(dateStr) {
   return m ? `${m[3]}/${m[2]}/${m[1]}` : dateStr || "—";
 }
 
-function getLastUpdateDateStr(p) {
-  const candidates = [];
-  if (parseIsoDate(p.ultimo_documento_fecha)) {
-    candidates.push(p.ultimo_documento_fecha.trim());
+function getExamOverrides() {
+  try {
+    return JSON.parse(localStorage.getItem(EXAM_OVERRIDES_STORAGE_KEY) || "{}");
+  } catch {
+    return {};
   }
-  (p.historial || []).forEach((item) => {
-    const m = String(item || "").match(/\b(\d{4}-\d{2}-\d{2})\b/);
-    if (m && parseIsoDate(m[1])) {
-      candidates.push(m[1]);
+}
+
+function setExamOverride(id, fecha, hora, nota) {
+  const map = getExamOverrides();
+  map[id] = {
+    fecha: String(fecha || "").trim(),
+    hora: String(hora || "").trim(),
+    nota: String(nota || "").trim(),
+  };
+  localStorage.setItem(EXAM_OVERRIDES_STORAGE_KEY, JSON.stringify(map));
+}
+
+function clearExamOverride(id) {
+  const map = getExamOverrides();
+  if (id in map) {
+    delete map[id];
+    localStorage.setItem(EXAM_OVERRIDES_STORAGE_KEY, JSON.stringify(map));
+  }
+}
+
+function getEffectiveExamInfo(p) {
+  const overrides = getExamOverrides();
+  const localOv = overrides[p.id];
+  const autoFecha = String(
+    p.fecha_examen_auto || (!p.fecha_examen_manual ? p.fecha_examen : "") || ""
+  ).trim();
+  const serverFecha = String(p.fecha_examen || "").trim();
+  const serverHora = String(p.hora_llamamiento || "").trim();
+  const serverNota = String(p.fecha_examen_nota || "").trim();
+
+  if (localOv && localOv.fecha) {
+    return {
+      fecha: localOv.fecha,
+      hora: localOv.hora || "",
+      nota: localOv.nota || "",
+      isManual: true,
+      hasLocalOverride: true,
+      autoFecha,
+    };
+  }
+  return {
+    fecha: serverFecha,
+    hora: serverHora,
+    nota: serverNota,
+    isManual: Boolean(p.fecha_examen_manual && serverFecha),
+    hasLocalOverride: false,
+    autoFecha,
+  };
+}
+
+function getDaysUntilExam(dateStr) {
+  const dt = parseIsoDate(dateStr);
+  if (!dt) return null;
+  const now = new Date();
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffMs = dt.getTime() - todayMidnight.getTime();
+  return Math.round(diffMs / 86400000);
+}
+
+function getLastUpdateDateStr(p) {
+  // 1. Priorizar SIEMPRE la fecha real de publicación del último documento oficial
+  if (parseIsoDate(p.ultimo_documento_fecha)) {
+    return p.ultimo_documento_fecha.trim();
+  }
+
+  // 2. Solo si no hay ultimo_documento_fecha, buscar en el historial (evitando altas genéricas si hay otros hitos)
+  const hist = Array.isArray(p.historial) ? p.historial : [];
+  const realHist = hist.filter(
+    (item) => !/alta solicitada desde el dashboard|ficha incorporada/i.test(String(item || ""))
+  );
+  const pool = realHist.length ? realHist : hist;
+  const candidates = [];
+  pool.forEach((item) => {
+    const str = String(item || "");
+    const esMatch = str.match(/\b(\d{2})\/(\d{2})\/(\d{4})\b/);
+    if (esMatch) {
+      const iso = `${esMatch[3]}-${esMatch[2]}-${esMatch[1]}`;
+      if (parseIsoDate(iso)) candidates.push(iso);
+    }
+    const isoMatch = str.match(/\b(\d{4}-\d{2}-\d{2})\b/);
+    if (isoMatch && parseIsoDate(isoMatch[1])) {
+      candidates.push(isoMatch[1]);
     }
   });
   if (candidates.length > 0) {
     candidates.sort();
     return candidates[candidates.length - 1];
   }
+
+  // 3. Último recurso: fecha de última revisión
   if (parseIsoDate(p.ultima_revision)) {
     return p.ultima_revision.trim();
   }
@@ -210,6 +293,7 @@ function getDaysSinceUpdate(dateStr) {
 }
 
 function getUpdateAgeInfo(p) {
+  const hasRealPubDate = Boolean(parseIsoDate(p.ultimo_documento_fecha));
   const dateStr = getLastUpdateDateStr(p);
   const days = getDaysSinceUpdate(dateStr);
   if (days === null) {
@@ -217,7 +301,7 @@ function getUpdateAgeInfo(p) {
       dateStr: "",
       days: null,
       isRecent: false,
-      badgeHtml: `<span class="badge badge-stale-days" title="Sin fecha de actualización registrada">⏱️ Sin fecha</span>`,
+      badgeHtml: `<span class="badge badge-stale-days" title="Sin fecha de publicación registrada">⏱️ Sin fecha</span>`,
     };
   }
   const isRecent = days < 15;
@@ -235,7 +319,8 @@ function getUpdateAgeInfo(p) {
     label = `⏱️ Hace ${days} días`;
   }
   const cls = isRecent ? "badge badge-recent-yellow" : "badge badge-stale-days";
-  const tooltip = `Última actualización registrada: ${formatDateEs(dateStr)}`;
+  const prefix = hasRealPubDate ? "Última publicación oficial" : "Última fecha registrada";
+  const tooltip = `${prefix}: ${formatDateEs(dateStr)}`;
   return {
     dateStr,
     days,
@@ -314,15 +399,17 @@ function renderProcesos() {
     return;
   }
 
-  // Group strictly by priority level 1 -> 2 -> 3 -> 4
-  const grouped = { 1: [], 2: [], 3: [], 4: [] };
+  // Group strictly by priority level 0 (ATC) -> 1 -> 2 -> 3 -> 4
+  const grouped = { 0: [], 1: [], 2: [], 3: [], 4: [] };
   filtered.forEach((p) => {
-    const lvl = grouped[p.nivel_prioridad] ? p.nivel_prioridad : 4;
+    const lvl = Object.prototype.hasOwnProperty.call(grouped, p.nivel_prioridad)
+      ? p.nivel_prioridad
+      : 4;
     grouped[lvl].push(p);
   });
 
   let html = "";
-  [1, 2, 3, 4].forEach((lvl) => {
+  [0, 1, 2, 3, 4].forEach((lvl) => {
     const items = grouped[lvl];
     if (!items.length) return;
     const meta = ADMIN_LEVELS[lvl];
@@ -349,6 +436,13 @@ function renderProcesos() {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       openTramiteEditModal(btn.getAttribute("data-edit-tramite"));
+    });
+  });
+
+  container.querySelectorAll("[data-edit-exam]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openExamEditModal(btn.getAttribute("data-edit-exam"));
     });
   });
 
@@ -416,8 +510,9 @@ function renderCard(p, isIncurso = true) {
   const docLink = p.ultimo_documento_url
     ? `<a class="btn btn-outline" href="${escapeHtml(p.ultimo_documento_url)}" target="_blank" rel="noopener" title="${escapeHtml(p.ultimo_documento_titulo || "Último documento publicado")}">📎 Último doc</a>`
     : `<span class="btn btn-outline btn-disabled" title="Sin documento publicado aún">📎 Sin doc</span>`;
-  const examBadge = p.fecha_examen
-    ? `<span class="badge badge-ok">📅 Examen: ${escapeHtml(p.fecha_examen)}${p.hora_llamamiento ? " · " + escapeHtml(p.hora_llamamiento) : ""}</span>`
+  const examInfo = getEffectiveExamInfo(p);
+  const examBadge = examInfo.fecha
+    ? `<button type="button" class="badge badge-ok exam-badge-btn" data-edit-exam="${escapeHtml(p.id)}" title="${escapeHtml(examInfo.isManual ? "Fecha manual (clic para editar)" : "Fecha detectada automáticamente (clic para editar)")}">📅 Examen: ${escapeHtml(formatDateEs(examInfo.fecha))}${examInfo.hora ? " · " + escapeHtml(examInfo.hora) : ""}${examInfo.isManual ? " ✏️" : ""}</button>`
     : "";
   const reservaBadge = !isIncurso && hasListaReservaPublicada(p)
     ? `<span class="badge badge-ok">📋 Lista de reserva publicada</span>`
@@ -488,6 +583,7 @@ function renderCard(p, isIncurso = true) {
         <button class="btn btn-outline" type="button" data-open-modal="${escapeHtml(p.id)}">📄 Ficha</button>
         ${docLink}
         <a class="btn btn-outline" href="${escapeHtml(p.url_portal)}" target="_blank" rel="noopener">🔗 Web</a>
+        <button class="btn btn-outline" type="button" data-edit-exam="${escapeHtml(p.id)}" title="Añadir o cambiar fecha de examen">📅</button>
         <label class="btn btn-outline incurso-btn" title="Activar o desactivar si estás incurso en este proceso">
           <span class="switch">
             <input type="checkbox" data-incurso-toggle="${escapeHtml(p.id)}" ${isIncurso ? "checked" : ""} />
@@ -526,9 +622,10 @@ function openModal(id) {
     ? `<ul>${p.historial.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>`
     : `<p class="muted">Sin hitos registrados todavía.</p>`;
 
-  const examHtml = p.fecha_examen
-    ? `<div><h4>Fecha estimada / convocada de examen</h4><p><strong>${escapeHtml(p.fecha_examen)}</strong>${p.hora_llamamiento ? ` · Llamamiento: <strong>${escapeHtml(p.hora_llamamiento)}</strong>` : ""}</p></div>`
-    : "";
+  const examInfo = getEffectiveExamInfo(p);
+  const examHtml = examInfo.fecha
+    ? `<div><h4>Fecha de examen (${examInfo.isManual ? "Manual" : "Automática"})</h4><p style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin:0.25rem 0 0;"><strong>${escapeHtml(formatDateEs(examInfo.fecha))}</strong>${examInfo.hora ? ` · Llamamiento: <strong>${escapeHtml(examInfo.hora)}</strong>` : ""}${examInfo.nota ? ` · ${escapeHtml(examInfo.nota)}` : ""}<button type="button" class="btn-tramite-edit" data-modal-edit-exam="${escapeHtml(p.id)}">✏️ Editar fecha</button></p></div>`
+    : `<div><h4>Fecha de examen</h4><p style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin:0.25rem 0 0;"><span class="muted">Sin fecha detectada todavía.</span><button type="button" class="btn-tramite-edit" data-modal-edit-exam="${escapeHtml(p.id)}">📅 Añadir manualmente</button></p></div>`;
 
   const ageInfo = getUpdateAgeInfo(p);
   const tramiteInfo = getEffectiveTramiteInfo(p);
@@ -588,7 +685,259 @@ function openModal(id) {
     });
   });
 
+  modalBody.querySelectorAll("[data-modal-edit-exam]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      modal.close();
+      openExamEditModal(btn.getAttribute("data-modal-edit-exam"));
+    });
+  });
+
   modal.showModal();
+}
+
+function renderExamsPanel() {
+  const el = document.getElementById("exams-list");
+  if (!el || !dashboardData) return;
+
+  const map = getIncursoMap();
+  const activeProcesos = (dashboardData.procesos || []).filter(
+    (p) => map[p.id] !== false || hasListaReservaPublicada(p)
+  );
+
+  const items = activeProcesos
+    .map((p) => {
+      const info = getEffectiveExamInfo(p);
+      if (!info.fecha || !parseIsoDate(info.fecha)) return null;
+      const daysUntil = getDaysUntilExam(info.fecha);
+      return { proceso: p, info, daysUntil };
+    })
+    .filter(Boolean);
+
+  // Ordenar: próximos primero (más cercanos arriba), pasados al final (más recientes arriba)
+  items.sort((a, b) => {
+    const aPast = a.daysUntil < 0;
+    const bPast = b.daysUntil < 0;
+    if (aPast !== bPast) return aPast ? 1 : -1;
+    if (!aPast) return a.daysUntil - b.daysUntil;
+    return b.daysUntil - a.daysUntil;
+  });
+
+  if (!items.length) {
+    el.innerHTML = `<p class="muted" style="margin:0;">Sin fechas de examen detectadas automáticamente todavía. Pulsa <strong>➕ Añadir / editar fecha</strong> para registrar una fecha manualmente.</p>`;
+    return;
+  }
+
+  el.innerHTML = items
+    .map(({ proceso: p, info, daysUntil }) => {
+      let countdownText;
+      let rowCls = "exam-row";
+      let countdownBadgeCls = "badge";
+      if (daysUntil === 0) {
+        countdownText = "🔥 ¡HOY!";
+        rowCls += " is-soon";
+        countdownBadgeCls = "badge badge-recent-yellow";
+      } else if (daysUntil === 1) {
+        countdownText = "⏰ Mañana (1 día)";
+        rowCls += " is-soon";
+        countdownBadgeCls = "badge badge-recent-yellow";
+      } else if (daysUntil > 1 && daysUntil <= 15) {
+        countdownText = `⏳ En ${daysUntil} días`;
+        rowCls += " is-soon";
+        countdownBadgeCls = "badge badge-recent-yellow";
+      } else if (daysUntil > 15) {
+        countdownText = `📅 En ${daysUntil} días`;
+        countdownBadgeCls = "badge badge-ok";
+      } else {
+        countdownText = `✓ Hace ${Math.abs(daysUntil)} día(s)`;
+        rowCls += " is-past";
+        countdownBadgeCls = "badge badge-muted";
+      }
+
+      const sourcePill = info.isManual
+        ? `<span class="exam-source-pill is-manual" title="Fecha establecida manualmente">✏️ Manual</span>`
+        : `<span class="exam-source-pill" title="Fecha detectada automáticamente por Buscaopos">🤖 Auto</span>`;
+
+      const autoDiffHtml =
+        info.isManual && info.autoFecha && info.autoFecha !== info.fecha
+          ? `<span class="badge badge-muted" title="Fecha detectada automáticamente en la web">Auto: ${escapeHtml(formatDateEs(info.autoFecha))}</span>`
+          : "";
+
+      return `
+        <div class="${rowCls}">
+          <div class="exam-row-main">
+            <div class="exam-date-box">
+              <span class="exam-date-day">${escapeHtml(formatDateEs(info.fecha))}</span>
+              ${info.hora ? `<span class="exam-date-time">🕒 ${escapeHtml(info.hora)}</span>` : ""}
+            </div>
+            <div class="exam-row-info">
+              <span class="exam-row-title">${escapeHtml(p.titulo)}</span>
+              <span class="exam-row-sub">${escapeHtml(p.organismo)} · ${escapeHtml(p.grupo)}</span>
+              ${info.nota ? `<span class="exam-row-note">📍 ${escapeHtml(info.nota)}</span>` : ""}
+            </div>
+          </div>
+          <div class="exam-row-actions">
+            <span class="${countdownBadgeCls}">${escapeHtml(countdownText)}</span>
+            ${sourcePill}
+            ${autoDiffHtml}
+            <button type="button" class="btn btn-outline" data-exam-panel-edit="${escapeHtml(p.id)}" style="font-size:0.78rem;padding:0.3rem 0.65rem;">✏️ Editar</button>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  el.querySelectorAll("[data-exam-panel-edit]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openExamEditModal(btn.getAttribute("data-exam-panel-edit"));
+    });
+  });
+}
+
+function populateExamModalFields(processId) {
+  const p = (dashboardData?.procesos || []).find((x) => x.id === processId);
+  const fechaInput = document.getElementById("ee-fecha");
+  const horaInput = document.getElementById("ee-hora");
+  const notaInput = document.getElementById("ee-nota");
+  const hintEl = document.getElementById("ee-auto-hint");
+  const resetBtn = document.getElementById("ee-reset-btn");
+  if (!p) return;
+
+  const info = getEffectiveExamInfo(p);
+  if (fechaInput) fechaInput.value = info.fecha || "";
+  if (horaInput) horaInput.value = info.hora || "";
+  if (notaInput) notaInput.value = info.nota || "";
+
+  if (hintEl) {
+    if (info.autoFecha) {
+      hintEl.innerHTML = `🤖 Fecha detectada automáticamente en la web oficial: <strong>${escapeHtml(formatDateEs(info.autoFecha))}</strong>`;
+      hintEl.style.display = "block";
+    } else {
+      hintEl.innerHTML = `ℹ️ No se ha detectado automáticamente ninguna fecha de examen para este proceso. Puedes introducirla manualmente aquí.`;
+      hintEl.style.display = "block";
+    }
+  }
+  if (resetBtn) {
+    resetBtn.style.display = info.isManual || info.hasLocalOverride ? "inline-flex" : "none";
+  }
+}
+
+function openExamEditModal(processId = "") {
+  const modal = document.getElementById("exam-edit-modal");
+  const select = document.getElementById("ee-process-select");
+  if (!modal || !select || !dashboardData) return;
+
+  const map = getIncursoMap();
+  const activeProcesos = (dashboardData.procesos || []).filter(
+    (p) => map[p.id] !== false || hasListaReservaPublicada(p)
+  );
+  if (!activeProcesos.length) return;
+
+  select.innerHTML = activeProcesos
+    .map((p) => {
+      const info = getEffectiveExamInfo(p);
+      const tag = info.fecha ? ` [${formatDateEs(info.fecha)}]` : "";
+      return `<option value="${escapeHtml(p.id)}">${escapeHtml(p.titulo)} (${escapeHtml(p.grupo)})${escapeHtml(tag)}</option>`;
+    })
+    .join("");
+
+  const targetId =
+    processId && activeProcesos.some((p) => p.id === processId)
+      ? processId
+      : activeProcesos[0].id;
+  select.value = targetId;
+  populateExamModalFields(targetId);
+
+  modal.showModal();
+  document.getElementById("ee-fecha")?.focus();
+}
+
+function initExamEditModal() {
+  const modal = document.getElementById("exam-edit-modal");
+  const openBtn = document.getElementById("open-exam-modal-btn");
+  const closeBtn = document.getElementById("ee-modal-close");
+  const cancelBtn = document.getElementById("ee-cancel-btn");
+  const resetBtn = document.getElementById("ee-reset-btn");
+  const syncBtn = document.getElementById("ee-save-sync-btn");
+  const select = document.getElementById("ee-process-select");
+  const form = document.getElementById("exam-edit-form");
+  const fechaInput = document.getElementById("ee-fecha");
+  const horaInput = document.getElementById("ee-hora");
+  const notaInput = document.getElementById("ee-nota");
+  if (!modal || !form || !select) return;
+
+  openBtn?.addEventListener("click", () => openExamEditModal());
+  closeBtn?.addEventListener("click", () => modal.close());
+  cancelBtn?.addEventListener("click", () => modal.close());
+
+  select.addEventListener("change", () => {
+    populateExamModalFields(select.value);
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    const pid = select.value;
+    if (!pid) return;
+    const p = (dashboardData?.procesos || []).find((x) => x.id === pid);
+    clearExamOverride(pid);
+    if (p && p.fecha_examen_manual) {
+      const issueTitle = encodeURIComponent(`[Fecha examen] Restaurar automática: ${p.titulo}`);
+      const issueBody = encodeURIComponent(
+        `### Restaurar fecha de examen a modo automático\n` +
+        `- **ID**: \`${p.id}\`\n` +
+        `- **Modo**: restaurar\n`
+      );
+      window.open(
+        `${REPO_URL}/issues/new?labels=training-feedback&title=${issueTitle}&body=${issueBody}`,
+        "_blank",
+        "noopener"
+      );
+    }
+    modal.close();
+    renderExamsPanel();
+    renderProcesos();
+  });
+
+  const saveExam = (syncToGitHub) => {
+    const pid = select.value;
+    const fecha = (fechaInput?.value || "").trim();
+    const hora = (horaInput?.value || "").trim();
+    const nota = (notaInput?.value || "").trim();
+    if (!pid || !fecha) {
+      fechaInput?.focus();
+      return;
+    }
+
+    const p = (dashboardData?.procesos || []).find((x) => x.id === pid);
+    setExamOverride(pid, fecha, hora, nota);
+
+    if (syncToGitHub && p) {
+      const issueTitle = encodeURIComponent(`[Fecha examen] ${p.titulo} (${fecha})`);
+      const issueBody = encodeURIComponent(
+        `### Actualización manual de fecha de examen\n` +
+        `- **ID**: \`${p.id}\`\n` +
+        `- **Organismo**: ${p.organismo}\n` +
+        `- **Modo**: manual\n` +
+        `- **Fecha de examen**: ${fecha}\n` +
+        `- **Hora de llamamiento**: ${hora || "—"}\n` +
+        `- **Nota / Ejercicio**: ${nota || "—"}\n`
+      );
+      window.open(
+        `${REPO_URL}/issues/new?labels=training-feedback&title=${issueTitle}&body=${issueBody}`,
+        "_blank",
+        "noopener"
+      );
+    }
+
+    modal.close();
+    renderExamsPanel();
+    renderProcesos();
+  };
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    saveExam(false);
+  });
+
+  syncBtn?.addEventListener("click", () => saveExam(true));
 }
 
 let activeRadarCategory = "all";
@@ -1005,6 +1354,7 @@ function initBajaConfirmModal() {
     setBajaMotivo(pendingBajaId, causa);
     pendingBajaId = null;
     modal.close();
+    renderExamsPanel();
     renderProcesos();
   });
 }
@@ -1223,6 +1573,7 @@ async function init() {
   initNewProcessModal();
   initBajaConfirmModal();
   initTramiteEditModal();
+  initExamEditModal();
   document.getElementById("modal-close").addEventListener("click", () => {
     document.getElementById("process-modal").close();
   });
@@ -1241,6 +1592,7 @@ async function init() {
     const resp = await fetch("data/dashboard.json", { cache: "no-store" });
     dashboardData = await resp.json();
     renderStats(dashboardData);
+    renderExamsPanel();
     renderHealthBanner(dashboardData);
     renderProcesos();
     renderNovedades(dashboardData.novedades);
