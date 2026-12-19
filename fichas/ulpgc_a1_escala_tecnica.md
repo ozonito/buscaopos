@@ -9,9 +9,8 @@ grupo: A1
 sistema: Concurso-Oposición (Turno Libre)
 estado: Publicada lista definitiva de admitidos y excluidos, Tribunal y fecha de examen
 ultimo_tramite: Publicación de la Resolución de lista definitiva de aspirantes admitidos
-  y excluidos, Tribunal y fecha de examen en el BOC nº 244 (04/12/2026)
-siguiente_paso: Celebración del primer ejercicio de la fase de oposición en la fecha
-  y lugar convocados
+  y excluidos, designación del Tribunal y fecha de examen en el BOC nº 244 (04/12/2026)
+siguiente_paso: Celebración del primer ejercicio de la oposición en la fecha convocada
 activo: true
 url_portal: https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade
 ultimo_documento_url: https://www.ulpgc.es/sites/default/files/ArchivosULPGC/spersonal-pas/5_1_boc_res_lista_def_adm-excl_a1_economicas.pdf
@@ -23,7 +22,7 @@ keywords:
 - Escala Técnica
 - ADE
 - Económicas
-ultima_revision: '2026-12-16'
+ultima_revision: '2026-12-19'
 ---
 
 ## Descripción del proceso
@@ -34,6 +33,7 @@ Convocatoria de acceso libre (concurso-oposición, 2 plazas) de la Escala Técni
 - **Boletines de referencia**: BOC (nº 120 de 17/06/2026) / BOE
 
 ## Historial de hitos y publicaciones
+- **2026-12-04**: Aprobación de la lista definitiva y convocatoria del primer ejercicio (BOC nº 244 de 04/12/2026)
 - **2026-12-16**: Aprobación de la lista definitiva de admitidos/as y fecha de examen (BOC 04/12/2026)
 - **2026-12-15**: Aprobación de la lista definitiva de admitidos y excluidos y convocatoria del primer ejercicio (BOC 04/12/2026)
 - **2026-12-13**: Aprobación de la lista definitiva de admitidos y designación del Tribunal y fecha de examen
@@ -51,4 +51,4 @@ Convocatoria de acceso libre (concurso-oposición, 2 plazas) de la Escala Técni
 - **2026-06-17**: Publicadas las bases de la convocatoria en el BOC nº 120.
 
 ## Situación actual del proceso selectivo
-Conforme a la resolución publicada en el BOC de 4 de diciembre de 2026, se ha aprobado la lista definitiva de aspirantes admitidos y excluidos, se ha designado al Tribunal Calificador y se han fijado los detalles para la celebración del primer ejercicio de la oposición para la Escala Técnica A1 (Económicas/ADE) de la ULPGC, cuyo documento oficial puede consultarse en la resolución del BOC nº 244. El proceso se encuentra listo para la realización de la primera prueba.
+Conforme a la resolución publicada en el BOC de 4 de diciembre de 2026, se ha aprobado la lista definitiva de aspirantes admitidos y excluidos, se ha designado al Tribunal Calificador y se han fijado los detalles para la celebración del primer ejercicio de la oposición para la Escala Técnica A1 (Económicas/ADE) de la ULPGC. El proceso se encuentra listo para la realización de la primera prueba.

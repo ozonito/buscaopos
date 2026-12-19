@@ -1,6 +1,6 @@
 {
-  "ultima_actualizacion": "2026-12-18T21:16:06Z",
-  "fecha_legible": "2026-12-18",
+  "ultima_actualizacion": "2026-12-19T15:39:07Z",
+  "fecha_legible": "2026-12-19",
   "ia_activa": true,
   "salud": {
     "ia_estado": "ok",
@@ -59,8 +59,8 @@
   },
   "resumen": {
     "total_procesos": 14,
-    "total_fuentes": 28,
-    "fuentes_ok": 20,
+    "total_fuentes": 29,
+    "fuentes_ok": 21,
     "novedades_recientes": 0
   },
   "procesos": [
@@ -391,7 +391,7 @@
       "sistema": "Proceso selectivo",
       "estado": "Plazo de presentación de instancias abierto tras anuncio en el BOE",
       "ultimo_tramite": "Publicación del anuncio de convocatoria en el BOE nº 294 (26/11/2026)",
-      "siguiente_paso": "Esperar la finalización del plazo de presentación de instancias para la publicación de la lista provisional de admitidos y excluidos.",
+      "siguiente_paso": "Esperar la conclusión del plazo de presentación de instancias y la publicación de la lista provisional de admitidos y excluidos",
       "url_portal": "https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026",
       "ultimo_documento_url": "https://www.ulpgc.es/sites/default/files/ArchivosULPGC/spersonal-pas/publicacion_boe_26.11.2026.pdf",
       "ultimo_documento_titulo": "Publicación anuncio BOE",
@@ -409,9 +409,10 @@
         "C1 ULPGC 40 Plazas",
         "C1"
       ],
-      "ultima_revision": "2026-12-16",
+      "ultima_revision": "2026-12-19",
       "descripcion": "Proceso selectivo para C1 ULPGC 40 Plazas (C1) convocado por ULPGC.",
       "historial": [
+        "2026-11-26: Publicación del anuncio en el BOE nº 294 abriendo el plazo de instancias (26/11/2026)",
         "2026-12-16: Publicada la convocatoria en el BOE tras las bases en el BOC, abriendo el plazo de instancias.",
         "2026-12-12: Publicado anuncio en el BOE el 26/11/2026 abriendo el plazo de instancias.",
         "2026-12-11: Publicación anuncio BOE de la Escala Administrativa C1 (40 plazas)",
@@ -433,8 +434,8 @@
       "grupo": "A1",
       "sistema": "Concurso-Oposición (Turno Libre)",
       "estado": "Publicada lista definitiva de admitidos y excluidos, Tribunal y fecha de examen",
-      "ultimo_tramite": "Publicación de la Resolución de lista definitiva de aspirantes admitidos y excluidos, Tribunal y fecha de examen en el BOC nº 244 (04/12/2026)",
-      "siguiente_paso": "Celebración del primer ejercicio de la fase de oposición en la fecha y lugar convocados",
+      "ultimo_tramite": "Publicación de la Resolución de lista definitiva de aspirantes admitidos y excluidos, designación del Tribunal y fecha de examen en el BOC nº 244 (04/12/2026)",
+      "siguiente_paso": "Celebración del primer ejercicio de la oposición en la fecha convocada",
       "url_portal": "https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade",
       "ultimo_documento_url": "https://www.ulpgc.es/sites/default/files/ArchivosULPGC/spersonal-pas/5_1_boc_res_lista_def_adm-excl_a1_economicas.pdf",
       "ultimo_documento_titulo": "Resolución publicada en el BOC sobre la lista definitiva de aspirantes admitidos y excluidos, y fecha de examen",
@@ -453,9 +454,10 @@
         "ADE",
         "Económicas"
       ],
-      "ultima_revision": "2026-12-16",
+      "ultima_revision": "2026-12-19",
       "descripcion": "Convocatoria de acceso libre (concurso-oposición, 2 plazas) de la Escala Técnica (Grupo A, Subgrupo A1) con requisito de titulación en Económicas, Empresariales o ADE en la ULPGC.",
       "historial": [
+        "2026-12-04: Aprobación de la lista definitiva y convocatoria del primer ejercicio (BOC nº 244 de 04/12/2026)",
         "2026-12-16: Aprobación de la lista definitiva de admitidos/as y fecha de examen (BOC 04/12/2026)",
         "2026-12-15: Aprobación de la lista definitiva de admitidos y excluidos y convocatoria del primer ejercicio (BOC 04/12/2026)",
         "2026-12-13: Aprobación de la lista definitiva de admitidos y designación del Tribunal y fecha de examen",
@@ -472,7 +474,7 @@
         "2026: Publicada la lista provisional de aspirantes admitidos y excluidos.",
         "2026-06-17: Publicadas las bases de la convocatoria en el BOC nº 120."
       ],
-      "situacion_actual": "Conforme a la resolución publicada en el BOC de 4 de diciembre de 2026, se ha aprobado la lista definitiva de aspirantes admitidos y excluidos, se ha designado al Tribunal Calificador y se han fijado los detalles para la celebración del primer ejercicio de la oposición para la Escala Técnica A1 (Económicas/ADE) de la ULPGC, cuyo documento oficial puede consultarse en la resolución del BOC nº 244. El proceso se encuentra listo para la realización de la primera prueba."
+      "situacion_actual": "Conforme a la resolución publicada en el BOC de 4 de diciembre de 2026, se ha aprobado la lista definitiva de aspirantes admitidos y excluidos, se ha designado al Tribunal Calificador y se han fijado los detalles para la celebración del primer ejercicio de la oposición para la Escala Técnica A1 (Económicas/ADE) de la ULPGC. El proceso se encuentra listo para la realización de la primera prueba."
     },
     {
       "id": "acc_a1_tecnicos_auditoria_lista",
@@ -649,7 +651,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "AFT · Administración Tributaria y Financiera",
@@ -660,7 +662,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08 (próxima en 20d)"
+      "ultima_comprobacion": "2026-12-08 (próxima en 19d)"
     },
     {
       "nombre": "ATC · Agentes de Tributos (OPE 2024)",
@@ -671,7 +673,18 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
+    },
+    {
+      "nombre": "ATC · Gestores Tributarios (OPE 2024)",
+      "ambito": "Subgrupo A2 (18 plazas)",
+      "url": "https://www3.gobiernodecanarias.org/tributos/atc/w/gestores-tributarios-grupo-a-subgrupo-a2-ope-2024?ida=136410625&prnt=992-1014-768-1656",
+      "frecuencia": "Diario",
+      "ficha": "gobcan_atc_gestores_a2_2024",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Boletín Oficial de la Provincia (BOP)",
@@ -682,7 +695,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria",
@@ -693,7 +706,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria (Tablón)",
@@ -704,7 +717,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Autoridad Única del Transporte de Gran Canaria",
@@ -715,7 +728,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08 (próxima en 20d)"
+      "ultima_comprobacion": "2026-12-08 (próxima en 19d)"
     },
     {
       "nombre": "Ayuntamiento de Las Palmas de Gran Canaria",
@@ -726,7 +739,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Ayuntamiento de San Bartolomé de Tirajana",
@@ -737,7 +750,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Ayuntamiento de Teror",
@@ -748,7 +761,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Ayuntamiento de Santa Lucía",
@@ -759,7 +772,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Turismo LPA (Ayto)",
@@ -770,7 +783,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "ULPGC (Funcionario TL)",
@@ -781,7 +794,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "ULPGC (Pers. Laboral Fijo)",
@@ -792,7 +805,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Audiencia de Cuentas de Canarias",
@@ -803,7 +816,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Puertos de Las Palmas",
@@ -814,7 +827,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Valora Gestión Tributaria",
@@ -825,7 +838,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "AEAT (Agencia Tributaria)",
@@ -836,7 +849,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Boletín Estatal (PAG)",
@@ -847,7 +860,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "ULPGC",
@@ -858,7 +871,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Gobierno de Canarias",
@@ -869,7 +882,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Consejo Insular de Aguas",
@@ -880,7 +893,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Ayuntamiento de Arucas",
@@ -891,7 +904,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Audiencia de Cuentas de Canarias · Lista de Empleo Técnicos de Auditoría (A1) · Audiencia de Cuentas",
@@ -902,7 +915,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria · A1 TAG · Cabildo de Gran Canaria (5 plazas · BOC 12-12-25)",
@@ -913,7 +926,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria · C1 Administrativo · Cabildo de Gran Canaria (11 plazas)",
@@ -924,7 +937,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Ayuntamiento de Santa Lucía de Tirajana · TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana",
@@ -935,7 +948,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     },
     {
       "nombre": "Universidad de Las Palmas de Gran Canaria (ULPGC) · A1 LADE · Escala Técnica ULPGC (Económicas / Empresariales / ADE)",
@@ -946,7 +959,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-18T21:16:06Z"
+      "ultima_comprobacion": "2026-12-19T15:39:07Z"
     }
   ],
   "reglas_entrenamiento_url": "TRAINING_RULES.md"

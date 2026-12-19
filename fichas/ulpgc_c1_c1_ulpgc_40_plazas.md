@@ -9,15 +9,15 @@ grupo: C1
 sistema: Proceso selectivo
 estado: Plazo de presentación de instancias abierto tras anuncio en el BOE
 ultimo_tramite: Publicación del anuncio de convocatoria en el BOE nº 294 (26/11/2026)
-siguiente_paso: Esperar la finalización del plazo de presentación de instancias para
-  la publicación de la lista provisional de admitidos y excluidos.
+siguiente_paso: Esperar la conclusión del plazo de presentación de instancias y la
+  publicación de la lista provisional de admitidos y excluidos
 activo: true
 url_portal: https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026
 keywords:
 - ULPGC
 - C1 ULPGC 40 Plazas
 - C1
-ultima_revision: '2026-12-16'
+ultima_revision: '2026-12-19'
 ultimo_documento_url: https://www.ulpgc.es/sites/default/files/ArchivosULPGC/spersonal-pas/publicacion_boe_26.11.2026.pdf
 ultimo_documento_titulo: Publicación anuncio BOE
 ultimo_documento_fecha: '2026-11-26'
@@ -30,6 +30,7 @@ Proceso selectivo para C1 ULPGC 40 Plazas (C1) convocado por ULPGC.
 - **Web oficial**: [ULPGC](https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026)
 
 ## Historial de hitos y publicaciones
+- **2026-11-26**: Publicación del anuncio en el BOE nº 294 abriendo el plazo de instancias (26/11/2026)
 - **2026-12-16**: Publicada la convocatoria en el BOE tras las bases en el BOC, abriendo el plazo de instancias.
 - **2026-12-12**: Publicado anuncio en el BOE el 26/11/2026 abriendo el plazo de instancias.
 - **2026-12-11**: Publicación anuncio BOE de la Escala Administrativa C1 (40 plazas)
