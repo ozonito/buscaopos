@@ -42,10 +42,10 @@ def esc(val: Any) -> str:
 
 
 def extract_last_date(p: dict[str, Any]) -> str:
-    candidates: list[str] = []
     doc_fecha = str(p.get("ultimo_documento_fecha") or "").strip()
     if re.match(r"^\d{4}-\d{2}-\d{2}$", doc_fecha):
-        candidates.append(doc_fecha)
+        return doc_fecha
+    candidates: list[str] = []
     for item in p.get("historial") or []:
         m = re.search(r"\b(\d{4}-\d{2}-\d{2})\b", str(item))
         if m:
@@ -469,11 +469,11 @@ def build_email(data: dict[str, Any], dashboard_url: str) -> tuple[str, str, dic
             <a href="{esc(ics_url)}" style="display:inline-block;padding:7px 14px;background:#334155;color:#f8fafc;text-decoration:none;border-radius:6px;font-weight:600;font-size:13px;">📅 Calendario ICS</a>
           </p>
         </div>
-        {health_section}
         {exam_section}
         {mod_section}
         {nov_section}
         {overview_section}
+        {health_section}
         <p style="margin-top:20px;font-size:12px;color:#64748b;text-align:center;">
           Aviso automático diario de Buscaopos · <a href="{esc(dashboard_url)}" style="color:#2563eb;">{esc(dashboard_url)}</a>
         </p>
@@ -630,10 +630,15 @@ def main() -> None:
         msg["To"] = email_to
         msg.attach(MIMEText(html, "html", "utf-8"))
 
-        with smtplib.SMTP(smtp_host, smtp_port) as server:
-            server.starttls()
-            server.login(smtp_user, smtp_pass)
-            server.sendmail(smtp_user, [email_to], msg.as_string())
+        if smtp_port == 465:
+            with smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=30) as server:
+                server.login(smtp_user, smtp_pass)
+                server.sendmail(smtp_user, [email_to], msg.as_string())
+        else:
+            with smtplib.SMTP(smtp_host, smtp_port, timeout=30) as server:
+                server.starttls()
+                server.login(smtp_user, smtp_pass)
+                server.sendmail(smtp_user, [email_to], msg.as_string())
         print(f"[OK] Parte diario enviado a {email_to}: {subject}")
         email_sent = True
 
