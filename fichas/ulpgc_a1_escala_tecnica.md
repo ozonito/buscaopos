@@ -7,11 +7,12 @@ organismo: Universidad de Las Palmas de Gran Canaria (ULPGC)
 cuerpo: Escala Técnica (Subgrupo A1 · Económicas, Empresariales o ADE)
 grupo: A1
 sistema: Concurso-Oposición (Turno Libre)
-estado: Publicada lista definitiva de admitidos y excluidos, Tribunal y fecha de examen
+estado: Publicada lista definitiva de admitidos, Tribunal y fecha de examen
 ultimo_tramite: Publicación en el BOC nº 244 de la Resolución de aprobación de la
   lista definitiva de admitidos y excluidos, designación del Tribunal Calificador
   y fecha de celebración del primer ejercicio (04/12/2026)
-siguiente_paso: Celebración del primer ejercicio en la fecha y lugar convocados
+siguiente_paso: Celebración del primer ejercicio de la fase de oposición en la fecha
+  convocada
 activo: true
 url_portal: https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade
 ultimo_documento_url: https://www.ulpgc.es/sites/default/files/ArchivosULPGC/spersonal-pas/5_1_boc_res_lista_def_adm-excl_a1_economicas.pdf
@@ -23,7 +24,7 @@ keywords:
 - Escala Técnica
 - ADE
 - Económicas
-ultima_revision: '2026-12-19'
+ultima_revision: '2026-12-20'
 ---
 
 ## Descripción del proceso
@@ -34,6 +35,7 @@ Convocatoria de acceso libre (concurso-oposición, 2 plazas) de la Escala Técni
 - **Boletines de referencia**: BOC (nº 120 de 17/06/2026) / BOE
 
 ## Historial de hitos y publicaciones
+- **2026-12-04**: Lista definitiva de admitidos y fecha de examen publicada en el BOC
 - **2026-12-04**: Lista definitiva de admitidos y convocatoria de examen publicada en el BOC
 - **2026-12-04**: Aprobación de la lista definitiva y convocatoria del primer ejercicio (BOC nº 244 de 04/12/2026)
 - **2026-12-16**: Aprobación de la lista definitiva de admitidos/as y fecha de examen (BOC 04/12/2026)
@@ -53,4 +55,4 @@ Convocatoria de acceso libre (concurso-oposición, 2 plazas) de la Escala Técni
 - **2026-06-17**: Publicadas las bases de la convocatoria en el BOC nº 120.
 
 ## Situación actual del proceso selectivo
-Tras la tramitación de las listas provisionales y el periodo de subsanación, se ha publicado en el Boletín Oficial de Canarias (BOC nº 244 de 4 de diciembre de 2026) la Resolución de la Gerencia de la ULPGC por la que se aprueba la lista definitiva de aspirantes admitidos y excluidos para la Escala Técnica A1 (Económicas/ADE), designando al Tribunal Calificador y fijando los detalles de celebración del primer ejercicio. El proceso se encuentra preparado para la realización de la primera prueba de oposición.
+Tras la tramitación del periodo de subsanación de la lista provisional, se ha publicado en el Boletín Oficial de Canarias (BOC nº 244 de 4 de diciembre de 2026) la Resolución de 20 de noviembre de 2026 por la que se aprueba la lista definitiva de aspirantes admitidos y excluidos para la Escala Técnica A1 (Económicas, Empresariales o ADE) de la ULPGC, designando al Tribunal Calificador y fijando la fecha, hora y lugar de celebración del primer ejercicio de la fase de oposición.
