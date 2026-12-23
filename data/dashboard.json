@@ -1,6 +1,6 @@
 {
-  "ultima_actualizacion": "2026-12-22T22:17:00Z",
-  "fecha_legible": "2026-12-22",
+  "ultima_actualizacion": "2026-12-23T17:41:11Z",
+  "fecha_legible": "2026-12-23",
   "ia_activa": true,
   "salud": {
     "ia_estado": "ok",
@@ -25,6 +25,24 @@
         "http_status": 0
       },
       {
+        "nombre": "Ayuntamiento de Santa Lucía",
+        "url": "https://www.santaluciagc.com/empleo_publico/convocatorias-para-cubrir-plazas-en-propiedad/",
+        "ficha": "—",
+        "http_status": 0
+      },
+      {
+        "nombre": "Turismo LPA (Ayto)",
+        "url": "https://turismolpa.com/recursos-humanos/",
+        "ficha": "—",
+        "http_status": 0
+      },
+      {
+        "nombre": "Audiencia de Cuentas de Canarias",
+        "url": "https://acuentascanarias.org/empleo-publico/",
+        "ficha": "—",
+        "http_status": 0
+      },
+      {
         "nombre": "Puertos de Las Palmas",
         "url": "https://www.palmasport.es/es/informacion-publica/ofertas-de-empleo/",
         "ficha": "—",
@@ -43,6 +61,12 @@
         "http_status": 0
       },
       {
+        "nombre": "Audiencia de Cuentas de Canarias · Lista de Empleo Técnicos de Auditoría (A1) · Audiencia de Cuentas",
+        "url": "https://acuentascanarias.org/concurso-oposicion-para-la-constitucion-de-una-lista-de-empleo-especifica-para-el-nombramiento-de-personal-funcionario-interino-del-cuerpo-detecnicos-escala-de-tecnicos-de-auditoria-grupo-a-subgrup/",
+        "ficha": "acc_a1_tecnicos_auditoria_lista",
+        "http_status": 0
+      },
+      {
         "nombre": "Cabildo de Gran Canaria · A1 TAG · Cabildo de Gran Canaria (5 plazas · BOC 12-12-25)",
         "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=7406441",
         "ficha": "cabildo_a1_tag_5_plazas",
@@ -53,6 +77,12 @@
         "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=3877323",
         "ficha": "cabildo_c1_11_plazas",
         "http_status": 403
+      },
+      {
+        "nombre": "Ayuntamiento de Santa Lucía de Tirajana · TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana",
+        "url": "https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/",
+        "ficha": "santaluciagc_a1_tag_7_plazas",
+        "http_status": 0
       }
     ],
     "playwright_usado": []
@@ -60,7 +90,7 @@
   "resumen": {
     "total_procesos": 14,
     "total_fuentes": 29,
-    "fuentes_ok": 21,
+    "fuentes_ok": 16,
     "novedades_recientes": 0
   },
   "procesos": [
@@ -653,8 +683,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "AFT · Administración Tributaria y Financiera",
@@ -665,7 +695,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08 (próxima en 16d)"
+      "ultima_comprobacion": "2026-12-08 (próxima en 15d)"
     },
     {
       "nombre": "ATC · Agentes de Tributos (OPE 2024)",
@@ -676,7 +706,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "ATC · Gestores Tributarios (OPE 2024)",
@@ -687,7 +717,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Boletín Oficial de la Provincia (BOP)",
@@ -698,7 +728,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria",
@@ -709,7 +739,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria (Tablón)",
@@ -720,7 +750,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Autoridad Única del Transporte de Gran Canaria",
@@ -731,7 +761,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08 (próxima en 16d)"
+      "ultima_comprobacion": "2026-12-08 (próxima en 15d)"
     },
     {
       "nombre": "Ayuntamiento de Las Palmas de Gran Canaria",
@@ -741,8 +771,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Ayuntamiento de San Bartolomé de Tirajana",
@@ -753,7 +783,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Ayuntamiento de Teror",
@@ -764,7 +794,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Ayuntamiento de Santa Lucía",
@@ -772,10 +802,10 @@
       "url": "https://www.santaluciagc.com/empleo_publico/convocatorias-para-cubrir-plazas-en-propiedad/",
       "frecuencia": "Periódico",
       "ficha": "—",
-      "http_status": 200,
-      "estado_rastreo": "ok",
+      "http_status": 0,
+      "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Turismo LPA (Ayto)",
@@ -783,10 +813,10 @@
       "url": "https://turismolpa.com/recursos-humanos/",
       "frecuencia": "Periódico",
       "ficha": "—",
-      "http_status": 200,
-      "estado_rastreo": "ok",
+      "http_status": 0,
+      "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "ULPGC (Funcionario TL)",
@@ -797,7 +827,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "ULPGC (Pers. Laboral Fijo)",
@@ -808,7 +838,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Audiencia de Cuentas de Canarias",
@@ -816,10 +846,10 @@
       "url": "https://acuentascanarias.org/empleo-publico/",
       "frecuencia": "Periódico",
       "ficha": "—",
-      "http_status": 200,
-      "estado_rastreo": "ok",
+      "http_status": 0,
+      "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Puertos de Las Palmas",
@@ -830,7 +860,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Valora Gestión Tributaria",
@@ -841,7 +871,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "AEAT (Agencia Tributaria)",
@@ -851,8 +881,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Boletín Estatal (PAG)",
@@ -862,8 +892,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "ULPGC",
@@ -874,7 +904,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Gobierno de Canarias",
@@ -885,7 +915,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Consejo Insular de Aguas",
@@ -896,7 +926,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Ayuntamiento de Arucas",
@@ -907,7 +937,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Audiencia de Cuentas de Canarias · Lista de Empleo Técnicos de Auditoría (A1) · Audiencia de Cuentas",
@@ -915,10 +945,10 @@
       "url": "https://acuentascanarias.org/concurso-oposicion-para-la-constitucion-de-una-lista-de-empleo-especifica-para-el-nombramiento-de-personal-funcionario-interino-del-cuerpo-detecnicos-escala-de-tecnicos-de-auditoria-grupo-a-subgrup/",
       "frecuencia": "Diario",
       "ficha": "acc_a1_tecnicos_auditoria_lista",
-      "http_status": 200,
-      "estado_rastreo": "ok",
+      "http_status": 0,
+      "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria · A1 TAG · Cabildo de Gran Canaria (5 plazas · BOC 12-12-25)",
@@ -929,7 +959,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria · C1 Administrativo · Cabildo de Gran Canaria (11 plazas)",
@@ -940,7 +970,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Ayuntamiento de Santa Lucía de Tirajana · TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana",
@@ -948,10 +978,10 @@
       "url": "https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/",
       "frecuencia": "Diario",
       "ficha": "santaluciagc_a1_tag_7_plazas",
-      "http_status": 200,
-      "estado_rastreo": "ok",
+      "http_status": 0,
+      "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     },
     {
       "nombre": "Universidad de Las Palmas de Gran Canaria (ULPGC) · A1 LADE · Escala Técnica ULPGC (Económicas / Empresariales / ADE)",
@@ -962,7 +992,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-22T22:17:00Z"
+      "ultima_comprobacion": "2026-12-23T17:41:11Z"
     }
   ],
   "reglas_entrenamiento_url": "TRAINING_RULES.md"
