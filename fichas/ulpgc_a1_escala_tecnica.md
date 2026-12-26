@@ -23,7 +23,7 @@ keywords:
 - Escala Técnica
 - ADE
 - Económicas
-ultima_revision: '2026-12-24'
+ultima_revision: '2026-12-26'
 ---
 
 ## Descripción del proceso
@@ -34,6 +34,7 @@ Convocatoria de acceso libre (concurso-oposición, 2 plazas) de la Escala Técni
 - **Boletines de referencia**: BOC (nº 120 de 17/06/2026) / BOE
 
 ## Historial de hitos y publicaciones
+- **2026-12-04**: Publicada lista definitiva de admitidos y fecha de examen (BOC nº 244 de 04/12/2026)
 - **2026-12-04**: Publicación de la lista definitiva de admitidos/as y fecha de examen en el BOC nº 244 (04/12/2026)
 - **2026-12-04**: Lista definitiva de admitidos y fecha de examen publicada en el BOC nº 244
 - **2026-12-04**: Publicada lista definitiva de admitidos y fecha de examen en BOC nº 244 (04/12/2026)
