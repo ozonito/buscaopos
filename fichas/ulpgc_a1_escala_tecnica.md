@@ -26,6 +26,9 @@ keywords:
 - ADE
 - Económicas
 ultima_revision: '2026-12-27'
+fecha_examen: '2027-04-03'
+fecha_examen_manual: true
+hora_llamamiento: 09:00
 ---
 
 ## Descripción del proceso
