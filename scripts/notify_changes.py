@@ -69,7 +69,7 @@ def days_since(date_str: str, ref_date_str: str) -> int | None:
 
 
 STATE_FILE = ROOT_DIR / "data" / "scrape_state.json"
-EXAM_REMINDER_MILESTONES = (15, 7)
+EXAM_REMINDER_MILESTONES = (15, 7, 3)
 
 
 def build_gcal_url(p: dict[str, Any]) -> str:

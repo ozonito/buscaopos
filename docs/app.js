@@ -827,6 +827,49 @@ function renderExamsCalendar(items) {
       openModal(btn.getAttribute("data-cal-open"));
     });
   });
+
+  // Reseña en pequeño debajo del calendario para exámenes posteriores a los 3 meses mostrados
+  const beyondEl = document.getElementById("exams-beyond-note");
+  if (beyondEl) {
+    const windowEnd = new Date(baseYear, baseMonth + 3, 0);
+    const windowEndIso = toIsoDate(
+      windowEnd.getFullYear(),
+      windowEnd.getMonth(),
+      windowEnd.getDate()
+    );
+    const lastMonthLabel = `${MONTH_NAMES_ES[windowEnd.getMonth()]} ${windowEnd.getFullYear()}`;
+    const beyondItems = (items || [])
+      .filter((it) => it.info.fecha > windowEndIso)
+      .sort((a, b) => a.info.fecha.localeCompare(b.info.fecha));
+
+    if (!beyondItems.length) {
+      beyondEl.style.display = "none";
+      beyondEl.innerHTML = "";
+    } else {
+      beyondEl.style.display = "flex";
+      beyondEl.innerHTML =
+        `<span class="exams-beyond-label">📌 Más allá de ${escapeHtml(lastMonthLabel)}:</span>` +
+        beyondItems
+          .map((it) => {
+            const dt = parseIsoDate(it.info.fecha);
+            const shortDate = dt
+              ? `${dt.getDate()} ${MONTH_NAMES_ES[dt.getMonth()].slice(0, 3)} ${dt.getFullYear()}`
+              : formatDateEs(it.info.fecha);
+            return (
+              `<button type="button" class="exams-beyond-item" data-beyond-open="${escapeHtml(it.proceso.id)}" title="${escapeHtml(it.proceso.organismo)}">` +
+                `<span class="exams-beyond-date">${escapeHtml(shortDate)}</span>` +
+                `<span>${escapeHtml(it.proceso.titulo)}${it.info.hora ? " (" + escapeHtml(it.info.hora) + ")" : ""}</span>` +
+              `</button>`
+            );
+          })
+          .join("");
+      beyondEl.querySelectorAll("[data-beyond-open]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openModal(btn.getAttribute("data-beyond-open"));
+        });
+      });
+    }
+  }
 }
 
 function renderExamsPanel() {

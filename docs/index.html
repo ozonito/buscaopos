@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buscaopos · Panel de Seguimiento de Oposiciones</title>
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <header class="topbar">
@@ -57,7 +57,7 @@
       </div>
     </section>
 
-    <!-- Fechas de exámenes: calendario 3 meses + lista detallada -->
+    <!-- Fechas de exámenes: calendario 3 meses + reseña posteriores + lista detallada -->
     <section id="exams-panel" class="panel exams-panel" aria-label="Calendario y fechas de exámenes">
       <div class="panel-header">
         <div>
@@ -75,6 +75,7 @@
         </div>
       </div>
       <div id="exams-calendar" class="exams-calendar-grid"></div>
+      <div id="exams-beyond-note" class="exams-beyond-note" style="display:none;"></div>
       <div id="exams-list" class="exams-list"></div>
     </section>
 
@@ -397,6 +398,6 @@
     <p>Buscaopos · Seguimiento automatizado con GitHub Actions &amp; GitHub Pages · <a href="https://github.com/ozonito/buscaopos" target="_blank" rel="noopener">Repositorio</a></p>
   </footer>
 
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

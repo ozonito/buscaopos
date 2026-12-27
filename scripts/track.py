@@ -1201,6 +1201,11 @@ def generate_exams_ics(procesos: list[dict[str, Any]], out_path: Path) -> None:
                 "TRIGGER:-P7D",
                 f"DESCRIPTION:Faltan 7 días para el examen: {ics_esc(p.get('titulo', ''))}",
                 "END:VALARM",
+                "BEGIN:VALARM",
+                "ACTION:DISPLAY",
+                "TRIGGER:-P3D",
+                f"DESCRIPTION:Faltan 3 días para el examen: {ics_esc(p.get('titulo', ''))}",
+                "END:VALARM",
                 "END:VEVENT",
             ]
         )

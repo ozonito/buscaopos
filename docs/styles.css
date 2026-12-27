@@ -1044,6 +1044,52 @@ body {
   }
 }
 
+/* Reseña en pequeño debajo del calendario para exámenes más allá de los 3 meses mostrados */
+.exams-beyond-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.exams-beyond-label {
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.exams-beyond-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--text);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.16rem 0.55rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.exams-beyond-item:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.exams-beyond-date {
+  font-weight: 700;
+  color: var(--ok);
+}
+
+
 
 
 
