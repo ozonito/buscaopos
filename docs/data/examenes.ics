@@ -6,7 +6,7 @@ X-WR-CALNAME:Buscaopos · Exámenes Oposiciones
 X-WR-TIMEZONE:Atlantic/Canary
 BEGIN:VEVENT
 UID:gobcan_atc_agentes_c1_2024-2026-12-21@buscaopos
-DTSTAMP:20261227T171731Z
+DTSTAMP:20261227T213730Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:📝 EXAMEN: Agentes de Tributos · ATC (OPE 2024\, 6 plazas)
@@ -21,10 +21,38 @@ ACTION:DISPLAY
 TRIGGER:-P7D
 DESCRIPTION:Faltan 7 días para el examen: Agentes de Tributos · ATC (OPE 2024\, 6 plazas)
 END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:Faltan 3 días para el examen: Agentes de Tributos · ATC (OPE 2024\, 6 plazas)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ulpgc_a1_escala_tecnica-2027-04-03@buscaopos
+DTSTAMP:20261227T213730Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:📝 EXAMEN: A1 LADE · Escala Técnica ULPGC (Económicas / Empresariales / ADE) (09:00)
+DESCRIPTION:Organismo: Universidad de Las Palmas de Gran Canaria (ULPGC)\nÚltimo trámite: Publicación en el BOC nº 244 de la Resolución de 20 de noviembre de 2026 con la lista definitiva de admitidos y excluidos\, designación del Tribunal y fecha del primer ejercicio\nWeb: https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade\nDocumento: https://www.ulpgc.es/sites/default/files/ArchivosULPGC/spersonal-pas/5_1_boc_res_lista_def_adm-excl_a1_economicas.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P15D
+DESCRIPTION:Faltan 15 días para el examen: A1 LADE · Escala Técnica ULPGC (Económicas / Empresariales / ADE)
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P7D
+DESCRIPTION:Faltan 7 días para el examen: A1 LADE · Escala Técnica ULPGC (Económicas / Empresariales / ADE)
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:Faltan 3 días para el examen: A1 LADE · Escala Técnica ULPGC (Económicas / Empresariales / ADE)
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:santaluciagc_a1_tag_7_plazas-2027-02-02@buscaopos
-DTSTAMP:20261227T171731Z
+DTSTAMP:20261227T213730Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 SUMMARY:📝 EXAMEN: TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana (10:00)
@@ -38,6 +66,11 @@ BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P7D
 DESCRIPTION:Faltan 7 días para el examen: TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:Faltan 3 días para el examen: TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana
 END:VALARM
 END:VEVENT
 END:VCALENDAR
