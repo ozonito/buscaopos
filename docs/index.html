@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buscaopos · Panel de Seguimiento de Oposiciones</title>
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <header class="topbar">
@@ -57,18 +57,24 @@
       </div>
     </section>
 
-    <!-- Fechas de exámenes (automáticas + edición manual prioritaria) -->
-    <section id="exams-panel" class="panel exams-panel" aria-label="Fechas de exámenes">
+    <!-- Fechas de exámenes: calendario 3 meses + lista detallada -->
+    <section id="exams-panel" class="panel exams-panel" aria-label="Calendario y fechas de exámenes">
       <div class="panel-header">
         <div>
-          <h2>📅 Próximas Fechas de Exámenes</h2>
-          <p class="muted" style="margin:0.2rem 0 0;">Detectadas automáticamente en las publicaciones oficiales; puedes añadir o cambiar cualquier fecha manualmente.</p>
+          <h2>📅 Calendario de Exámenes (3 meses)</h2>
+          <p class="muted" style="margin:0.2rem 0 0;">Mes actual a la izquierda y los dos meses siguientes a la derecha. Haz clic en un día marcado para ver la ficha.</p>
         </div>
         <div class="exams-header-actions">
+          <div class="cal-nav-group">
+            <button id="cal-prev-btn" class="btn btn-outline btn-cal-nav" type="button" title="Mes anterior">◀</button>
+            <button id="cal-today-btn" class="btn btn-outline btn-cal-nav" type="button" title="Volver al mes actual">Hoy</button>
+            <button id="cal-next-btn" class="btn btn-outline btn-cal-nav" type="button" title="Mes siguiente">▶</button>
+          </div>
           <a class="btn btn-outline" href="data/examenes.ics" download="examenes-buscaopos.ics" title="Descargar calendario .ics">📆 .ics</a>
           <button id="open-exam-modal-btn" class="btn btn-primary" type="button">➕ Añadir / editar fecha</button>
         </div>
       </div>
+      <div id="exams-calendar" class="exams-calendar-grid"></div>
       <div id="exams-list" class="exams-list"></div>
     </section>
 
@@ -391,6 +397,6 @@
     <p>Buscaopos · Seguimiento automatizado con GitHub Actions &amp; GitHub Pages · <a href="https://github.com/ozonito/buscaopos" target="_blank" rel="noopener">Repositorio</a></p>
   </footer>
 
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

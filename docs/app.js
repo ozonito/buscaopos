@@ -695,6 +695,140 @@ function openModal(id) {
   modal.showModal();
 }
 
+let calendarMonthOffset = 0;
+
+const MONTH_NAMES_ES = [
+  "enero", "febrero", "marzo", "abril", "mayo", "junio",
+  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+];
+const WEEKDAYS_ES = ["L", "M", "X", "J", "V", "S", "D"];
+
+function toIsoDate(year, monthIdx, day) {
+  const mm = String(monthIdx + 1).padStart(2, "0");
+  const dd = String(day).padStart(2, "0");
+  return `${year}-${mm}-${dd}`;
+}
+
+function renderExamsCalendar(items) {
+  const calEl = document.getElementById("exams-calendar");
+  if (!calEl) return;
+
+  const examsByDate = new Map();
+  (items || []).forEach((it) => {
+    const key = it.info.fecha;
+    if (!examsByDate.has(key)) examsByDate.set(key, []);
+    examsByDate.get(key).push(it);
+  });
+
+  const now = new Date();
+  const todayIso = toIsoDate(now.getFullYear(), now.getMonth(), now.getDate());
+  const baseYear = now.getFullYear();
+  const baseMonth = now.getMonth() + calendarMonthOffset;
+
+  const monthsHtml = [0, 1, 2]
+    .map((offset) => {
+      const ref = new Date(baseYear, baseMonth + offset, 1);
+      const y = ref.getFullYear();
+      const m = ref.getMonth();
+      const isActualCurrentMonth = y === now.getFullYear() && m === now.getMonth();
+      const isLeftCard = offset === 0;
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      // Monday-first weekday index (0 = Mon .. 6 = Sun)
+      const firstWeekday = (ref.getDay() + 6) % 7;
+
+      const cells = [];
+      for (let i = 0; i < firstWeekday; i++) {
+        cells.push(`<span class="cal-day is-empty" aria-hidden="true"></span>`);
+      }
+
+      const monthExams = [];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = toIsoDate(y, m, d);
+        const dow = (firstWeekday + d - 1) % 7;
+        const dayExams = examsByDate.get(iso) || [];
+        const classes = ["cal-day"];
+        if (dow >= 5) classes.push("is-weekend");
+        if (iso === todayIso) classes.push("is-today");
+
+        if (dayExams.length) {
+          dayExams.forEach((ex) => monthExams.push({ day: d, ...ex }));
+          classes.push("has-exam");
+          const minDays = Math.min(...dayExams.map((x) => x.daysUntil));
+          if (minDays < 0) {
+            classes.push("is-exam-past");
+          } else if (minDays <= 15) {
+            classes.push("is-exam-soon");
+          } else {
+            classes.push("is-exam-future");
+          }
+          const tooltip = dayExams
+            .map(
+              (x) =>
+                `${x.proceso.titulo}${x.info.hora ? " (" + x.info.hora + ")" : ""} · ${x.proceso.organismo}`
+            )
+            .join(" | ");
+          const primaryId = dayExams[0].proceso.id;
+          cells.push(
+            `<button type="button" class="${classes.join(" ")}" data-cal-open="${escapeHtml(primaryId)}" title="${escapeHtml(tooltip)}">` +
+              `<span>${d}</span><span class="cal-exam-dot"></span>` +
+            `</button>`
+          );
+        } else {
+          cells.push(`<span class="${classes.join(" ")}">${d}</span>`);
+        }
+      }
+
+      const monthBadge = isActualCurrentMonth
+        ? `<span class="badge">Mes actual</span>`
+        : monthExams.length
+          ? `<span class="badge badge-ok">${monthExams.length} examen(es)</span>`
+          : "";
+
+      const legendHtml = monthExams.length
+        ? `<div class="cal-month-exams">${monthExams
+            .map((ex) => {
+              const cls =
+                ex.daysUntil < 0
+                  ? "cal-month-exam-item is-past"
+                  : ex.daysUntil <= 15
+                    ? "cal-month-exam-item is-soon"
+                    : "cal-month-exam-item";
+              return (
+                `<button type="button" class="${cls}" data-cal-open="${escapeHtml(ex.proceso.id)}">` +
+                  `<span class="cal-month-exam-day">${ex.day} ${MONTH_NAMES_ES[m].slice(0, 3)}</span>` +
+                  `<span>${escapeHtml(ex.proceso.titulo)}${ex.info.hora ? " (" + escapeHtml(ex.info.hora) + ")" : ""}</span>` +
+                `</button>`
+              );
+            })
+            .join("")}</div>`
+        : `<p class="cal-month-no-exams">Sin exámenes anunciados este mes</p>`;
+
+      return `
+        <div class="cal-month-card ${isLeftCard ? "is-current-month" : ""}">
+          <div class="cal-month-header">
+            <h3 class="cal-month-title">${MONTH_NAMES_ES[m]} ${y}</h3>
+            ${monthBadge}
+          </div>
+          <div class="cal-weekdays">
+            ${WEEKDAYS_ES.map((w) => `<span>${w}</span>`).join("")}
+          </div>
+          <div class="cal-days-grid">
+            ${cells.join("")}
+          </div>
+          ${legendHtml}
+        </div>
+      `;
+    })
+    .join("");
+
+  calEl.innerHTML = monthsHtml;
+  calEl.querySelectorAll("[data-cal-open]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openModal(btn.getAttribute("data-cal-open"));
+    });
+  });
+}
+
 function renderExamsPanel() {
   const el = document.getElementById("exams-list");
   if (!el || !dashboardData) return;
@@ -721,6 +855,8 @@ function renderExamsPanel() {
     if (!aPast) return a.daysUntil - b.daysUntil;
     return b.daysUntil - a.daysUntil;
   });
+
+  renderExamsCalendar(items);
 
   if (!items.length) {
     el.innerHTML = `<p class="muted" style="margin:0;">Sin fechas de examen detectadas automáticamente todavía. Pulsa <strong>➕ Añadir / editar fecha</strong> para registrar una fecha manualmente.</p>`;
@@ -1576,6 +1712,19 @@ async function init() {
   initExamEditModal();
   document.getElementById("modal-close").addEventListener("click", () => {
     document.getElementById("process-modal").close();
+  });
+
+  document.getElementById("cal-prev-btn")?.addEventListener("click", () => {
+    calendarMonthOffset -= 1;
+    renderExamsPanel();
+  });
+  document.getElementById("cal-today-btn")?.addEventListener("click", () => {
+    calendarMonthOffset = 0;
+    renderExamsPanel();
+  });
+  document.getElementById("cal-next-btn")?.addEventListener("click", () => {
+    calendarMonthOffset += 1;
+    renderExamsPanel();
   });
 
   document.getElementById("toggle-show-bajas")?.addEventListener("click", () => {
