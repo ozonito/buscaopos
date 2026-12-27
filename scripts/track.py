@@ -419,11 +419,18 @@ def extract_text_from_html(html_bytes: bytes, base_url: str) -> tuple[str, list[
 
 
 def extract_text_from_pdf(pdf_bytes: bytes, max_pages: int = 12) -> str:
-    """Extrae texto de un PDF usando pypdf."""
+    """Extrae texto de un PDF usando pypdf (si es largo, lee primeras y últimas páginas para no perder Anexos finales)."""
     try:
         reader = PdfReader(io.BytesIO(pdf_bytes))
+        pages = reader.pages
+        if len(pages) > max_pages:
+            head_n = max(4, max_pages // 2)
+            tail_n = max(4, max_pages - head_n)
+            selected = list(pages[:head_n]) + list(pages[-tail_n:])
+        else:
+            selected = list(pages)
         chunks = []
-        for page in reader.pages[:max_pages]:
+        for page in selected:
             txt = page.extract_text() or ""
             if txt.strip():
                 chunks.append(txt)
