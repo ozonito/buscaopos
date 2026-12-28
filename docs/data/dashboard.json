@@ -58,7 +58,7 @@
     "playwright_usado": []
   },
   "resumen": {
-    "total_procesos": 14,
+    "total_procesos": 15,
     "total_fuentes": 29,
     "fuentes_ok": 21,
     "novedades_recientes": 0
@@ -342,6 +342,43 @@
         "2026-11-09: Publicado en el BOP el listado definitivo de admitidos y excluidos, designación del Tribunal Calificador y fecha de examen."
       ],
       "situacion_actual": "Conforme al último documento del 09/11/2026, ya se ha publicado la lista definitiva de admitidos/excluidos, el Tribunal Calificador y la fecha del ejercicio."
+    },
+    {
+      "id": "cabildo_de_gran_canaria_c2_c2_b_o_p_27_11_2026",
+      "archivo": "fichas/cabildo_de_gran_canaria_c2_c2_b_o_p_27_11_2026.md",
+      "titulo": "C2 (B.O.P. 27-11-2026) · Cabildo de Gran Canaria",
+      "administracion": "Cabildo de Gran Canaria",
+      "nivel_prioridad": 2,
+      "organismo": "Cabildo de Gran Canaria",
+      "cuerpo": "C2 (B.O.P. 27-11-2026)",
+      "grupo": "C2",
+      "sistema": "Proceso selectivo",
+      "estado": "A la espera de nuevas publicaciones en la web oficial",
+      "ultimo_tramite": "A la espera de nuevas publicaciones en la web oficial",
+      "siguiente_paso": "Esperar próxima publicación oficial en el portal o boletín",
+      "url_portal": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=11859689",
+      "ultimo_documento_url": "",
+      "ultimo_documento_titulo": "",
+      "ultimo_documento_fecha": "",
+      "fecha_examen": "",
+      "hora_llamamiento": "",
+      "fecha_examen_manual": false,
+      "fecha_examen_auto": "",
+      "fecha_examen_nota": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
+      "motivo_baja": "",
+      "keywords": [
+        "Cabildo de Gran Canaria",
+        "C2 (B.O.P. 27-11-2026)",
+        "C2"
+      ],
+      "ultima_revision": "2026-12-28",
+      "descripcion": "Proceso selectivo para C2 (B.O.P. 27-11-2026) (C2) convocado por Cabildo de Gran Canaria.",
+      "historial": [
+        "2026-12-28: Alta solicitada desde el dashboard."
+      ],
+      "situacion_actual": "Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados."
     },
     {
       "id": "consejo_insular_de_aguas_c1_personal_laboral_plazas_vacantes",

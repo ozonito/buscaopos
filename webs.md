@@ -37,6 +37,8 @@ Este archivo contiene el listado de páginas web y boletines oficiales que el bo
 
 | **Ayuntamiento de Arucas** | C1 3 Plazas BOP 149 14/12/2026 (C1) | https://arucas.sedelectronica.es/preview-document/b1f16ded-4886-4803-8fde-f65246f4b059/ | Diario | `ayuntamiento_de_arucas_c1_c1_3_plazas_bop_149_14_12_2026` |
 
+| **Cabildo de Gran Canaria** | C2 (B.O.P. 27-11-2026) (C2) | https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=11859689 | Diario | `cabildo_de_gran_canaria_c2_c2_b_o_p_27_11_2026` |
+
 ---
 
 ## 📝 Instrucciones para Añadir Nuevos Organismos
