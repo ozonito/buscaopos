@@ -1,6 +1,6 @@
 {
-  "ultima_actualizacion": "2026-12-27T21:31:12Z",
-  "fecha_legible": "2026-12-27",
+  "ultima_actualizacion": "2026-12-28T21:15:50Z",
+  "fecha_legible": "2026-12-28",
   "ia_activa": true,
   "salud": {
     "ia_estado": "ok",
@@ -659,8 +659,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "AFT · Administración Tributaria y Financiera",
@@ -671,7 +671,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08 (próxima en 11d)"
+      "ultima_comprobacion": "2026-12-08 (próxima en 10d)"
     },
     {
       "nombre": "ATC · Agentes de Tributos (OPE 2024)",
@@ -681,8 +681,8 @@
       "ficha": "gobcan_atc_agentes_c1_2024",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "ATC · Gestores Tributarios (OPE 2024)",
@@ -692,8 +692,8 @@
       "ficha": "gobcan_atc_gestores_a2_2024",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Boletín Oficial de la Provincia (BOP)",
@@ -704,7 +704,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria",
@@ -715,7 +715,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria (Tablón)",
@@ -726,7 +726,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Autoridad Única del Transporte de Gran Canaria",
@@ -737,7 +737,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08 (próxima en 11d)"
+      "ultima_comprobacion": "2026-12-08 (próxima en 10d)"
     },
     {
       "nombre": "Ayuntamiento de Las Palmas de Gran Canaria",
@@ -747,8 +747,8 @@
       "ficha": "—",
       "http_status": 200,
       "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Ayuntamiento de San Bartolomé de Tirajana",
@@ -759,7 +759,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Ayuntamiento de Teror",
@@ -770,7 +770,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Ayuntamiento de Santa Lucía",
@@ -781,7 +781,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Turismo LPA (Ayto)",
@@ -792,7 +792,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "ULPGC (Funcionario TL)",
@@ -803,7 +803,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "ULPGC (Pers. Laboral Fijo)",
@@ -814,7 +814,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Audiencia de Cuentas de Canarias",
@@ -825,7 +825,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Puertos de Las Palmas",
@@ -836,7 +836,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Valora Gestión Tributaria",
@@ -847,7 +847,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "AEAT (Agencia Tributaria)",
@@ -858,7 +858,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Boletín Estatal (PAG)",
@@ -869,7 +869,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "ULPGC",
@@ -880,7 +880,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Gobierno de Canarias",
@@ -891,7 +891,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Consejo Insular de Aguas",
@@ -902,7 +902,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Ayuntamiento de Arucas",
@@ -913,7 +913,7 @@
       "http_status": 0,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Audiencia de Cuentas de Canarias · Lista de Empleo Técnicos de Auditoría (A1) · Audiencia de Cuentas",
@@ -924,7 +924,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria · A1 TAG · Cabildo de Gran Canaria (5 plazas · BOC 12-12-25)",
@@ -935,7 +935,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Cabildo de Gran Canaria · C1 Administrativo · Cabildo de Gran Canaria (11 plazas)",
@@ -946,7 +946,7 @@
       "http_status": 403,
       "estado_rastreo": "error",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Ayuntamiento de Santa Lucía de Tirajana · TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana",
@@ -957,7 +957,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     },
     {
       "nombre": "Universidad de Las Palmas de Gran Canaria (ULPGC) · A1 LADE · Escala Técnica ULPGC (Económicas / Empresariales / ADE)",
@@ -968,7 +968,7 @@
       "http_status": 200,
       "estado_rastreo": "ok",
       "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-27T21:31:12Z"
+      "ultima_comprobacion": "2026-12-28T21:15:50Z"
     }
   ],
   "reglas_entrenamiento_url": "TRAINING_RULES.md"
