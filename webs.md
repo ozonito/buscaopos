@@ -43,6 +43,8 @@ Este archivo contiene el listado de páginas web y boletines oficiales que el bo
 
 | **AEAT** | THAC (A2) | https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria/convocatorias-ofertas-empleo-publico-2026/cuerpo-tecnico-hacienda-turno-libre.html?faqId=2b8e2b6e77712a10VgnVCM100000dc381e0aRCRD | Diario | `aeat_a2_thac` |
 
+| **AEAT** | Agente Tributario AEAT (C1) | https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria/convocatorias-ofertas-empleo-publico-2026/cuerpo-gral-admvo-esp-agentes-libre.html | Diario | `aeat_c1_agente_tributario_aeat` |
+
 ---
 
 ## 📝 Instrucciones para Añadir Nuevos Organismos
