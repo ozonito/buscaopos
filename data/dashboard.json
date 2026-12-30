@@ -64,12 +64,49 @@
     "playwright_usado": []
   },
   "resumen": {
-    "total_procesos": 15,
+    "total_procesos": 16,
     "total_fuentes": 30,
     "fuentes_ok": 21,
     "novedades_recientes": 0
   },
   "procesos": [
+    {
+      "id": "agencia_tributaria_canaria_atc_a2_a2_gestor_tributario",
+      "archivo": "fichas/agencia_tributaria_canaria_atc_a2_a2_gestor_tributario.md",
+      "titulo": "A2 Gestor tributario · Agencia Tributaria Canaria (ATC)",
+      "administracion": "Agencia Tributaria Canaria (ATC)",
+      "nivel_prioridad": 0,
+      "organismo": "Agencia Tributaria Canaria (ATC)",
+      "cuerpo": "A2 Gestor tributario",
+      "grupo": "A2",
+      "sistema": "Proceso selectivo",
+      "estado": "A la espera de nuevas publicaciones en la web oficial",
+      "ultimo_tramite": "A la espera de nuevas publicaciones en la web oficial",
+      "siguiente_paso": "Esperar próxima publicación oficial en el portal o boletín",
+      "url_portal": "https://www3.gobiernodecanarias.org/tributos/atc/w/gestores-tributarios-grupo-a-subgrupo-a2-ope-2024?ida=136410625&prnt=992-1014-768-1656",
+      "ultimo_documento_url": "",
+      "ultimo_documento_titulo": "",
+      "ultimo_documento_fecha": "",
+      "fecha_examen": "",
+      "hora_llamamiento": "",
+      "fecha_examen_manual": false,
+      "fecha_examen_auto": "",
+      "fecha_examen_nota": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
+      "motivo_baja": "",
+      "keywords": [
+        "Agencia Tributaria Canaria (ATC)",
+        "A2 Gestor tributario",
+        "A2"
+      ],
+      "ultima_revision": "2026-12-30",
+      "descripcion": "Proceso selectivo para A2 Gestor tributario (A2) convocado por Agencia Tributaria Canaria (ATC).",
+      "historial": [
+        "2026-12-30: Alta solicitada desde el dashboard."
+      ],
+      "situacion_actual": "Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados."
+    },
     {
       "id": "gobcan_atc_agentes_c1_2024",
       "archivo": "fichas/gobcan_atc_agentes_c1_2024.md",
