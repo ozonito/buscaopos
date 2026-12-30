@@ -1168,6 +1168,86 @@ body {
   flex-shrink: 0;
 }
 
+/* Secciones diferenciadas por Cuerpo / Grupo (A1, A2, C1, C2) */
+.sections-stack {
+  gap: 2.25rem;
+}
+
+.group-section {
+  border-radius: 16px;
+  padding: 1.15rem 1.2rem 1.3rem;
+  border: 1.5px solid var(--border);
+  border-top-width: 5px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+.group-section .admin-group-header {
+  border-bottom: none;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1.15rem;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.group-section .admin-group-header h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.group-count-badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Grupo A1 — Azul eléctrico / Índigo */
+.group-a1 {
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.20) 0%, rgba(30, 58, 138, 0.10) 100%);
+  border-color: rgba(59, 130, 246, 0.50);
+  border-top-color: #3b82f6;
+}
+.group-a1 .admin-group-header {
+  background: linear-gradient(90deg, #1d4ed8, #2563eb);
+}
+
+/* Grupo A2 — Púrpura / Violeta */
+.group-a2 {
+  background: linear-gradient(180deg, rgba(147, 51, 234, 0.22) 0%, rgba(88, 28, 135, 0.11) 100%);
+  border-color: rgba(168, 85, 247, 0.52);
+  border-top-color: #a855f7;
+}
+.group-a2 .admin-group-header {
+  background: linear-gradient(90deg, #7e22ce, #9333ea);
+}
+
+/* Grupo C1 — Esmeralda / Verde intenso */
+.group-c1 {
+  background: linear-gradient(180deg, rgba(5, 150, 105, 0.22) 0%, rgba(6, 78, 59, 0.11) 100%);
+  border-color: rgba(16, 185, 129, 0.52);
+  border-top-color: #10b981;
+}
+.group-c1 .admin-group-header {
+  background: linear-gradient(90deg, #047857, #059669);
+}
+
+/* Grupo C2 — Ámbar / Naranja cálido */
+.group-c2 {
+  background: linear-gradient(180deg, rgba(217, 119, 6, 0.23) 0%, rgba(120, 53, 15, 0.12) 100%);
+  border-color: rgba(245, 158, 11, 0.56);
+  border-top-color: #f59e0b;
+}
+.group-c2 .admin-group-header {
+  background: linear-gradient(90deg, #b45309, #d97706);
+}
+
 
 
 

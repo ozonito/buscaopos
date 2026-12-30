@@ -531,11 +531,12 @@ function renderProcesos() {
       return String(a.titulo || "").localeCompare(String(b.titulo || ""), "es");
     });
     const meta = GROUP_SECTIONS[grp];
+    const grpClass = `group-${grp.toLowerCase()}`;
     html += `
-      <section class="admin-section">
+      <section class="admin-section group-section ${grpClass}">
         <div class="admin-group-header">
           <h2>${meta.icon} ${meta.label}</h2>
-          <span class="badge badge-muted">${items.length} proceso(s)</span>
+          <span class="group-count-badge">${items.length} proceso(s)</span>
         </div>
         <div class="cards-grid">
           ${items.map((p) => renderCard(p, map[p.id] !== false)).join("")}
