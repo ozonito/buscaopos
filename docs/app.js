@@ -8,10 +8,18 @@ const ADMIN_LEVELS = {
   4: { label: "4. Ayuntamientos y Otros", icon: "🏢" },
 };
 
+const GROUP_SECTIONS = {
+  A1: { label: "Grupo A1", icon: "🎓" },
+  A2: { label: "Grupo A2", icon: "📘" },
+  C1: { label: "Grupo C1", icon: "📋" },
+  C2: { label: "Grupo C2", icon: "📝" },
+};
+
 let dashboardData = null;
 let showBajas = false;
 let pendingBajaId = null;
 let editingTramiteId = null;
+let editingOffId = null;
 
 const DEFAULT_BAJA_CAUSA = "Suspenso · A la espera de lista de reserva";
 const SUGGESTED_BAJA_CAUSAS = [
@@ -26,6 +34,113 @@ const BAJA_CAUSAS_STORAGE_KEY = "buscaopos_baja_causas";
 const BAJA_MOTIVOS_STORAGE_KEY = "buscaopos_baja_motivos";
 const TRAMITE_OVERRIDES_STORAGE_KEY = "buscaopos_tramite_overrides";
 const EXAM_OVERRIDES_STORAGE_KEY = "buscaopos_exam_overrides";
+
+const DEFAULT_OFF_MOTIVO = "Pendiente de pagar la tasa";
+const SUGGESTED_OFF_MOTIVOS = [
+  "Pendiente de presentar instancia",
+  "Pendiente de subir documentación",
+  "Pendiente de decidir si me presento",
+  "En pausa temporal",
+];
+const OFF_STATE_STORAGE_KEY = "buscaopos_off_state";
+const OFF_MOTIVOS_STORAGE_KEY = "buscaopos_off_motivos";
+const OFF_MEMORIZED_STORAGE_KEY = "buscaopos_off_motivos_memorizados";
+
+function getOffStateMap() {
+  try {
+    return JSON.parse(localStorage.getItem(OFF_STATE_STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function setOffState(id, isOff) {
+  const map = getOffStateMap();
+  map[id] = Boolean(isOff);
+  localStorage.setItem(OFF_STATE_STORAGE_KEY, JSON.stringify(map));
+}
+
+function getOffMotivosMap() {
+  try {
+    return JSON.parse(localStorage.getItem(OFF_MOTIVOS_STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function setOffMotivo(id, motivo) {
+  const map = getOffMotivosMap();
+  map[id] = String(motivo || "").trim() || DEFAULT_OFF_MOTIVO;
+  localStorage.setItem(OFF_MOTIVOS_STORAGE_KEY, JSON.stringify(map));
+}
+
+function getMemorizedOffMotivos() {
+  let saved = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem(OFF_MEMORIZED_STORAGE_KEY) || "[]");
+    if (Array.isArray(raw)) saved = raw;
+  } catch {
+    saved = [];
+  }
+  const result = [DEFAULT_OFF_MOTIVO];
+  const seen = new Set([DEFAULT_OFF_MOTIVO.toLowerCase()]);
+  saved.forEach((m) => {
+    const clean = String(m || "").trim();
+    if (clean && !seen.has(clean.toLowerCase())) {
+      seen.add(clean.toLowerCase());
+      result.push(clean);
+    }
+  });
+  return result;
+}
+
+function memorizeOffMotivo(motivo) {
+  const clean = String(motivo || "").trim();
+  if (!clean) return;
+  const current = getMemorizedOffMotivos();
+  if (current.some((m) => m.toLowerCase() === clean.toLowerCase())) return;
+  const customOnly = current.slice(1);
+  customOnly.push(clean);
+  localStorage.setItem(OFF_MEMORIZED_STORAGE_KEY, JSON.stringify(customOnly));
+}
+
+function getEffectiveOffInfo(p) {
+  const stateMap = getOffStateMap();
+  const motivosMap = getOffMotivosMap();
+  const hasLocalState = Object.prototype.hasOwnProperty.call(stateMap, p.id);
+  const isOff = hasLocalState ? Boolean(stateMap[p.id]) : Boolean(p.off_pausa);
+  const motivo = motivosMap[p.id] || p.motivo_off || DEFAULT_OFF_MOTIVO;
+  return { isOff, motivo };
+}
+
+function getPrimaryGrupo(p) {
+  const g = String(p.grupo || "").toUpperCase();
+  if (g.includes("A1")) return "A1";
+  if (g.includes("A2")) return "A2";
+  if (g.includes("C1")) return "C1";
+  if (g.includes("C2")) return "C2";
+  return "C2";
+}
+
+function matchesOrganismoFilter(p, filterVal) {
+  if (filterVal === "all") return true;
+  const hay = `${p.organismo || ""} ${p.administracion || ""}`.toLowerCase();
+  if (filterVal === "aeat") return hay.includes("agencia estatal") || hay.includes("aeat");
+  if (filterVal === "atc") return hay.includes("agencia tributaria canaria") || hay.includes("(atc)");
+  if (filterVal === "gobcan") return hay.includes("gobierno de canarias") && !hay.includes("agencia tributaria");
+  if (filterVal === "cabildo") return hay.includes("cabildo") || hay.includes("consejo insular") || hay.includes("autgc") || hay.includes("transporte");
+  if (filterVal === "ulpgc") return hay.includes("ulpgc") || hay.includes("universidad de las palmas");
+  if (filterVal === "otros") {
+    return (
+      !matchesOrganismoFilter(p, "aeat") &&
+      !matchesOrganismoFilter(p, "atc") &&
+      !matchesOrganismoFilter(p, "gobcan") &&
+      !matchesOrganismoFilter(p, "cabildo") &&
+      !matchesOrganismoFilter(p, "ulpgc")
+    );
+  }
+  return true;
+}
 
 const COMMON_TRAMITE_STAGES = [
   {
@@ -381,8 +496,8 @@ function renderProcesos() {
     const isIncurso = map[p.id] !== false;
     const hasReserva = hasListaReservaPublicada(p);
     if (!isIncurso && !hasReserva && !showBajas) return false;
-    if (adminFilter !== "all" && String(p.nivel_prioridad) !== adminFilter) return false;
-    if (grupoFilter !== "all" && !String(p.grupo).toUpperCase().includes(grupoFilter)) return false;
+    if (!matchesOrganismoFilter(p, adminFilter)) return false;
+    if (grupoFilter !== "all" && getPrimaryGrupo(p) !== grupoFilter) return false;
     if (search) {
       const hay = `${p.titulo} ${p.organismo} ${p.cuerpo} ${p.grupo} ${p.estado} ${p.situacion_actual}`.toLowerCase();
       if (!hay.includes(search)) return false;
@@ -399,20 +514,23 @@ function renderProcesos() {
     return;
   }
 
-  // Group strictly by priority level 0 (ATC) -> 1 -> 2 -> 3 -> 4
-  const grouped = { 0: [], 1: [], 2: [], 3: [], 4: [] };
+  // Ordenar estrictamente por cuerpo/grupo: A1 -> A2 -> C1 -> C2
+  const grouped = { A1: [], A2: [], C1: [], C2: [] };
   filtered.forEach((p) => {
-    const lvl = Object.prototype.hasOwnProperty.call(grouped, p.nivel_prioridad)
-      ? p.nivel_prioridad
-      : 4;
-    grouped[lvl].push(p);
+    const grp = getPrimaryGrupo(p);
+    grouped[grp].push(p);
   });
 
   let html = "";
-  [0, 1, 2, 3, 4].forEach((lvl) => {
-    const items = grouped[lvl];
+  ["A1", "A2", "C1", "C2"].forEach((grp) => {
+    const items = grouped[grp];
     if (!items.length) return;
-    const meta = ADMIN_LEVELS[lvl];
+    items.sort((a, b) => {
+      const orgCmp = String(a.organismo || "").localeCompare(String(b.organismo || ""), "es");
+      if (orgCmp !== 0) return orgCmp;
+      return String(a.titulo || "").localeCompare(String(b.titulo || ""), "es");
+    });
+    const meta = GROUP_SECTIONS[grp];
     html += `
       <section class="admin-section">
         <div class="admin-group-header">
@@ -458,6 +576,21 @@ function renderProcesos() {
       setIncursoState(id, true);
       clearBajaMotivo(id);
       renderProcesos();
+    });
+  });
+
+  container.querySelectorAll("[data-off-toggle]").forEach((input) => {
+    input.addEventListener("change", () => {
+      const id = input.getAttribute("data-off-toggle");
+      setOffState(id, input.checked);
+      renderProcesos();
+    });
+  });
+
+  container.querySelectorAll("[data-edit-off-reason]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openOffReasonModal(btn.getAttribute("data-edit-off-reason"));
     });
   });
 }
@@ -518,6 +651,7 @@ function renderCard(p, isIncurso = true) {
     ? `<span class="badge badge-ok">📋 Lista de reserva publicada</span>`
     : "";
   const ageInfo = getUpdateAgeInfo(p);
+  const offInfo = getEffectiveOffInfo(p);
   const errMap = getErrorSourcesMap();
   const portalErr = p.url_portal ? errMap.get(String(p.url_portal).replace(/\/+$/, "")) : null;
   const portalErrBadge = portalErr
@@ -535,10 +669,18 @@ function renderCard(p, isIncurso = true) {
   const cardClasses = [
     "process-card",
     isIncurso ? "" : "is-baja",
-    isIncurso && ageInfo.isRecent ? "is-recent-update" : "",
+    isIncurso && offInfo.isOff ? "is-off" : "",
+    isIncurso && !offInfo.isOff && ageInfo.isRecent ? "is-recent-update" : "",
   ]
     .filter(Boolean)
     .join(" ");
+
+  const offReasonBar = offInfo.isOff
+    ? `<button type="button" class="off-reason-bar" data-edit-off-reason="${escapeHtml(p.id)}" title="Haz clic para cambiar o añadir otro motivo de pausa">` +
+        `<span class="off-reason-text">⏸️ ${escapeHtml(offInfo.motivo)}</span>` +
+        `<span class="off-reason-edit">✏️</span>` +
+      `</button>`
+    : "";
 
   return `
     <article class="${cardClasses}">
@@ -591,6 +733,14 @@ function renderCard(p, isIncurso = true) {
           </span>
           <span>${isIncurso ? "Incurso" : "Baja"}</span>
         </label>
+        <label class="btn btn-outline off-btn" title="Poner en pausa (Off) en gris sin ocultar la ficha">
+          <span class="switch">
+            <input type="checkbox" data-off-toggle="${escapeHtml(p.id)}" ${offInfo.isOff ? "checked" : ""} />
+            <span class="slider slider-off"></span>
+          </span>
+          <span>Off</span>
+        </label>
+        ${offReasonBar}
       </div>
     </article>
   `;
@@ -1585,19 +1735,15 @@ function initNewProcessModal() {
   const form = document.getElementById("new-process-form");
   const orgSelect = document.getElementById("np-organismo");
   const orgOther = document.getElementById("np-organismo-otro");
-  const adminSelect = document.getElementById("np-admin");
   if (!modal || !openBtn || !form) return;
 
   orgSelect?.addEventListener("change", () => {
-    const selectedOpt = orgSelect.options[orgSelect.selectedIndex];
     if (orgSelect.value === "__otro__") {
       orgOther.style.display = "block";
       orgOther.required = true;
     } else {
       orgOther.style.display = "none";
       orgOther.required = false;
-      const mappedAdmin = selectedOpt?.getAttribute("data-admin");
-      if (mappedAdmin && adminSelect) adminSelect.value = mappedAdmin;
     }
   });
 
@@ -1608,7 +1754,10 @@ function initNewProcessModal() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const cuerpo = document.getElementById("np-cuerpo").value;
-    const [nivel, admin] = adminSelect.value.split("|");
+    const selectedOpt = orgSelect?.options[orgSelect.selectedIndex];
+    const mappedAdmin = (orgSelect?.value === "__otro__" ? null : selectedOpt?.getAttribute("data-admin"))
+      || "4|Ayuntamientos y Otros";
+    const [nivel, admin] = mappedAdmin.split("|");
     const organismo = orgSelect.value === "__otro__"
       ? orgOther.value.trim()
       : orgSelect.value.trim();
@@ -1747,12 +1896,128 @@ function initTramiteEditModal() {
   syncBtn?.addEventListener("click", () => saveCorrection(true));
 }
 
+function openOffReasonModal(id) {
+  const modal = document.getElementById("off-reason-modal");
+  const p = (dashboardData?.procesos || []).find((x) => x.id === id);
+  if (!modal || !p) return;
+
+  editingOffId = id;
+  const offInfo = getEffectiveOffInfo(p);
+  const currentMotivo = offInfo.motivo || DEFAULT_OFF_MOTIVO;
+
+  const subEl = document.getElementById("off-modal-subtitle");
+  const selectEl = document.getElementById("off-motivo-select");
+  const customWrap = document.getElementById("off-custom-wrap");
+  const customInput = document.getElementById("off-motivo-custom");
+  const sugWrap = document.getElementById("off-sugerencias-wrap");
+  const sugContainer = document.getElementById("off-sugerencias");
+
+  if (subEl) subEl.textContent = `${p.titulo} — ${p.organismo}`;
+
+  // Asegurar que el motivo actual esté memorizado si no es vacío
+  if (currentMotivo) memorizeOffMotivo(currentMotivo);
+  const memorized = getMemorizedOffMotivos();
+
+  if (selectEl) {
+    selectEl.innerHTML =
+      memorized
+        .map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`)
+        .join("") +
+      `<option value="__otro__">➕ Otro motivo (escribir y memorizar)...</option>`;
+    selectEl.value = memorized.includes(currentMotivo) ? currentMotivo : memorized[0];
+  }
+
+  if (customWrap) customWrap.style.display = "none";
+  if (customInput) {
+    customInput.value = "";
+    customInput.required = false;
+  }
+
+  const pendingSuggestions = SUGGESTED_OFF_MOTIVOS.filter(
+    (s) => !memorized.some((m) => m.toLowerCase() === s.toLowerCase())
+  );
+  if (sugWrap && sugContainer) {
+    if (pendingSuggestions.length) {
+      sugWrap.style.display = "block";
+      sugContainer.innerHTML = pendingSuggestions
+        .map(
+          (s) =>
+            `<button type="button" class="baja-chip" data-off-sug="${escapeHtml(s)}">+ ${escapeHtml(s)}</button>`
+        )
+        .join("");
+      sugContainer.querySelectorAll("[data-off-sug]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-off-sug");
+          if (!val) return;
+          memorizeOffMotivo(val);
+          setOffState(id, true);
+          setOffMotivo(id, val);
+          editingOffId = null;
+          modal.close();
+          renderProcesos();
+        });
+      });
+    } else {
+      sugWrap.style.display = "none";
+    }
+  }
+
+  modal.showModal();
+}
+
+function initOffReasonModal() {
+  const modal = document.getElementById("off-reason-modal");
+  const closeBtn = document.getElementById("off-modal-close");
+  const cancelBtn = document.getElementById("off-cancel-btn");
+  const form = document.getElementById("off-reason-form");
+  const selectEl = document.getElementById("off-motivo-select");
+  const customWrap = document.getElementById("off-custom-wrap");
+  const customInput = document.getElementById("off-motivo-custom");
+  if (!modal || !form) return;
+
+  const closeFlow = () => {
+    editingOffId = null;
+    modal.close();
+  };
+
+  closeBtn?.addEventListener("click", closeFlow);
+  cancelBtn?.addEventListener("click", closeFlow);
+
+  selectEl?.addEventListener("change", () => {
+    const isCustom = selectEl.value === "__otro__";
+    if (customWrap) customWrap.style.display = isCustom ? "flex" : "none";
+    if (customInput) {
+      customInput.required = isCustom;
+      if (isCustom) customInput.focus();
+    }
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!editingOffId) return;
+    let motivo = selectEl?.value || DEFAULT_OFF_MOTIVO;
+    if (motivo === "__otro__") {
+      motivo = (customInput?.value || "").trim();
+      if (!motivo) {
+        customInput?.focus();
+        return;
+      }
+      memorizeOffMotivo(motivo);
+    }
+    setOffState(editingOffId, true);
+    setOffMotivo(editingOffId, motivo);
+    closeFlow();
+    renderProcesos();
+  });
+}
+
 async function init() {
   initTheme();
   initNewProcessModal();
   initBajaConfirmModal();
   initTramiteEditModal();
   initExamEditModal();
+  initOffReasonModal();
   document.getElementById("modal-close").addEventListener("click", () => {
     document.getElementById("process-modal").close();
   });

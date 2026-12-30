@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buscaopos · Panel de Seguimiento de Oposiciones</title>
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <header class="topbar">
@@ -87,19 +87,21 @@
         class="input"
         placeholder="Buscar por organismo, cuerpo, grupo o situación..."
       />
-      <select id="filter-admin" class="select" aria-label="Filtrar por administración">
-        <option value="all">Todas las administraciones (por prioridad)</option>
-        <option value="0">🏦 Agencia Tributaria Canaria (ATC)</option>
-        <option value="1">1. Gobierno de Canarias</option>
-        <option value="2">2. Cabildo de Gran Canaria</option>
-        <option value="3">3. ULPGC</option>
-        <option value="4">4. Ayuntamientos y Otros</option>
-      </select>
       <select id="filter-grupo" class="select" aria-label="Filtrar por grupo">
-        <option value="all">Todos los grupos</option>
+        <option value="all">Todos los grupos (A1 → A2 → C1 → C2)</option>
         <option value="A1">Grupo A1</option>
         <option value="A2">Grupo A2</option>
         <option value="C1">Grupo C1</option>
+        <option value="C2">Grupo C2</option>
+      </select>
+      <select id="filter-admin" class="select" aria-label="Filtrar por organismo">
+        <option value="all">Todos los organismos</option>
+        <option value="aeat">Agencia Estatal de Administración Tributaria (AEAT)</option>
+        <option value="atc">Agencia Tributaria Canaria (ATC)</option>
+        <option value="gobcan">Gobierno de Canarias</option>
+        <option value="cabildo">Cabildo de Gran Canaria</option>
+        <option value="ulpgc">ULPGC</option>
+        <option value="otros">Ayuntamientos y Otros</option>
       </select>
       <button id="toggle-show-bajas" class="btn btn-outline" type="button" style="display:none;">👁️ Ver bajas (0)</button>
       <a id="sync-incurso-btn" class="btn btn-primary" target="_blank" rel="noopener" style="display:none;">📤 Sincronizar bajas (0)</a>
@@ -191,26 +193,19 @@
             </select>
           </div>
           <div class="form-field">
-            <label for="np-admin">Administración convocante</label>
-            <select id="np-admin" class="select" required>
-              <option value="0|Agencia Tributaria Canaria (ATC)">0. Agencia Tributaria Canaria (ATC)</option>
-              <option value="1|Gobierno de Canarias">1. Gobierno de Canarias</option>
-              <option value="2|Cabildo de Gran Canaria">2. Cabildo de Gran Canaria (y organismos dependientes)</option>
-              <option value="3|ULPGC">3. ULPGC (Universidad de Las Palmas de G.C.)</option>
-              <option value="4|Ayuntamientos y Otros">4. Ayuntamientos y Otros</option>
-            </select>
-          </div>
-          <div class="form-field">
             <label for="np-organismo">Organismo / Entidad concreta</label>
             <select id="np-organismo" class="select" required>
+              <option value="Agencia Estatal de Administración Tributaria (AEAT)" data-admin="0|Agencia Estatal de Administración Tributaria (AEAT)">Agencia Estatal de Administración Tributaria (AEAT)</option>
               <option value="Agencia Tributaria Canaria (ATC)" data-admin="0|Agencia Tributaria Canaria (ATC)">Agencia Tributaria Canaria (ATC)</option>
               <option value="Gobierno de Canarias · Dirección General de la Función Pública" data-admin="1|Gobierno de Canarias">Gobierno de Canarias · Dirección General de la Función Pública</option>
               <option value="Cabildo de Gran Canaria" data-admin="2|Cabildo de Gran Canaria">Cabildo de Gran Canaria</option>
               <option value="Autoridad Única del Transporte de Gran Canaria (AUTGC)" data-admin="2|Cabildo de Gran Canaria">Autoridad Única del Transporte de Gran Canaria (AUTGC)</option>
+              <option value="Consejo Insular de Aguas de Gran Canaria" data-admin="2|Cabildo de Gran Canaria">Consejo Insular de Aguas de Gran Canaria</option>
               <option value="Universidad de Las Palmas de Gran Canaria (ULPGC)" data-admin="3|ULPGC">Universidad de Las Palmas de Gran Canaria (ULPGC)</option>
               <option value="Ayuntamiento de Las Palmas de Gran Canaria" data-admin="4|Ayuntamientos y Otros">Ayuntamiento de Las Palmas de Gran Canaria</option>
               <option value="Ayuntamiento de Santa Lucía de Tirajana" data-admin="4|Ayuntamientos y Otros">Ayuntamiento de Santa Lucía de Tirajana</option>
               <option value="Ayuntamiento de San Bartolomé de Tirajana" data-admin="4|Ayuntamientos y Otros">Ayuntamiento de San Bartolomé de Tirajana</option>
+              <option value="Ayuntamiento de Arucas" data-admin="4|Ayuntamientos y Otros">Ayuntamiento de Arucas</option>
               <option value="Audiencia de Cuentas de Canarias" data-admin="4|Ayuntamientos y Otros">Audiencia de Cuentas de Canarias</option>
               <option value="__otro__">Otro organismo (escribir nombre)...</option>
             </select>
@@ -394,10 +389,53 @@
     </div>
   </dialog>
 
+  <!-- Modal para elegir o memorizar el motivo de pausa (Off) -->
+  <dialog id="off-reason-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-muted">Proceso en pausa (Off)</span>
+          <h2>⏸️ Motivo de pausa / pendiente</h2>
+          <p id="off-modal-subtitle" class="muted"></p>
+        </div>
+        <button id="off-modal-close" class="btn btn-icon" aria-label="Cerrar" type="button">✕</button>
+      </div>
+      <form id="off-reason-form" class="modal-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="off-motivo-select">Motivo</label>
+            <select id="off-motivo-select" class="select" required></select>
+          </div>
+
+          <div id="off-custom-wrap" class="form-field" style="display:none;">
+            <label for="off-motivo-custom">Escribe un nuevo motivo (se recordará para próximas veces)</label>
+            <input
+              id="off-motivo-custom"
+              class="input"
+              type="text"
+              placeholder="Ej.: Pendiente de presentar instancia, Pendiente de subir documentación..."
+              maxlength="120"
+            />
+          </div>
+
+          <div id="off-sugerencias-wrap" class="baja-suggestions-wrap">
+            <span class="baja-suggestions-label">💡 Motivos sugeridos (haz clic para usar y memorizar):</span>
+            <div id="off-sugerencias" class="baja-suggestions-chips"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="off-cancel-btn" class="btn btn-outline" type="button">Cancelar</button>
+          <button class="btn btn-primary" type="submit">💾 Guardar motivo</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
   <footer class="footer container">
     <p>Buscaopos · Seguimiento automatizado con GitHub Actions &amp; GitHub Pages · <a href="https://github.com/ozonito/buscaopos" target="_blank" rel="noopener">Repositorio</a></p>
   </footer>
 
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>

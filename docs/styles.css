@@ -1086,6 +1086,89 @@ body {
   color: var(--ok);
 }
 
+/* Estado Off (en pausa / pendiente de tasa): ficha completa visible en tonos grises claros */
+.process-card.is-off {
+  background: #2b323d;
+  border-color: #64748b;
+  filter: grayscale(0.85);
+  opacity: 0.78;
+}
+
+.process-card.is-off .situacion-box {
+  background: rgba(148, 163, 184, 0.14);
+  border-left-color: #94a3b8;
+}
+
+.process-card.is-off .situacion-box h4,
+.process-card.is-off .tramite-headline {
+  color: #cbd5e1;
+}
+
+.off-btn {
+  cursor: pointer;
+  user-select: none;
+  gap: 0.45rem;
+}
+
+.off-btn .switch {
+  width: 36px;
+  height: 20px;
+}
+
+.off-btn .slider:before {
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+}
+
+.off-btn input:checked + .slider:before {
+  transform: translateX(16px);
+}
+
+.off-btn input:checked + .slider-off {
+  background-color: #64748b;
+  border-color: #94a3b8;
+}
+
+.off-reason-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.36rem 0.65rem;
+  border-radius: 7px;
+  border: 1px dashed #94a3b8;
+  background: rgba(203, 213, 225, 0.12);
+  color: #e2e8f0;
+  font-size: 0.76rem;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.off-reason-bar:hover {
+  background: rgba(203, 213, 225, 0.22);
+  border-color: #cbd5e1;
+}
+
+.off-reason-text {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.off-reason-edit {
+  font-size: 0.72rem;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+
 
 
 

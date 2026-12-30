@@ -66,6 +66,8 @@ def rebuild_dashboard() -> None:
                 "solo_lista_reserva",
                 "lista_reserva_publicada",
                 "motivo_baja",
+                "off_pausa",
+                "motivo_off",
                 "keywords",
                 "ultima_revision",
                 "descripcion",
@@ -150,7 +152,9 @@ def handle_nuevo_proceso(title: str, body: str, today_str: str) -> str:
 
     nivel = 4
     admin = "Ayuntamientos y Otros"
-    if "Nivel 0" in admin_raw or "Agencia Tributaria Canaria" in admin_raw or "Agencia Tributaria Canaria" in organismo or "(ATC)" in organismo:
+    if "Agencia Estatal" in admin_raw or "Agencia Estatal" in organismo or "AEAT" in organismo.upper():
+        nivel, admin = 0, "Agencia Estatal de Administración Tributaria (AEAT)"
+    elif "Nivel 0" in admin_raw or "Agencia Tributaria Canaria" in admin_raw or "Agencia Tributaria Canaria" in organismo or "(ATC)" in organismo:
         nivel, admin = 0, "Agencia Tributaria Canaria (ATC)"
     elif "Nivel 1" in admin_raw or "Gobierno de Canarias" in admin_raw:
         nivel, admin = 1, "Gobierno de Canarias"
