@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-12-30T18:11:18Z",
+  "ultima_actualizacion": "2026-12-30T19:19:58Z",
   "fecha_legible": "2026-12-30",
   "ia_activa": true,
   "salud": {
@@ -7,105 +7,18 @@
     "ia_modelo": "gemini-2.5-flash",
     "fuentes_error": [
       {
-        "nombre": "Cabildo de Gran Canaria",
-        "url": "https://cabildo.grancanaria.com/ciu/empleo-publico",
-        "ficha": "cabildo_gc_procesos_vigilados",
-        "http_status": 403
-      },
-      {
-        "nombre": "Cabildo de Gran Canaria (Tablón)",
-        "url": "https://sede.grancanaria.com/tablon-de-anuncios",
-        "ficha": "cabildo_gc_procesos_vigilados",
-        "http_status": 403
-      },
-      {
         "nombre": "Ayuntamiento de San Bartolomé de Tirajana",
         "url": "https://www.maspalomas.com/oposicionesyempleo",
         "ficha": "—",
         "http_status": 0
-      },
-      {
-        "nombre": "Ayuntamiento de Teror",
-        "url": "https://teror.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/",
-        "ficha": "—",
-        "http_status": 0
-      },
-      {
-        "nombre": "Ayuntamiento de Santa Lucía",
-        "url": "https://www.santaluciagc.com/empleo_publico/convocatorias-para-cubrir-plazas-en-propiedad/",
-        "ficha": "—",
-        "http_status": 0
-      },
-      {
-        "nombre": "Turismo LPA (Ayto)",
-        "url": "https://turismolpa.com/recursos-humanos/",
-        "ficha": "—",
-        "http_status": 0
-      },
-      {
-        "nombre": "Audiencia de Cuentas de Canarias",
-        "url": "https://acuentascanarias.org/empleo-publico/",
-        "ficha": "—",
-        "http_status": 0
-      },
-      {
-        "nombre": "Puertos de Las Palmas",
-        "url": "https://www.palmasport.es/es/informacion-publica/ofertas-de-empleo/",
-        "ficha": "—",
-        "http_status": 0
-      },
-      {
-        "nombre": "Consejo Insular de Aguas",
-        "url": "https://consejoinsularaguasgrancanaria.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/",
-        "ficha": "consejo_insular_de_aguas_c1_personal_laboral_plazas_vacantes",
-        "http_status": 0
-      },
-      {
-        "nombre": "Ayuntamiento de Arucas",
-        "url": "https://arucas.sedelectronica.es/preview-document/b1f16ded-4886-4803-8fde-f65246f4b059/",
-        "ficha": "ayuntamiento_de_arucas_c1_c1_3_plazas_bop_149_14_12_2026",
-        "http_status": 0
-      },
-      {
-        "nombre": "Cabildo de Gran Canaria",
-        "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=11859689",
-        "ficha": "cabildo_de_gran_canaria_c2_c2_b_o_p_27_11_2026",
-        "http_status": 403
-      },
-      {
-        "nombre": "Audiencia de Cuentas de Canarias · Lista de Empleo Técnicos de Auditoría (A1) · Audiencia de Cuentas",
-        "url": "https://acuentascanarias.org/concurso-oposicion-para-la-constitucion-de-una-lista-de-empleo-especifica-para-el-nombramiento-de-personal-funcionario-interino-del-cuerpo-detecnicos-escala-de-tecnicos-de-auditoria-grupo-a-subgrup/",
-        "ficha": "acc_a1_tecnicos_auditoria_lista",
-        "http_status": 0
-      },
-      {
-        "nombre": "Cabildo de Gran Canaria · A1 TAG · Cabildo de Gran Canaria (5 plazas · BOC 12-12-25)",
-        "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=7406441",
-        "ficha": "cabildo_a1_tag_5_plazas",
-        "http_status": 403
-      },
-      {
-        "nombre": "Cabildo de Gran Canaria · C1 Administrativo · Cabildo de Gran Canaria (11 plazas)",
-        "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=3877323",
-        "ficha": "cabildo_c1_11_plazas",
-        "http_status": 403
-      },
-      {
-        "nombre": "Ayuntamiento de Santa Lucía de Tirajana · TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana",
-        "url": "https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/",
-        "ficha": "santaluciagc_a1_tag_7_plazas",
-        "http_status": 0
       }
     ],
-    "playwright_usado": [
-      "https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria/convocatorias-ofertas-empleo-publico-2026/cuerpo-tecnico-hacienda-turno-libre.html?faqId=2b8e2b6e77712a10VgnVCM100000dc381e0aRCRD",
-      "https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria/convocatorias-ofertas-empleo-publico-2026/cuerpo-gral-admvo-esp-agentes-libre.html"
-    ]
+    "playwright_usado": []
   },
   "resumen": {
     "total_procesos": 20,
-    "total_fuentes": 33,
-    "fuentes_ok": 18,
+    "total_fuentes": 34,
+    "fuentes_ok": 33,
     "novedades_recientes": 0
   },
   "procesos": [
@@ -962,372 +875,6 @@
     }
   ],
   "novedades": [],
-  "fuentes": [
-    {
-      "nombre": "Boletín Oficial de Canarias (BOC)",
-      "ambito": "Boletín Autonómico",
-      "url": "https://www.gobiernodecanarias.org/boc/",
-      "frecuencia": "Diario (Lunes a Viernes)",
-      "ficha": "—",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "AFT · Administración Tributaria y Financiera",
-      "ambito": "Funcionario TL (acceso libre)",
-      "url": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/ADMINISTRACION-TRIBUTARIA-Y-FINANCIERA-Turno-Libre/",
-      "frecuencia": "Mensual (Lista de reserva)",
-      "ficha": "gobcan_aft_a1_2026",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08 (próxima en 8d)"
-    },
-    {
-      "nombre": "ATC · Agentes de Tributos (OPE 2024)",
-      "ambito": "Subgrupo C1 (6 plazas)",
-      "url": "https://www3.gobiernodecanarias.org/tributos/atc/w/agentes-de-tributos-grupo-c-subgrupo-c1-ope-2024?ida=108891251&prnt=992-1014-768-1656",
-      "frecuencia": "Diario",
-      "ficha": "gobcan_atc_agentes_c1_2024",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "ATC · Gestores Tributarios (OPE 2024)",
-      "ambito": "Subgrupo A2 (18 plazas)",
-      "url": "https://www3.gobiernodecanarias.org/tributos/atc/w/gestores-tributarios-grupo-a-subgrupo-a2-ope-2024?ida=136410625&prnt=992-1014-768-1656",
-      "frecuencia": "Diario",
-      "ficha": "gobcan_atc_gestores_a2_2024",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Boletín Oficial de la Provincia (BOP)",
-      "ambito": "Boletín Provincial",
-      "url": "https://www.boplaspalmas.net/nbop2/index.php",
-      "frecuencia": "Lunes, Miércoles y Viernes",
-      "ficha": "—",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Cabildo de Gran Canaria",
-      "ambito": "Portal de Empleo Público",
-      "url": "https://cabildo.grancanaria.com/ciu/empleo-publico",
-      "frecuencia": "Periódico",
-      "ficha": "cabildo_gc_procesos_vigilados",
-      "http_status": 403,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Cabildo de Gran Canaria (Tablón)",
-      "ambito": "Tablón de Anuncios (Sede)",
-      "url": "https://sede.grancanaria.com/tablon-de-anuncios",
-      "frecuencia": "Diario",
-      "ficha": "cabildo_gc_procesos_vigilados",
-      "http_status": 403,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Autoridad Única del Transporte de Gran Canaria",
-      "ambito": "Técnico/a de Gestión Administrativa y Digital",
-      "url": "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0",
-      "frecuencia": "Mensual (Lista de reserva)",
-      "ficha": "autgc_tecnico_gestion_administrativa",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-08 (próxima en 8d)"
-    },
-    {
-      "nombre": "Ayuntamiento de Las Palmas de Gran Canaria",
-      "ambito": "Convocatorias en Curso",
-      "url": "https://www.laspalmasgc.es/es/ayuntamiento/empleo-publico/convocatorias-en-curso/",
-      "frecuencia": "Periódico",
-      "ficha": "—",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Ayuntamiento de San Bartolomé de Tirajana",
-      "ambito": "Portal de Empleo Público",
-      "url": "https://www.maspalomas.com/oposicionesyempleo",
-      "frecuencia": "Periódico",
-      "ficha": "—",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Ayuntamiento de Teror",
-      "ambito": "Funcionario TL",
-      "url": "https://teror.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/",
-      "frecuencia": "Periódico",
-      "ficha": "—",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Ayuntamiento de Santa Lucía",
-      "ambito": "Funcionario",
-      "url": "https://www.santaluciagc.com/empleo_publico/convocatorias-para-cubrir-plazas-en-propiedad/",
-      "frecuencia": "Periódico",
-      "ficha": "—",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Turismo LPA (Ayto)",
-      "ambito": "Laboral Fijo",
-      "url": "https://turismolpa.com/recursos-humanos/",
-      "frecuencia": "Periódico",
-      "ficha": "—",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "ULPGC (Funcionario TL)",
-      "ambito": "Funcionario TL",
-      "url": "https://www.ulpgc.es/spersonal-pas/convocatoriasdepromocioni",
-      "frecuencia": "Periódico",
-      "ficha": "ulpgc_a1_escala_tecnica",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "ULPGC (Pers. Laboral Fijo)",
-      "ambito": "Pers. Laboral Fijo",
-      "url": "https://www.ulpgc.es/spersonal-pas/personallaboralfijo",
-      "frecuencia": "Periódico",
-      "ficha": "—",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Audiencia de Cuentas de Canarias",
-      "ambito": "Convocatorias en Curso",
-      "url": "https://acuentascanarias.org/empleo-publico/",
-      "frecuencia": "Periódico",
-      "ficha": "—",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Puertos de Las Palmas",
-      "ambito": "Convocatorias en Curso",
-      "url": "https://www.palmasport.es/es/informacion-publica/ofertas-de-empleo/",
-      "frecuencia": "Periódico",
-      "ficha": "—",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Valora Gestión Tributaria",
-      "ambito": "Portal de Empleo Público",
-      "url": "https://www.valoragt.com/empleo",
-      "frecuencia": "Periódico",
-      "ficha": "—",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "AEAT (Agencia Tributaria)",
-      "ambito": "Estatal",
-      "url": "https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria.html",
-      "frecuencia": "Periódico",
-      "ficha": "—",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Boletín Estatal (PAG)",
-      "ambito": "Boletín Nacional / Recopilatorio",
-      "url": "https://administracion.gob.es/pag_Home/empleoPublico/boletin.html",
-      "frecuencia": "Semanal (Miércoles)",
-      "ficha": "—",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "ULPGC",
-      "ambito": "C1 ULPGC 40 Plazas (C1)",
-      "url": "https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026",
-      "frecuencia": "Diario",
-      "ficha": "ulpgc_c1_c1_ulpgc_40_plazas",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Gobierno de Canarias",
-      "ambito": "C1 Gobcan (C1)",
-      "url": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/CUERPO-ADMINISTRATIVO-Turno-Libre-00001/",
-      "frecuencia": "Diario",
-      "ficha": "gobierno_de_canarias_c1_c1_gobcan",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Consejo Insular de Aguas",
-      "ambito": "Personal Laboral (Plazas Vacantes) (C1)",
-      "url": "https://consejoinsularaguasgrancanaria.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/",
-      "frecuencia": "Diario",
-      "ficha": "consejo_insular_de_aguas_c1_personal_laboral_plazas_vacantes",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Ayuntamiento de Arucas",
-      "ambito": "C1 3 Plazas BOP 149 14/12/2026 (C1)",
-      "url": "https://arucas.sedelectronica.es/preview-document/b1f16ded-4886-4803-8fde-f65246f4b059/",
-      "frecuencia": "Diario",
-      "ficha": "ayuntamiento_de_arucas_c1_c1_3_plazas_bop_149_14_12_2026",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Cabildo de Gran Canaria",
-      "ambito": "C2 (B.O.P. 27-11-2026) (C2)",
-      "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=11859689",
-      "frecuencia": "Diario",
-      "ficha": "cabildo_de_gran_canaria_c2_c2_b_o_p_27_11_2026",
-      "http_status": 403,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Agencia Tributaria Canaria (ATC)",
-      "ambito": "A1 Administrador Tributario (A1)",
-      "url": "https://www3.gobiernodecanarias.org/tributos/atc/w/administradores-tributarios-grupo-a-subgrupo-a1-ope-2023?ida=136410594&prnt=992-1014-768-1650",
-      "frecuencia": "Diario",
-      "ficha": "agencia_tributaria_canaria_atc_a1_a1_administrador_tributari",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "AEAT",
-      "ambito": "THAC (A2)",
-      "url": "https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria/convocatorias-ofertas-empleo-publico-2026/cuerpo-tecnico-hacienda-turno-libre.html?faqId=2b8e2b6e77712a10VgnVCM100000dc381e0aRCRD",
-      "frecuencia": "Diario",
-      "ficha": "aeat_a2_thac",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "AEAT",
-      "ambito": "Agente Tributario AEAT (C1)",
-      "url": "https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria/convocatorias-ofertas-empleo-publico-2026/cuerpo-gral-admvo-esp-agentes-libre.html",
-      "frecuencia": "Diario",
-      "ficha": "aeat_c1_agente_tributario_aeat",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Audiencia de Cuentas de Canarias · Lista de Empleo Técnicos de Auditoría (A1) · Audiencia de Cuentas",
-      "ambito": "Cuerpo de Técnicos · Escala de Técnicos de Auditoría (A1)",
-      "url": "https://acuentascanarias.org/concurso-oposicion-para-la-constitucion-de-una-lista-de-empleo-especifica-para-el-nombramiento-de-personal-funcionario-interino-del-cuerpo-detecnicos-escala-de-tecnicos-de-auditoria-grupo-a-subgrup/",
-      "frecuencia": "Diario",
-      "ficha": "acc_a1_tecnicos_auditoria_lista",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Cabildo de Gran Canaria · A1 TAG · Cabildo de Gran Canaria (5 plazas · BOC 12-12-25)",
-      "ambito": "Técnico/a de Administración General (TAG · Subgrupo A1)",
-      "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=7406441",
-      "frecuencia": "Diario",
-      "ficha": "cabildo_a1_tag_5_plazas",
-      "http_status": 403,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Cabildo de Gran Canaria · C1 Administrativo · Cabildo de Gran Canaria (11 plazas)",
-      "ambito": "Administrativo/a (Subgrupo C1)",
-      "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=3877323",
-      "frecuencia": "Diario",
-      "ficha": "cabildo_c1_11_plazas",
-      "http_status": 403,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Ayuntamiento de Santa Lucía de Tirajana · TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana",
-      "ambito": "Técnico/a de Administración General (Subgrupo A1)",
-      "url": "https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/",
-      "frecuencia": "Diario",
-      "ficha": "santaluciagc_a1_tag_7_plazas",
-      "http_status": 0,
-      "estado_rastreo": "error",
-      "cambio_detectado": false,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    },
-    {
-      "nombre": "Universidad de Las Palmas de Gran Canaria (ULPGC) · A1 LADE · Escala Técnica ULPGC (Económicas / Empresariales / ADE)",
-      "ambito": "Escala Técnica (Subgrupo A1 · Económicas, Empresariales o ADE)",
-      "url": "https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade",
-      "frecuencia": "Diario",
-      "ficha": "ulpgc_a1_escala_tecnica",
-      "http_status": 200,
-      "estado_rastreo": "ok",
-      "cambio_detectado": true,
-      "ultima_comprobacion": "2026-12-30T18:11:18Z"
-    }
-  ],
-  "reglas_entrenamiento_url": "TRAINING_RULES.md",
   "descartados_sospecha": [
     {
       "fecha": "2026-12-29",
@@ -1434,5 +981,382 @@
       "titulo_completo": "Convocatoria para la provisión, con carácter temporal, por motivos de urgente e inaplazable necesidad, por el sistema de comisión de servicios voluntaria del puesto de trabajo jefe de servicio de Tecnologías de la Información y las Comunicaciones, con código identificativo RPT STI-F-01",
       "url": "https://www.laspalmasgc.es/es/ayuntamiento/empleo-publico/convocatorias-en-curso/detalle/c98c8a1c-fa9f-11f0-91bd-3daa50cafcb0/"
     }
-  ]
+  ],
+  "fuentes": [
+    {
+      "nombre": "Boletín Oficial de Canarias (BOC)",
+      "ambito": "Boletín Autonómico",
+      "url": "https://www.gobiernodecanarias.org/boc/",
+      "frecuencia": "Diario (Lunes a Viernes)",
+      "ficha": "—",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "AFT · Administración Tributaria y Financiera",
+      "ambito": "Funcionario TL (acceso libre)",
+      "url": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/ADMINISTRACION-TRIBUTARIA-Y-FINANCIERA-Turno-Libre/",
+      "frecuencia": "Mensual (Lista de reserva)",
+      "ficha": "gobcan_aft_a1_2026",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-08 (próxima en 8d)"
+    },
+    {
+      "nombre": "ATC · Agentes de Tributos (OPE 2024)",
+      "ambito": "Subgrupo C1 (6 plazas)",
+      "url": "https://www3.gobiernodecanarias.org/tributos/atc/w/agentes-de-tributos-grupo-c-subgrupo-c1-ope-2024?ida=108891251&prnt=992-1014-768-1656",
+      "frecuencia": "Diario",
+      "ficha": "gobcan_atc_agentes_c1_2024",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "ATC · Gestores Tributarios (OPE 2024)",
+      "ambito": "Subgrupo A2 (18 plazas)",
+      "url": "https://www3.gobiernodecanarias.org/tributos/atc/w/gestores-tributarios-grupo-a-subgrupo-a2-ope-2024?ida=136410625&prnt=992-1014-768-1656",
+      "frecuencia": "Diario",
+      "ficha": "gobcan_atc_gestores_a2_2024",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Boletín Oficial de la Provincia (BOP)",
+      "ambito": "Boletín Provincial",
+      "url": "https://www.boplaspalmas.net/nbop2/index.php",
+      "frecuencia": "Lunes, Miércoles y Viernes",
+      "ficha": "—",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Cabildo de Gran Canaria",
+      "ambito": "Portal de Empleo Público",
+      "url": "https://cabildo.grancanaria.com/ciu/empleo-publico",
+      "frecuencia": "Periódico",
+      "ficha": "cabildo_gc_procesos_vigilados",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Cabildo de Gran Canaria (Tablón)",
+      "ambito": "Tablón de Anuncios (Sede)",
+      "url": "https://sede.grancanaria.com/tablon-de-anuncios",
+      "frecuencia": "Diario",
+      "ficha": "cabildo_gc_procesos_vigilados",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Autoridad Única del Transporte de Gran Canaria",
+      "ambito": "Técnico/a de Gestión Administrativa y Digital",
+      "url": "https://ferrocarrilesgrancanaria.sedelectronica.es/info.0",
+      "frecuencia": "Mensual (Lista de reserva)",
+      "ficha": "autgc_tecnico_gestion_administrativa",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-08 (próxima en 8d)"
+    },
+    {
+      "nombre": "Ayuntamiento de Las Palmas de Gran Canaria",
+      "ambito": "Convocatorias en Curso",
+      "url": "https://www.laspalmasgc.es/es/ayuntamiento/empleo-publico/convocatorias-en-curso/",
+      "frecuencia": "Periódico",
+      "ficha": "—",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Ayuntamiento de San Bartolomé de Tirajana",
+      "ambito": "Portal de Empleo Público",
+      "url": "https://www.maspalomas.com/oposicionesyempleo",
+      "frecuencia": "Periódico",
+      "ficha": "—",
+      "http_status": 0,
+      "estado_rastreo": "error",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Ayuntamiento de Teror",
+      "ambito": "Funcionario TL",
+      "url": "https://teror.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/",
+      "frecuencia": "Periódico",
+      "ficha": "—",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Ayuntamiento de Santa Lucía",
+      "ambito": "Funcionario",
+      "url": "https://www.santaluciagc.com/empleo_publico/convocatorias-para-cubrir-plazas-en-propiedad/",
+      "frecuencia": "Periódico",
+      "ficha": "—",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Turismo LPA (Ayto)",
+      "ambito": "Laboral Fijo",
+      "url": "https://turismolpa.com/recursos-humanos/",
+      "frecuencia": "Periódico",
+      "ficha": "—",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "ULPGC (Funcionario TL)",
+      "ambito": "Funcionario TL",
+      "url": "https://www.ulpgc.es/spersonal-pas/convocatoriasdepromocioni",
+      "frecuencia": "Periódico",
+      "ficha": "ulpgc_a1_escala_tecnica",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "ULPGC (Pers. Laboral Fijo)",
+      "ambito": "Pers. Laboral Fijo",
+      "url": "https://www.ulpgc.es/spersonal-pas/personallaboralfijo",
+      "frecuencia": "Periódico",
+      "ficha": "—",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Audiencia de Cuentas de Canarias",
+      "ambito": "Convocatorias en Curso",
+      "url": "https://acuentascanarias.org/empleo-publico/",
+      "frecuencia": "Periódico",
+      "ficha": "—",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Puertos de Las Palmas",
+      "ambito": "Convocatorias en Curso",
+      "url": "https://www.palmasport.es/es/informacion-publica/ofertas-de-empleo/",
+      "frecuencia": "Periódico",
+      "ficha": "—",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Valora Gestión Tributaria",
+      "ambito": "Portal de Empleo Público",
+      "url": "https://www.valoragt.com/empleo",
+      "frecuencia": "Periódico",
+      "ficha": "—",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "AEAT (Agencia Tributaria)",
+      "ambito": "Estatal",
+      "url": "https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria.html",
+      "frecuencia": "Periódico",
+      "ficha": "—",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Boletín Estatal (PAG)",
+      "ambito": "Boletín Nacional / Recopilatorio",
+      "url": "https://administracion.gob.es/pag_Home/empleoPublico/boletin.html",
+      "frecuencia": "Semanal (Miércoles)",
+      "ficha": "—",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "ULPGC",
+      "ambito": "C1 ULPGC 40 Plazas (C1)",
+      "url": "https://www.ulpgc.es/spersonal-pas/escala-administrativa-escala-c12026",
+      "frecuencia": "Diario",
+      "ficha": "ulpgc_c1_c1_ulpgc_40_plazas",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Gobierno de Canarias",
+      "ambito": "C1 Gobcan (C1)",
+      "url": "https://www.gobiernodecanarias.org/administracionespublicas/funcionpublica/acceso/convocatorias-en-curso/2026/Acceso_libre/ficha/CUERPO-ADMINISTRATIVO-Turno-Libre-00001/",
+      "frecuencia": "Diario",
+      "ficha": "gobierno_de_canarias_c1_c1_gobcan",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Consejo Insular de Aguas",
+      "ambito": "Personal Laboral (Plazas Vacantes) (C1)",
+      "url": "https://consejoinsularaguasgrancanaria.sedelectronica.es/board/9753e838-f59b-11de-b600-00237da12c6a/",
+      "frecuencia": "Diario",
+      "ficha": "consejo_insular_de_aguas_c1_personal_laboral_plazas_vacantes",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Ayuntamiento de Arucas",
+      "ambito": "C1 3 Plazas BOP 149 14/12/2026 (C1)",
+      "url": "https://arucas.sedelectronica.es/preview-document/b1f16ded-4886-4803-8fde-f65246f4b059/",
+      "frecuencia": "Diario",
+      "ficha": "ayuntamiento_de_arucas_c1_c1_3_plazas_bop_149_14_12_2026",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Cabildo de Gran Canaria",
+      "ambito": "C2 (B.O.P. 27-11-2026) (C2)",
+      "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=11859689",
+      "frecuencia": "Diario",
+      "ficha": "cabildo_de_gran_canaria_c2_c2_b_o_p_27_11_2026",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Agencia Tributaria Canaria (ATC)",
+      "ambito": "A1 Administrador Tributario (A1)",
+      "url": "https://www3.gobiernodecanarias.org/tributos/atc/w/administradores-tributarios-grupo-a-subgrupo-a1-ope-2023?ida=136410594&prnt=992-1014-768-1650",
+      "frecuencia": "Diario",
+      "ficha": "agencia_tributaria_canaria_atc_a1_a1_administrador_tributari",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "AEAT",
+      "ambito": "THAC (A2)",
+      "url": "https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria/convocatorias-ofertas-empleo-publico-2026/cuerpo-tecnico-hacienda-turno-libre.html?faqId=2b8e2b6e77712a10VgnVCM100000dc381e0aRCRD",
+      "frecuencia": "Diario",
+      "ficha": "aeat_a2_thac",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "AEAT",
+      "ambito": "Agente Tributario AEAT (C1)",
+      "url": "https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria/convocatorias-ofertas-empleo-publico-2026/cuerpo-gral-admvo-esp-agentes-libre.html",
+      "frecuencia": "Diario",
+      "ficha": "aeat_c1_agente_tributario_aeat",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "AGE",
+      "ambito": "Gestión de la Administración Civil (A2)",
+      "url": "https://sede.inap.gob.es/es/procedimientos-y-servicios/seleccion/procesos-selectivos-de-cuerpos-y-escalas-generales/cuerpo-de-gestion-de-la-administracion-civil-del-estado-ingreso-libre-convocatoria-2026",
+      "frecuencia": "Diario",
+      "ficha": "age_a2_gestion_de_la_administracion_civil",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Audiencia de Cuentas de Canarias · Lista de Empleo Técnicos de Auditoría (A1) · Audiencia de Cuentas",
+      "ambito": "Cuerpo de Técnicos · Escala de Técnicos de Auditoría (A1)",
+      "url": "https://acuentascanarias.org/concurso-oposicion-para-la-constitucion-de-una-lista-de-empleo-especifica-para-el-nombramiento-de-personal-funcionario-interino-del-cuerpo-detecnicos-escala-de-tecnicos-de-auditoria-grupo-a-subgrup/",
+      "frecuencia": "Diario",
+      "ficha": "acc_a1_tecnicos_auditoria_lista",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Cabildo de Gran Canaria · A1 TAG · Cabildo de Gran Canaria (5 plazas · BOC 12-12-25)",
+      "ambito": "Técnico/a de Administración General (TAG · Subgrupo A1)",
+      "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=7406441",
+      "frecuencia": "Diario",
+      "ficha": "cabildo_a1_tag_5_plazas",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Cabildo de Gran Canaria · C1 Administrativo · Cabildo de Gran Canaria (11 plazas)",
+      "ambito": "Administrativo/a (Subgrupo C1)",
+      "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=3877323",
+      "frecuencia": "Diario",
+      "ficha": "cabildo_c1_11_plazas",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Ayuntamiento de Santa Lucía de Tirajana · TAG 7 Plazas · Ayuntamiento de Santa Lucía de Tirajana",
+      "ambito": "Técnico/a de Administración General (Subgrupo A1)",
+      "url": "https://www.santaluciagc.com/empleo_publico/7-plazas-de-tecnico-de-administracion-general/",
+      "frecuencia": "Diario",
+      "ficha": "santaluciagc_a1_tag_7_plazas",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": false,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    },
+    {
+      "nombre": "Universidad de Las Palmas de Gran Canaria (ULPGC) · A1 LADE · Escala Técnica ULPGC (Económicas / Empresariales / ADE)",
+      "ambito": "Escala Técnica (Subgrupo A1 · Económicas, Empresariales o ADE)",
+      "url": "https://www.ulpgc.es/spersonal-pas/escala-tecnica-a1-titulacion-licenciatura-o-grado-economicas-empresariales-o-ade",
+      "frecuencia": "Diario",
+      "ficha": "ulpgc_a1_escala_tecnica",
+      "http_status": 200,
+      "estado_rastreo": "ok",
+      "cambio_detectado": true,
+      "ultima_comprobacion": "2026-12-30T19:19:58Z"
+    }
+  ],
+  "reglas_entrenamiento_url": "TRAINING_RULES.md"
 }
