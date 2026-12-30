@@ -1331,6 +1331,77 @@ body {
   line-height: 1.1;
 }
 
+/* Panel unificado y desplegable de Fuentes de Monitoreo y Salud del Rastreo */
+.monitoring-details {
+  padding: 0;
+  overflow: hidden;
+}
+
+.monitoring-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.95rem 1.15rem;
+  cursor: pointer;
+  user-select: none;
+  flex-wrap: wrap;
+  transition: background 0.15s;
+}
+
+.monitoring-summary::-webkit-details-marker {
+  display: none;
+}
+
+.monitoring-summary:hover {
+  background: rgba(51, 65, 85, 0.28);
+}
+
+.monitoring-summary-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.monitoring-summary-title h2 {
+  margin: 0;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.monitoring-summary-title h2::before {
+  content: "▸";
+  display: inline-block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transition: transform 0.18s ease;
+}
+
+.monitoring-details[open] .monitoring-summary-title h2::before {
+  transform: rotate(90deg);
+}
+
+.monitoring-summary-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.monitoring-body {
+  padding: 0 1.15rem 1.15rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.monitoring-body .health-banner {
+  margin-bottom: 1rem;
+}
+
 
 
 

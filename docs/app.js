@@ -610,13 +610,29 @@ function getErrorSourcesMap() {
 
 function renderHealthBanner(data) {
   const el = document.getElementById("health-banner");
-  if (!el) return;
+  const badgesEl = document.getElementById("monitoring-summary-badges");
   const salud = data.salud || {};
   const iaError = salud.ia_estado === "error";
+  const allFuentes = data.fuentes || [];
   const errSources = Array.isArray(salud.fuentes_error)
     ? salud.fuentes_error
-    : (data.fuentes || []).filter((f) => f.estado_rastreo !== "ok");
+    : allFuentes.filter((f) => f.estado_rastreo !== "ok");
+  const okCount = allFuentes.length - errSources.length;
 
+  if (badgesEl) {
+    const parts = [
+      `<span class="badge badge-ok">${okCount}/${allFuentes.length} OK</span>`,
+    ];
+    if (iaError) {
+      parts.push(`<span class="badge badge-err">❌ Error IA</span>`);
+    }
+    if (errSources.length) {
+      parts.push(`<span class="badge badge-err">⚠️ ${errSources.length} con aviso</span>`);
+    }
+    badgesEl.innerHTML = parts.join("");
+  }
+
+  if (!el) return;
   if (!iaError && !errSources.length) {
     el.style.display = "none";
     el.innerHTML = "";

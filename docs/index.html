@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buscaopos · Panel de Seguimiento de Oposiciones</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
   <header class="topbar">
@@ -146,30 +146,37 @@
       </div>
     </section>
 
-    <!-- Fuentes Monitoreadas -->
-    <section class="panel" aria-label="Fuentes monitoreadas">
-      <div class="panel-header">
-        <h2>🌐 Fuentes de Monitoreo Activas (<code>webs.md</code>)</h2>
-        <span class="muted">Comprobación automática diaria</span>
-      </div>
-      <div class="table-wrap">
-        <table class="sources-table">
-          <thead>
-            <tr>
-              <th>Organismo / Fuente</th>
-              <th>Ámbito</th>
-              <th>Frecuencia</th>
-              <th>Estado</th>
-              <th>Enlace</th>
-            </tr>
-          </thead>
-          <tbody id="fuentes-tbody"></tbody>
-        </table>
-      </div>
-    </section>
+    <!-- Panel unificado y plegable: Fuentes de Monitoreo + Salud del Rastreo -->
+    <details id="monitoring-panel" class="panel monitoring-details" aria-label="Fuentes de monitoreo y salud del rastreo">
+      <summary class="monitoring-summary">
+        <div class="monitoring-summary-title">
+          <h2>🌐 Fuentes de Monitoreo y Salud del Rastreo</h2>
+          <span class="muted" style="font-size:0.82rem;">Comprobación diaria (<code>webs.md</code>) · clic para desplegar</span>
+        </div>
+        <div id="monitoring-summary-badges" class="monitoring-summary-badges">
+          <span class="badge badge-muted">Cargando...</span>
+        </div>
+      </summary>
 
-    <!-- Alerta de salud del rastreo (IA o portales bloqueados/caídos) al final de la página -->
-    <section id="health-banner" class="health-banner" style="display:none;" aria-label="Alertas de salud del sistema"></section>
+      <div class="monitoring-body">
+        <div id="health-banner" class="health-banner" style="display:none;" aria-label="Alertas de salud del sistema"></div>
+
+        <div class="table-wrap">
+          <table class="sources-table">
+            <thead>
+              <tr>
+                <th>Organismo / Fuente</th>
+                <th>Ámbito</th>
+                <th>Frecuencia</th>
+                <th>Estado</th>
+                <th>Enlace</th>
+              </tr>
+            </thead>
+            <tbody id="fuentes-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
   </main>
 
   <!-- Modal de detalle de proceso -->
@@ -458,6 +465,6 @@
     <p>Buscaopos · Seguimiento automatizado con GitHub Actions &amp; GitHub Pages · <a href="https://github.com/ozonito/buscaopos" target="_blank" rel="noopener">Repositorio</a></p>
   </footer>
 
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>
