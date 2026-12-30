@@ -64,12 +64,49 @@
     "playwright_usado": []
   },
   "resumen": {
-    "total_procesos": 16,
+    "total_procesos": 17,
     "total_fuentes": 30,
     "fuentes_ok": 21,
     "novedades_recientes": 0
   },
   "procesos": [
+    {
+      "id": "agencia_tributaria_canaria_atc_a1_a1_administrador_tributari",
+      "archivo": "fichas/agencia_tributaria_canaria_atc_a1_a1_administrador_tributari.md",
+      "titulo": "A1 Administrador Tributario · Agencia Tributaria Canaria (ATC)",
+      "administracion": "Agencia Tributaria Canaria (ATC)",
+      "nivel_prioridad": 0,
+      "organismo": "Agencia Tributaria Canaria (ATC)",
+      "cuerpo": "A1 Administrador Tributario",
+      "grupo": "A1",
+      "sistema": "Proceso selectivo",
+      "estado": "A la espera de nuevas publicaciones en la web oficial",
+      "ultimo_tramite": "A la espera de nuevas publicaciones en la web oficial",
+      "siguiente_paso": "Esperar próxima publicación oficial en el portal o boletín",
+      "url_portal": "https://www3.gobiernodecanarias.org/tributos/atc/w/administradores-tributarios-grupo-a-subgrupo-a1-ope-2023?ida=136410594&prnt=992-1014-768-1650",
+      "ultimo_documento_url": "",
+      "ultimo_documento_titulo": "",
+      "ultimo_documento_fecha": "",
+      "fecha_examen": "",
+      "hora_llamamiento": "",
+      "fecha_examen_manual": false,
+      "fecha_examen_auto": "",
+      "fecha_examen_nota": "",
+      "solo_lista_reserva": false,
+      "lista_reserva_publicada": false,
+      "motivo_baja": "",
+      "keywords": [
+        "Agencia Tributaria Canaria (ATC)",
+        "A1 Administrador Tributario",
+        "A1"
+      ],
+      "ultima_revision": "2026-12-30",
+      "descripcion": "Proceso selectivo para A1 Administrador Tributario (A1) convocado por Agencia Tributaria Canaria (ATC).",
+      "historial": [
+        "2026-12-30: Alta solicitada desde el dashboard."
+      ],
+      "situacion_actual": "Proceso dado de alta y pendiente del próximo rastreo diario automático para analizar los documentos publicados."
+    },
     {
       "id": "agencia_tributaria_canaria_atc_a2_a2_gestor_tributario",
       "archivo": "fichas/agencia_tributaria_canaria_atc_a2_a2_gestor_tributario.md",

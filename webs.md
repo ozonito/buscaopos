@@ -39,6 +39,8 @@ Este archivo contiene el listado de páginas web y boletines oficiales que el bo
 
 | **Cabildo de Gran Canaria** | C2 (B.O.P. 27-11-2026) (C2) | https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=11859689 | Diario | `cabildo_de_gran_canaria_c2_c2_b_o_p_27_11_2026` |
 
+| **Agencia Tributaria Canaria (ATC)** | A1 Administrador Tributario (A1) | https://www3.gobiernodecanarias.org/tributos/atc/w/administradores-tributarios-grupo-a-subgrupo-a1-ope-2023?ida=136410594&prnt=992-1014-768-1650 | Diario | `agencia_tributaria_canaria_atc_a1_a1_administrador_tributari` |
+
 ---
 
 ## 📝 Instrucciones para Añadir Nuevos Organismos
