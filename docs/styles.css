@@ -1402,6 +1402,20 @@ body {
   margin-bottom: 1rem;
 }
 
+.card-report-btn {
+  grid-column: 1 / -1;
+  font-size: 0.77rem !important;
+  padding: 0.38rem 0.6rem !important;
+  color: var(--text-muted);
+  border-style: dashed;
+}
+
+.card-report-btn:hover {
+  color: var(--text);
+  border-style: solid;
+  border-color: var(--primary);
+}
+
 
 
 

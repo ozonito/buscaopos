@@ -467,9 +467,20 @@ function escapeHtml(str) {
 }
 
 function buildReportIssueUrl(proceso) {
+  const tramiteInfo = getEffectiveTramiteInfo(proceso);
   const title = encodeURIComponent(`[Entrenamiento] Ajuste en: ${proceso.titulo}`);
   const body = encodeURIComponent(
-    `### Proceso afectado\n- **ID**: \`${proceso.id}\`\n- **Organismo**: ${proceso.organismo}\n- **URL**: ${proceso.url_portal}\n\n### Fallo detectado o regla a entrenar\nDescribe qué ha fallado o qué debe tener en cuenta Buscaopos a partir de ahora:\n`
+    `### Proceso afectado\n` +
+    `- **ID**: \`${proceso.id}\`\n` +
+    `- **Organismo**: ${proceso.organismo}\n` +
+    `- **Grupo**: ${proceso.grupo || "—"}\n` +
+    `- **URL**: ${proceso.url_portal || "—"}\n` +
+    `- **Último trámite actual**: ${tramiteInfo.ultimo_tramite}\n` +
+    `- **Siguiente paso actual**: ${tramiteInfo.siguiente_paso}\n\n` +
+    `### Fallo detectado o cambio a aplicar\n` +
+    `*(Indica qué ha fallado o el nuevo estado/siguiente paso que quieres fijar)*:\n` +
+    `- **Último trámite vigente**: \n` +
+    `- **Siguiente paso previsto**: \n`
   );
   return `${REPO_URL}/issues/new?labels=training-feedback&title=${title}&body=${body}`;
 }
@@ -758,6 +769,13 @@ function renderCard(p, isIncurso = true) {
           <span>Off</span>
         </label>
         ${offReasonBar}
+        <a
+          class="btn btn-outline card-report-btn"
+          href="${escapeHtml(buildReportIssueUrl(p))}"
+          target="_blank"
+          rel="noopener"
+          title="Reportar fallo o entrenar este proceso con sus datos ya rellenos"
+        >🛠️ Reportar fallo / entrenar</a>
       </div>
     </article>
   `;

@@ -7,12 +7,9 @@ organismo: Agencia Tributaria Canaria (ATC)
 cuerpo: Agentes de Tributos (Subgrupo C1 · OPE 2024)
 grupo: C1
 sistema: Oposición / Turno Libre
-estado: Publicadas calificaciones definitivas del ejercicio único y convocada la prueba
-  voluntaria de idiomas
-ultimo_tramite: Publicación de la Resolución de calificaciones definitivas del ejercicio
-  único obligatorio, convocatoria e instrucciones para la prueba voluntaria de idiomas
-  (17/12/2026)
-siguiente_paso: Celebración de la prueba voluntaria de idiomas en la fecha convocada
+estado: Celebrada la prueba voluntaria de idiomas (21/12/2026); a la espera de calificaciones
+ultimo_tramite: Celebración de la prueba voluntaria de idiomas (21/12/2026)
+siguiente_paso: Publicación de las calificaciones de la prueba voluntaria de idiomas
 activo: true
 url_portal: https://www3.gobiernodecanarias.org/tributos/atc/w/agentes-de-tributos-grupo-c-subgrupo-c1-ope-2024?ida=108891251&prnt=992-1014-768-1656
 ultimo_documento_url: https://www3.gobiernodecanarias.org/tributos/atc/documents/65729/249149/CONVOCATORIA+PRUEBA+DE+IDIOMAS+FIRMADA.pdf/9932aa6e-3c95-31ef-6de6-487772aa5bac?t=1797512917776
@@ -24,7 +21,7 @@ keywords:
 - Agentes de Tributos
 - ATC
 - OPE 2024
-ultima_revision: '2026-12-17'
+ultima_revision: '2026-12-30'
 fecha_examen: '2026-12-21'
 ---
 
@@ -36,6 +33,7 @@ Convocatoria de 6 plazas de Agentes de Tributos (Grupo C, Subgrupo C1, OPE 2024)
 - **Boletín de referencia**: BOC
 
 ## Historial de hitos y publicaciones
+- **2026-12-21**: Celebrada la prueba voluntaria de idiomas
 - **2026-12-17**: Publicadas notas definitivas del ejercicio único y convocatoria de la prueba de idiomas del 21/12/2026
 - **2026-12-10**: Publicadas calificaciones provisionales del ejercicio único y abierto plazo de alegaciones del 10 al 14 de diciembre de 2026
 - **2026-12-08**: Comunicado prueba de idiomas (21/12/2026)
@@ -48,4 +46,4 @@ Convocatoria de 6 plazas de Agentes de Tributos (Grupo C, Subgrupo C1, OPE 2024)
 - **2026-06-01**: Publicada la convocatoria oficial en el BOC.
 
 ## Situación actual del proceso selectivo
-Tras concluir el plazo de alegaciones a las calificaciones provisionales, se han publicado las calificaciones definitivas del ejercicio único obligatorio de la Escala de Agentes de Tributos (C1, OPE 2024). Asimismo, se han dictado la convocatoria y las instrucciones para la realización de la prueba voluntaria de idiomas, fijada para el próximo 21 de diciembre de 2026.
+Tras publicarse las calificaciones definitivas del ejercicio único obligatorio y celebrarse la prueba voluntaria de idiomas el 21 de diciembre de 2026, el proceso se encuentra a la espera de la publicación de las calificaciones de dicha prueba voluntaria de idiomas.

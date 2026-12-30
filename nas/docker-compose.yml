@@ -1,0 +1,19 @@
+services:
+  buscaopos-runner:
+    image: myoung34/github-runner:latest
+    container_name: buscaopos-qnap-runner
+    restart: unless-stopped
+    environment:
+      REPO_URL: "https://github.com/ozonito/buscaopos"
+      RUNNER_NAME: "qnap-nas-buscaopos"
+      RUNNER_SCOPE: "repo"
+      LABELS: "qnap-nas,spain"
+      # Pega aquí un Personal Access Token (PAT) clásico con permiso 'repo'
+      # o un token temporal de registro desde Settings -> Actions -> Runners -> New self-hosted runner
+      ACCESS_TOKEN: "${GITHUB_PAT}"
+      RUNNER_WORKDIR: "/tmp/runner/work"
+    volumes:
+      - runner_data:/tmp/runner
+
+volumes:
+  runner_data:

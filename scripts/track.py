@@ -318,8 +318,19 @@ JS_RENDER_DOMAINS = (
 )
 
 
+_LAST_HOST_REQUEST: dict[str, float] = {}
+HOST_DELAY_SECONDS = float(os.environ.get("HOST_DELAY_SECONDS", "3.0"))
+
+
 def fetch_url(url: str, retries: int = 3) -> tuple[int, str, bytes]:
-    """Descarga una URL con reintentos ante fallos transitorios devolviendo (status, content_type, bytes)."""
+    """Descarga una URL con pausa cortés por dominio y reintentos ante fallos transitorios."""
+    host = (urlparse(url).netloc or "").lower()
+    if host and HOST_DELAY_SECONDS > 0:
+        elapsed = time.time() - _LAST_HOST_REQUEST.get(host, 0.0)
+        if elapsed < HOST_DELAY_SECONDS:
+            time.sleep(HOST_DELAY_SECONDS - elapsed)
+        _LAST_HOST_REQUEST[host] = time.time()
+
     last_status, last_ctype, last_content = 0, "", b""
     for attempt in range(retries):
         try:
