@@ -41,6 +41,8 @@ Este archivo contiene el listado de páginas web y boletines oficiales que el bo
 
 | **Agencia Tributaria Canaria (ATC)** | A1 Administrador Tributario (A1) | https://www3.gobiernodecanarias.org/tributos/atc/w/administradores-tributarios-grupo-a-subgrupo-a1-ope-2023?ida=136410594&prnt=992-1014-768-1650 | Diario | `agencia_tributaria_canaria_atc_a1_a1_administrador_tributari` |
 
+| **AEAT** | THAC (A2) | https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria/convocatorias-ofertas-empleo-publico-2026/cuerpo-tecnico-hacienda-turno-libre.html?faqId=2b8e2b6e77712a10VgnVCM100000dc381e0aRCRD | Diario | `aeat_a2_thac` |
+
 ---
 
 ## 📝 Instrucciones para Añadir Nuevos Organismos
