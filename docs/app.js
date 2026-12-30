@@ -1441,6 +1441,82 @@ function renderNovedades(novedades) {
   });
 }
 
+function summarizeDescartadoTitle(txt, maxLen = 160) {
+  let s = String(txt || "").replace(/\s+/g, " ").trim();
+  s = s.replace(
+    /^Secretar[ií]a General T[eé]cnica\.?-?\s*Resoluci[oó]n de\s+([^,]+),\s*por la que se\s*(?:dispone|ordena) la publicaci[oó]n del?\s+/i,
+    "Resolución SGT ($1): "
+  );
+  s = s.replace(
+    /^Direcci[oó]n General de ([^.\-]+?)\.?-?\s*Resoluci[oó]n de\s+([^,]+),\s*por la que se\s+/i,
+    "DG $1 ($2): "
+  );
+  s = s.replace(
+    /^RESOLUCI[OÓ]N de\s+([^,]+),\s*(?:de la Presidencia,\s*)?por la que se\s*(?:ordena|dispone) la publicaci[oó]n del?\s+/i,
+    "Resolución ($1): "
+  );
+  s = s.replace(
+    /^ANUNCIO de\s+([^,]+),\s*(?:por el que se|relativo a la)\s+/i,
+    "Anuncio ($1): "
+  );
+  if (s.length > maxLen) {
+    const cut = s.slice(0, maxLen);
+    const lastSpace = cut.lastIndexOf(" ");
+    s = (lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:-]+$/, "") + "…";
+  }
+  return s;
+}
+
+function renderDescartados(descartados) {
+  const section = document.getElementById("descartados-section");
+  const tbody = document.getElementById("descartados-tbody");
+  const countEl = document.getElementById("descartados-count");
+  if (!section || !tbody) return;
+
+  const list = Array.isArray(descartados) ? descartados : [];
+  if (!list.length) {
+    section.style.display = "none";
+    tbody.innerHTML = "";
+    return;
+  }
+
+  section.style.display = "block";
+  if (countEl) countEl.textContent = `${list.length} anuncio(s)`;
+
+  tbody.innerHTML = list
+    .map((item, idx) => {
+      const org = item.organismo || item.fuente || "Boletín Oficial";
+      const fullTitle = item.titulo_completo || item.titulo || "";
+      const shortTitle = summarizeDescartadoTitle(item.titulo || fullTitle, 160);
+      const url = item.url || "#";
+      return `
+        <tr>
+          <td class="descartado-org">${escapeHtml(org)}</td>
+          <td class="descartado-title-cell">
+            <div class="descartado-row-content">
+              <a class="descartado-link" href="${escapeHtml(url)}" target="_blank" rel="noopener" title="${escapeHtml(fullTitle)}">${escapeHtml(shortTitle)}</a>
+              <button type="button" class="btn btn-outline descartado-add-btn" data-desc-add="${idx}" title="Incorporar a mis fichas">➕</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  tbody.querySelectorAll("[data-desc-add]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-desc-add"));
+      const item = list[idx];
+      if (!item) return;
+      openNewProcessFromRadar({
+        fuente: item.organismo || item.fuente || "",
+        titulo: item.titulo || item.titulo_completo || "",
+        url: item.url || "",
+      });
+    });
+  });
+}
+
 function renderFuentes(fuentes) {
   const tbody = document.getElementById("fuentes-tbody");
   tbody.innerHTML = (fuentes || [])
@@ -2054,6 +2130,7 @@ async function init() {
     renderHealthBanner(dashboardData);
     renderProcesos();
     renderNovedades(dashboardData.novedades);
+    renderDescartados(dashboardData.descartados_sospecha);
     renderFuentes(dashboardData.fuentes);
   } catch (err) {
     document.getElementById("procesos-container").innerHTML =

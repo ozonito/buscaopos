@@ -1051,6 +1051,98 @@ def main() -> None:
         dedup_nov.append(n)
     dedup_nov = dedup_nov[:40]
 
+    # Candidatos descartados bajo sospecha (anuncios de boletines/portales descartados por el filtro
+    # pero mantenidos resumidos en el radar web para revisión rápida, sin columna de causa).
+    def _fix_mojibake(txt: str) -> str:
+        s = str(txt or "").strip()
+        if any(tok in s for tok in ("Ã¡", "Ã©", "Ã­", "Ã³", "Ãº", "Ã±", "Ã¼", "Âº", "Âª")):
+            try:
+                s = s.encode("latin-1").decode("utf-8")
+            except Exception:
+                pass
+        return re.sub(r"\s+", " ", s).strip()
+
+    def _summarize_descartado(txt: str, max_len: int = 165) -> str:
+        s = _fix_mojibake(txt)
+        # Simplificar encabezados administrativos muy largos
+        s = re.sub(
+            r"^Secretar[ií]a General T[eé]cnica\.?-?\s*Resoluci[oó]n de\s+([^,]+),\s*por la que se\s+",
+            r"Resolución SGT (\1): ",
+            s,
+            flags=re.IGNORECASE,
+        )
+        s = re.sub(
+            r"^Direcci[oó]n General de ([^.\-]+?)\.?-?\s*Resoluci[oó]n de\s+([^,]+),\s*por la que se\s+",
+            r"DG \1 (\2): ",
+            s,
+            flags=re.IGNORECASE,
+        )
+        s = re.sub(
+            r"^RESOLUCI[OÓ]N de\s+([^,]+),\s*(?:de la Presidencia,\s*)?por la que se\s+",
+            r"Resolución (\1): ",
+            s,
+            flags=re.IGNORECASE,
+        )
+        s = re.sub(
+            r"^ANUNCIO de\s+([^,]+),\s*(?:por el que se|relativo a la)\s+",
+            r"Anuncio (\1): ",
+            s,
+            flags=re.IGNORECASE,
+        )
+        s = re.sub(r"^dispone la publicaci[oó]n del?\s+", "", s, flags=re.IGNORECASE)
+        s = re.sub(r"^ordena la publicaci[oó]n del?\s+", "", s, flags=re.IGNORECASE)
+        s = re.sub(r"\s+", " ", s).strip()
+        if len(s) > max_len:
+            cut = s[:max_len].rsplit(" ", 1)[0].rstrip(" ,;:-")
+            s = cut + "…"
+        return s
+
+    prev_descartados = list(prev_state.get("descartados_sospecha", []))
+    # Añadir hallazgos de boletines que la IA no promovió a novedades ni pertenecen a una ficha activa
+    new_descartados: list[dict[str, Any]] = []
+    for bf in bulletin_findings:
+        nu = _norm_url(bf.get("url", ""))
+        if not nu or nu in generic_roots or nu in tracked_urls or nu in seen_urls:
+            continue
+        raw_title = _fix_mojibake(bf.get("titulo", ""))
+        if not raw_title:
+            continue
+        new_descartados.append(
+            {
+                "fecha": today_str,
+                "organismo": _fix_mojibake(bf.get("fuente", "Boletín Oficial")),
+                "titulo": _summarize_descartado(raw_title),
+                "titulo_completo": raw_title,
+                "url": bf.get("url", ""),
+            }
+        )
+
+    dedup_descartados: list[dict[str, Any]] = []
+    seen_desc_keys: set[tuple[str, str]] = set()
+    for item in new_descartados + prev_descartados:
+        nu = _norm_url(item.get("url", ""))
+        if not nu or nu in generic_roots or nu in tracked_urls or nu in seen_urls:
+            continue
+        org = _fix_mojibake(item.get("organismo") or item.get("fuente") or "Boletín Oficial")
+        full_t = _fix_mojibake(item.get("titulo_completo") or item.get("titulo") or "")
+        short_t = _summarize_descartado(item.get("titulo") or full_t)
+        if not short_t:
+            continue
+        dkey = (nu, short_t.lower()[:90])
+        if dkey in seen_desc_keys:
+            continue
+        seen_desc_keys.add(dkey)
+        dedup_descartados.append(
+            {
+                "fecha": item.get("fecha") or today_str,
+                "organismo": org,
+                "titulo": short_t,
+                "titulo_completo": full_t,
+                "url": item.get("url", ""),
+            }
+        )
+    dedup_descartados = dedup_descartados[:35]
+
     # Remove internal fields before serializing
     procesos_out = []
     for f in fichas_final:
@@ -1131,6 +1223,7 @@ def main() -> None:
         },
         "procesos": procesos_out,
         "novedades": dedup_nov,
+        "descartados_sospecha": dedup_descartados,
         "fuentes": source_statuses,
         "reglas_entrenamiento_url": "TRAINING_RULES.md",
     }
@@ -1140,6 +1233,7 @@ def main() -> None:
         {
             "hashes": new_hashes,
             "novedades": dedup_nov,
+            "descartados_sospecha": dedup_descartados,
             "last_checked": new_last_checked,
             "known_doc_links": new_known_doc_links,
         },

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buscaopos · Panel de Seguimiento de Oposiciones</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <header class="topbar">
@@ -123,6 +123,27 @@
         <div id="novedades-filters" class="radar-filters"></div>
       </div>
       <div id="novedades-list" class="novedades-list"></div>
+
+      <div id="descartados-section" class="descartados-subsection" style="display:none;">
+        <div class="descartados-header">
+          <div>
+            <h3>🕵️ Candidatos descartados bajo sospecha</h3>
+            <p class="muted" style="margin:0.15rem 0 0;font-size:0.82rem;">Extracto resumido de anuncios descartados por el filtro automático, conservados aquí por si alguno te resulta de interés.</p>
+          </div>
+          <span id="descartados-count" class="badge badge-muted">0</span>
+        </div>
+        <div class="table-wrap">
+          <table class="descartados-table">
+            <thead>
+              <tr>
+                <th>Organismo</th>
+                <th>Anuncio</th>
+              </tr>
+            </thead>
+            <tbody id="descartados-tbody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- Fuentes Monitoreadas -->
@@ -437,6 +458,6 @@
     <p>Buscaopos · Seguimiento automatizado con GitHub Actions &amp; GitHub Pages · <a href="https://github.com/ozonito/buscaopos" target="_blank" rel="noopener">Repositorio</a></p>
   </footer>
 
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>

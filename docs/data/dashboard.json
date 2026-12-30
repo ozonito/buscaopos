@@ -1326,5 +1326,112 @@
       "ultima_comprobacion": "2026-12-30T18:11:18Z"
     }
   ],
-  "reglas_entrenamiento_url": "TRAINING_RULES.md"
+  "reglas_entrenamiento_url": "TRAINING_RULES.md",
+  "descartados_sospecha": [
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Cabildo de Gran Canaria",
+      "titulo": "Oferta de Empleo Público (2026)",
+      "titulo_completo": "Oferta de Empleo Público (2026)",
+      "url": "https://www.boplaspalmas.net/boletines/2026/28-12-26/28-12-26.pdf"
+    },
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Ayto. de Las Palmas de GC",
+      "titulo": "Contratación de personal laboral fijo que han superado la selección de 7 plazas de Encargado/a Servicios Múltiples",
+      "titulo_completo": "Contratación de personal laboral fijo que han superado la selección de 7 plazas de Encargado/a Servicios Múltiples",
+      "url": "https://www.boplaspalmas.net/boletines/2026/25-12-26/25-12-26.pdf"
+    },
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Ayto. de Agüimes",
+      "titulo": "Oferta de Empleo Público para el año 2026",
+      "titulo_completo": "Oferta de Empleo Público para el año 2026",
+      "url": "https://www.boplaspalmas.net/boletines/2026/25-12-26/25-12-26.pdf"
+    },
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Ayto. de Vega de San Mateo",
+      "titulo": "Modificación de la Oferta de Empleo Público (2026)",
+      "titulo_completo": "Modificación de la Oferta de Empleo Público (2026)",
+      "url": "https://www.boplaspalmas.net/boletines/2026/25-12-26/25-12-26.pdf"
+    },
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Cabildo de Gran Canaria",
+      "titulo": "Oferta de empleo público de Valora Gestión Tributaria (2026)",
+      "titulo_completo": "Oferta de empleo público de Valora Gestión Tributaria (2026)",
+      "url": "https://www.boplaspalmas.net/boletines/2026/23-12-26/23-12-26.pdf"
+    },
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Consejería de Educación y FP",
+      "titulo": "DG Formación Profesional y Enseñanzas de Régimen Especial (17 de diciembre de 2026): aprueba el listado definitivo de concesión de becas al alumnado…",
+      "titulo_completo": "Dirección General de Formación Profesional y Enseñanzas de Régimen Especial.- Resolución de 17 de diciembre de 2026, por la que se aprueba el listado definitivo de concesión de becas al alumnado participante en el proyecto “Itinerarios Formativos de Capacitación +21”, de la formación profesional adaptada, en centros públicos de la Comunidad Autónoma de Canarias, ejecutados durante la oferta formativa 2025/2026, convocadas mediante Orden de 27 de octubre de 2026.",
+      "url": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-260-4612.pdf"
+    },
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Consejería de Presidencia y AAPP",
+      "titulo": "Decreto 199/2026 (22 de diciembre): aprueba la Oferta de Empleo Público de la Agencia Tributaria Canaria para el año 2026.",
+      "titulo_completo": "DECRETO 199/2026, de 22 de diciembre, por el que se aprueba la Oferta de Empleo Público de la Agencia Tributaria Canaria para el año 2026.",
+      "url": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-260-4613.pdf"
+    },
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Consejería de Presidencia y AAPP",
+      "titulo": "Decreto 206/2026 (22 de diciembre): aprueba la Oferta de Empleo Público del personal estatutario de los órganos de prestación de servicios sanitarios del…",
+      "titulo_completo": "DECRETO 206/2026, de 22 de diciembre, por el que se aprueba la Oferta de Empleo Público del personal estatutario de los órganos de prestación de servicios sanitarios del Servicio Canario de la Salud para el año 2026.",
+      "url": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-260-4614.pdf"
+    },
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Ayto. de La Aldea de San Nicolás",
+      "titulo": "Anuncio (15 de diciembre de 2026): rectifica error en el anuncio de 24 de septiembre de 2026, relativo a la aprobación de la Oferta de Empleo Público…",
+      "titulo_completo": "ANUNCIO de 15 de diciembre de 2026, por el que se rectifica error en el anuncio de 24 de septiembre de 2026, relativo a la aprobación de la Oferta de Empleo Público correspondiente al año 2026 (BOC n.º 205, de 14.10.2026).",
+      "url": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-259-4599.pdf"
+    },
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Ayto. de Telde",
+      "titulo": "Anuncio (11 de diciembre de 2026): aprobación de la Oferta de Empleo Público correspondiente al ejercicio 2026.",
+      "titulo_completo": "ANUNCIO de 11 de diciembre de 2026, relativo a la aprobación de la Oferta de Empleo Público correspondiente al ejercicio 2026.",
+      "url": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-258-4570.pdf"
+    },
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Consejería de Presidencia y AAPP",
+      "titulo": "DG la Función Pública (3 de diciembre de 2026): da publicidad a los procedimientos de provisión temporal, para el desempeño de puestos reservados a…",
+      "titulo_completo": "Dirección General de la Función Pública.- Resolución de 3 de diciembre de 2026, por la que se da publicidad a los procedimientos de provisión temporal, para el desempeño de puestos reservados a funcionarios de Administración Local con habilitación de carácter nacional, en Entidades Locales canarias.",
+      "url": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-256-4488.pdf"
+    },
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Consejería de Economía e Industria",
+      "titulo": "Resolución SGT (10 de diciembre de 2026): Convenio de Colaboración entre la Consejería de Economía, Industria, Comercio y Autónomos, la Sociedad Canaria…",
+      "titulo_completo": "Secretaría General Técnica.- Resolución de 10 de diciembre de 2026, por la que se dispone la publicación del Convenio de Colaboración entre la Consejería de Economía, Industria, Comercio y Autónomos, la Sociedad Canaria de Fomento Económico, S.A. (PROEXCA) y la Universidad Europea de Canarias para la gestión del Programa de Becas en Negocios Internacionales para la realización de estudios de Máster Universitario o título propio universitario de Máster de Formación Permanente en Negocios Internacionales de los estudiantes seleccionados en la convocatoria del Programa de Becas en Negocios Internacionales 2026-2028, cofinanciado en un 85% por el Fondo Social Europeo Plus Canarias 2021-2027.",
+      "url": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-256-4497.pdf"
+    },
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Cabildo de Gran Canaria",
+      "titulo": "TÉCNICO/A ESPECIALISTA DE LABORATORIO (B.O.P. 04-12-2026)",
+      "titulo_completo": "TÉCNICO/A ESPECIALISTA DE LABORATORIO (B.O.P. 04-12-2026)",
+      "url": "https://cabildo.grancanaria.com/ciu/empleo-publico?articleId=11863851"
+    },
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Ayto. de Las Palmas de GC",
+      "titulo": "5 plazas de Técnico/a Superior de Seguridad y Emergencias",
+      "titulo_completo": "5 plazas de Técnico/a Superior de Seguridad y Emergencias",
+      "url": "https://www.laspalmasgc.es/es/ayuntamiento/empleo-publico/convocatorias-en-curso/detalle/44e49b76-d144-11f1-b01b-956bd9a8ca19/"
+    },
+    {
+      "fecha": "2026-12-29",
+      "organismo": "Ayto. de Las Palmas de GC",
+      "titulo": "Convocatoria para la provisión, con carácter temporal, por motivos de urgente e inaplazable necesidad, por el sistema de comisión de servicios voluntaria…",
+      "titulo_completo": "Convocatoria para la provisión, con carácter temporal, por motivos de urgente e inaplazable necesidad, por el sistema de comisión de servicios voluntaria del puesto de trabajo jefe de servicio de Tecnologías de la Información y las Comunicaciones, con código identificativo RPT STI-F-01",
+      "url": "https://www.laspalmasgc.es/es/ayuntamiento/empleo-publico/convocatorias-en-curso/detalle/c98c8a1c-fa9f-11f0-91bd-3daa50cafcb0/"
+    }
+  ]
 }
