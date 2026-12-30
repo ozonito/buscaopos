@@ -45,6 +45,8 @@ Este archivo contiene el listado de páginas web y boletines oficiales que el bo
 
 | **AEAT** | Agente Tributario AEAT (C1) | https://sede.agenciatributaria.gob.es/Sede/trabajar-agencia-tributaria/convocatorias-ofertas-empleo-publico-2026/cuerpo-gral-admvo-esp-agentes-libre.html | Diario | `aeat_c1_agente_tributario_aeat` |
 
+| **AGE** | Gestión de la Administración Civil (A2) | https://sede.inap.gob.es/es/procedimientos-y-servicios/seleccion/procesos-selectivos-de-cuerpos-y-escalas-generales/cuerpo-de-gestion-de-la-administracion-civil-del-estado-ingreso-libre-convocatoria-2026 | Diario | `age_a2_gestion_de_la_administracion_civil` |
+
 ---
 
 ## 📝 Instrucciones para Añadir Nuevos Organismos
